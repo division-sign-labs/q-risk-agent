@@ -1,0 +1,33 @@
+# Render Blueprint for the q-risk-agent chat service.
+# Every merge to main deploys; the commit SHA becomes the PRISM agent_id
+# (q-risk-agent@<sha>), so each deployed version is its own agent in PRISM.
+services:
+  - type: web
+    name: q-risk-agent
+    runtime: python
+    plan: starter
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: PRISMTRACE_PROJECT_ID
+        value: f6deeb71-cb7b-44f8-b493-8e505dd3e393
+      - key: PRISMTRACE_HOST
+        value: https://api.prism.blockconvey.com
+      - key: MODEL
+        value: claude-opus-5-5
+      - key: EFFORT
+        value: medium
+      - key: SPEED
+        value: fast
+      # Secrets: set values in the Render dashboard only.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PRISMTRACE_API_KEY
+        sync: false
+      - key: QRISK_AGENT_SECRET
+        sync: false

@@ -1,0 +1,1919 @@
+{
+  "risk_id": "cyber-attack-port-shutdowns",
+  "name": "Cyber-attacks disrupt global supply chains",
+  "question": "Will a single cyber-attack shut down five or more major container ports before January 1, 2028?",
+  "as_of": "2026-12-02T18:38:34+00:00",
+  "resolves_by": "2028-01-01T00:00:00+00:00",
+  "forecast": "4%",
+  "previous_forecast": {
+    "forecast": "4.3%",
+    "as_of": "2026-11-28T22:18:22+00:00"
+  },
+  "reasoning": "We put the probability at 4% because only one past attack, NotPetya in 2017, hit terminals at this many major ports. The 2026 attacks at Tanjung Pelepas and Santos either stopped one terminal for hours or left terminal operations untouched.",
+  "resolution_rules": "Resolves YES if a single cyber-attack with onset on or after November 28, 2026 shuts down five or more major container ports before January 1, 2028 (00:00 UTC).\nA major container port is a port in the Lloyd's List top-100 ranking. A port is shut down when a container terminal at the port suspends vessel operations for 48 hours or more. A port on manual fallback is not shut down.\nA single attack means the same vendor, platform or exploited vulnerability, with onset inside seven days. The operator, the port authority, the vendor or a national cyber agency must attribute the suspension to a cyber-attack, and IMF PortWatch daily port calls confirm its length.\nResolves NO otherwise. Attacks with onset before November 28, 2026 do not count.",
+  "qualifying_event": "A single cyber-attack (same vendor, platform or exploited vulnerability, with onset within seven days, first onset on or after Nov 28, 2026) causes container terminals at five or more ports in the Lloyd's List top-100 ranking to each suspend vessel operations for 48 hours or more before Jan 1, 2028. The operator, port authority, vendor or a national cyber agency attributes the suspensions to a cyber-attack, and International Monetary Fund (IMF) PortWatch daily port calls confirm their length.",
+  "resolution_source": "Attribution by the operator, port authority, vendor or a national cyber agency; IMF PortWatch daily port calls",
+  "drivers": [
+    {
+      "name": "Shared networks across terminals of one operator group",
+      "direction": "pushes the forecast up",
+      "mechanism": "When terminals at many ports share one operator's corporate network, a single intrusion can halt all of them at once, while separately run terminal systems confine damage to one site.",
+      "what_to_watch": "Share of top-100 port container terminals run on a common operator group network, and whether disclosed incidents spread beyond one terminal.",
+      "current_reading": "As of Nov 28, 2026, Santos's 53 terminals each ran their own operating systems, keeping cargo handling outside the port authority attack; confined incidents lower the probability of YES.",
+      "evidence": [
+        "Santos has 53 leased or privately owned terminals that each run their own operating systems, which kept terminal cargo handling outside the blast radius of the port authority's cyberattack.",
+        "The Santos Port Authority confirmed a cyberattack on Nov 10, 2026 after its systems were partially unavailable since Nov 6, 2026, but terminal operators said the incident was confined to the port authority and did not affect operations or risk shutdown.",
+        "The Santos Port Authority restored its Customer and Supplier Portal and intranet on 24 November 2026, 18 days after the cyberattack, while vessel berthings and cargo handling were never disrupted.",
+        "A cyberattack on Nov 10, 2023 forced DP World to take its four Australian container terminals in Melbourne, Sydney, Brisbane and Perth offline, with operations resuming on Nov 13, 2023.",
+        "Dutch broadcaster RTV reported that 17 shipping container terminals run by APM Terminals were hacked, including two in Rotterdam and 15 elsewhere.",
+        "NotPetya malware disabled Maersk's information systems on Jun 27, 2017 and stopped gate, crane and booking operations at APM Terminals, with 17 of the operator's 76 terminals affected and closures reported at Los Angeles-Long Beach, New York-New Jersey, Rotterdam and Mumbai-Jawaharlal Nehru.",
+        "India's Jawaharlal Nehru Port Trust reported that the June 2017 global cyberattack shut down only the APM Maersk-operated GTI terminal while the other three container terminals at the port worked at full efficiency."
+      ]
+    },
+    {
+      "name": "Extortion and ransomware targeting of the port sector",
+      "direction": "pushes the forecast up",
+      "mechanism": "More ransomware and extortion campaigns aimed at ports and terminals raise the probability that one campaign reaches several terminals before defenders react.",
+      "what_to_watch": "Count of port, terminal and shipping organizations posted on extortion leak sites per quarter, and confirmed port cyber incidents per quarter.",
+      "current_reading": null,
+      "evidence": [
+        "More than 20 days after the 6 November 2026 cyberattack, the Santos Port Authority had restored only 40% of its systems.",
+        "A cyberattack hit the Port System Authority of the Northern Tyrrhenian Sea's computer systems on 29 November 2026, locking and crashing them and forcing temporary disconnection of the GTS3 access-control system with emergency gate procedures.",
+        "On Oct 12, 2026 the N0n extortion group posted 38 port, terminal, shipping and logistics organizations in 18 countries, but no victim publicly confirmed a breach and no N0n malware was found."
+      ]
+    },
+    {
+      "name": "State-linked destructive malware activity",
+      "direction": "pushes the forecast up",
+      "mechanism": "Destructive malware released in a geopolitical conflict can spread through shared networks without regard to target and wipe systems, which makes outages longer and wider than extortion attacks.",
+      "what_to_watch": "Whether a government publicly attributes a destructive cyber or sabotage operation against European Union (EU) or allied infrastructure to a state in a given quarter.",
+      "current_reading": null,
+      "evidence": [
+        "Maersk said on Jun 28, 2017 that its computer systems were hit by the global Petya cyberattack, causing problems processing orders and delaying cargoes.",
+        "Dutch broadcaster RTV reported that 17 shipping container terminals run by APM Terminals were hacked, including two in Rotterdam and 15 elsewhere."
+      ]
+    },
+    {
+      "name": "Length of terminal outages after cyber incidents",
+      "direction": "pushes the forecast up",
+      "mechanism": "The rules require 48 hours or more of suspended vessel operations without manual fallback, so faster restarts or manual workarounds keep affected ports from counting.",
+      "what_to_watch": "Median length of vessel-operation suspensions at container terminals after confirmed cyber incidents, measured from IMF PortWatch daily port calls.",
+      "current_reading": null,
+      "evidence": [
+        "On 19 November 2026, 13 days after the Santos incident began, the port authority was still using manual access records while restoring its systems.",
+        "A cybersecurity incident at Malaysia's Port of Tanjung Pelepas temporarily halted container terminal operations, and a phased restart began on Sep 10, 2026.",
+        "A cyberattack hit Tanjung Pelepas container terminal operating systems at 23:34 local time on Sep 9, 2026, causing a shutdown that lasted several hours.",
+        "A cyberattack on Nov 10, 2023 forced DP World to take its four Australian container terminals in Melbourne, Sydney, Brisbane and Perth offline, with operations resuming on Nov 13, 2023."
+      ]
+    },
+    {
+      "name": "Public attribution of outages to cyber-attacks",
+      "direction": "pushes the forecast up",
+      "mechanism": "An outage counts only when the operator, port authority, vendor or a national cyber agency attributes it to a cyber-attack, so unattributed information technology failures do not count.",
+      "what_to_watch": "Share of major terminal information technology outages that are publicly attributed to a cyber-attack within 30 days.",
+      "current_reading": null,
+      "evidence": [
+        "Since Oct 14, 2026 a major IT malfunction paralyzed both TIL MSC container terminals at Le Havre, preventing any container from entering or leaving, though a cyberattack was not confirmed.",
+        "On Oct 12, 2026 N0n claimed to have compromised Santos Brasil and exfiltrated terminal operating system database scripts, then published files on Oct 19, 2026 after non-payment; Santos Brasil had not confirmed the breach."
+      ]
+    },
+    {
+      "name": "Exposure of terminal operating system software",
+      "direction": "pushes the forecast up",
+      "mechanism": "Stolen deployment data and exploitable flaws in widely used terminal operating system software let one actor reach many terminals through the same vendor or vulnerability.",
+      "what_to_watch": "Whether a terminal operating system vendor discloses a breach or a national cyber agency issues an advisory on a vulnerability in terminal operating system software.",
+      "current_reading": null,
+      "evidence": [
+        "N0n listed South Korea's Pusan Newport Company on Oct 12, 2026, claiming exfiltration of terminal operating system deployment data and demanding $12 million, without a reported shutdown.",
+        "On Oct 12, 2026 N0n claimed to have compromised Santos Brasil and exfiltrated terminal operating system database scripts, then published files on Oct 19, 2026 after non-payment; Santos Brasil had not confirmed the breach."
+      ]
+    },
+    {
+      "name": "Duration of terminal system outages",
+      "direction": "pushes the forecast up",
+      "mechanism": "Longer restoration of terminal and port systems after an attack makes the loss larger through more days of halted cargo, idle vessels and rerouting, while fast restarts keep it smaller.",
+      "what_to_watch": "Days from attack onset to restored vessel operations at each affected port",
+      "current_reading": null,
+      "evidence": [
+        "More than 20 days after the 6 November 2026 cyberattack, the Santos Port Authority had restored only 40% of its systems.",
+        "Santos restored core functions of its Supervia vessel-planning platform on 23 November 2026, but as of 30 November 2026 it still could not publish vessel movement data on its website.",
+        "On 19 November 2026, 13 days after the Santos incident began, the port authority was still using manual access records while restoring its systems.",
+        "A cybersecurity incident at Malaysia's Port of Tanjung Pelepas temporarily halted container terminal operations, and a phased restart began on Sep 10, 2026.",
+        "A cyberattack hit Tanjung Pelepas container terminal operating systems at 23:34 local time on Sep 9, 2026, causing a shutdown that lasted several hours.",
+        "A cyberattack on Nov 10, 2023 forced DP World to take its four Australian container terminals in Melbourne, Sydney, Brisbane and Perth offline, with operations resuming on Nov 13, 2023."
+      ]
+    },
+    {
+      "name": "Manual fallback at terminals",
+      "direction": "pushes the forecast down",
+      "mechanism": "Terminals that can keep cranes, gates and berthing running on manual procedures make the loss smaller, while terminals with no workable fallback make it larger.",
+      "what_to_watch": "Reports of manual gate or access procedures and continued vessel handling during cyber incidents",
+      "current_reading": null,
+      "evidence": [
+        "A cyberattack hit the Port System Authority of the Northern Tyrrhenian Sea's computer systems on 29 November 2026, locking and crashing them and forcing temporary disconnection of the GTS3 access-control system with emergency gate procedures.",
+        "The Santos Port Authority restored its Customer and Supplier Portal and intranet on 24 November 2026, 18 days after the cyberattack, while vessel berthings and cargo handling were never disrupted.",
+        "On 19 November 2026, 13 days after the Santos incident began, the port authority was still using manual access records while restoring its systems.",
+        "The Santos Port Authority confirmed a cyberattack on Nov 10, 2026 after its systems were partially unavailable since Nov 6, 2026, but terminal operators said the incident was confined to the port authority and did not affect operations or risk shutdown."
+      ]
+    },
+    {
+      "name": "Throughput of ports affected",
+      "direction": "pushes the forecast up",
+      "mechanism": "An attack that halts the largest container hubs makes the loss larger because more cargo value, shipping lines and shippers are delayed per day than at smaller ports.",
+      "what_to_watch": "Annual twenty-foot equivalent unit (TEU) volume of the halted ports in the Lloyd's List ranking",
+      "current_reading": null,
+      "evidence": [
+        "Lloyd's List's 2026 ranking lists Shanghai as the busiest container port with 55.1 million TEU, Singapore second with 44.7 million TEU, and Rotterdam twelfth with 14.2 million TEU.",
+        "NotPetya malware disabled Maersk's information systems on Jun 27, 2017 and stopped gate, crane and booking operations at APM Terminals, with 17 of the operator's 76 terminals affected and closures reported at Los Angeles-Long Beach, New York-New Jersey, Rotterdam and Mumbai-Jawaharlal Nehru."
+      ]
+    },
+    {
+      "name": "Destructive rather than extortion malware",
+      "direction": "pushes the forecast up",
+      "mechanism": "Wiper malware that destroys systems across a whole operator group makes the loss larger through rebuild costs and longer outages than ransomware that can be decrypted or contained.",
+      "what_to_watch": "Vendor or national cyber agency classification of the malware as a wiper or state-linked",
+      "current_reading": null,
+      "evidence": [
+        "Maersk said on Jun 28, 2017 that its computer systems were hit by the global Petya cyberattack, causing problems processing orders and delaying cargoes.",
+        "Dutch broadcaster RTV reported that 17 shipping container terminals run by APM Terminals were hacked, including two in Rotterdam and 15 elsewhere.",
+        "NotPetya malware disabled Maersk's information systems on Jun 27, 2017 and stopped gate, crane and booking operations at APM Terminals, with 17 of the operator's 76 terminals affected and closures reported at Los Angeles-Long Beach, New York-New Jersey, Rotterdam and Mumbai-Jawaharlal Nehru."
+      ]
+    },
+    {
+      "name": "War and state-attack exclusions",
+      "direction": "pushes the forecast down",
+      "mechanism": "When the attack is attributed to a state and policies carry war or state-backed cyber exclusions, insurers deny more claims, which makes the insured part smaller.",
+      "what_to_watch": "Public government attribution of the attack to a state actor and insurer statements invoking war exclusions",
+      "current_reading": null,
+      "evidence": []
+    },
+    {
+      "name": "Affirmative cyber cover purchased",
+      "direction": "pushes the forecast up",
+      "mechanism": "More port operators, shipping lines and cargo owners holding affirmative cyber policies with business interruption cover makes the insured part larger, while reliance on silent cover in property policies makes it smaller.",
+      "what_to_watch": "Property Claim Services split of cyber event losses between affirmative and non-affirmative cyber",
+      "current_reading": null,
+      "evidence": []
+    },
+    {
+      "name": "Waiting periods versus outage length",
+      "direction": "pushes the forecast up",
+      "mechanism": "Outages shorter than the business interruption waiting period in cyber policies leave most losses uninsured, so short outages make the insured part smaller and long outages make it larger.",
+      "what_to_watch": "Hours of outage compared with common policy waiting periods of 8 to 24 hours",
+      "current_reading": null,
+      "evidence": [
+        "A cyberattack hit Tanjung Pelepas container terminal operating systems at 23:34 local time on Sep 9, 2026, causing a shutdown that lasted several hours.",
+        "A cyberattack on Nov 10, 2023 forced DP World to take its four Australian container terminals in Melbourne, Sydney, Brisbane and Perth offline, with operations resuming on Nov 13, 2023."
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "No attack shuts down any major port",
+      "description": "No single qualifying cyber-attack causes a top-100 port container terminal to suspend vessel operations for 48 hours or more with attribution and IMF PortWatch confirmation before Jan 1, 2028.",
+      "resolves": "no",
+      "share_of_outcomes": "78%"
+    },
+    {
+      "name": "Largest attack shuts down 1 to 2 major ports",
+      "description": "The largest single qualifying cyber-attack shuts down one or two top-100 ports for 48 hours or more.",
+      "resolves": "no",
+      "share_of_outcomes": "15.5%"
+    },
+    {
+      "name": "Largest attack shuts down 3 to 4 major ports",
+      "description": "The largest single qualifying cyber-attack shuts down three or four top-100 ports for 48 hours or more.",
+      "resolves": "no",
+      "share_of_outcomes": "2.5%"
+    },
+    {
+      "name": "Compromise of one multi-port terminal operator's network",
+      "description": "The attack enters the corporate or shared information technology network of a single terminal operator group that runs terminals at five or more top-100 ports, and the group's terminals stop vessel operations for 48 hours or more. The 2017 NotPetya outage at APM Terminals and the 2023 DP World Australia outage followed this pattern.",
+      "resolves": "yes",
+      "share_of_outcomes": "2.2%"
+    },
+    {
+      "name": "Compromise of a shared terminal software vendor or platform",
+      "description": "The attack compromises a terminal operating system vendor, a software update channel or a shared hosted platform used by several unrelated terminal operators, and terminals at five or more top-100 ports suspend vessel operations for 48 hours or more.",
+      "resolves": "yes",
+      "share_of_outcomes": "1%"
+    },
+    {
+      "name": "Mass exploitation of one vulnerability across independent operators",
+      "description": "One threat actor or self-spreading malware exploits the same vulnerability in separate networks of unrelated operators within seven days, with no shared vendor compromise, and terminals at five or more top-100 ports suspend vessel operations for 48 hours or more.",
+      "resolves": "yes",
+      "share_of_outcomes": "0.5%"
+    },
+    {
+      "name": "Another route",
+      "description": "Holds every qualifying event that passes none of the route tests. Examples: an attack on a shared national port community system that forces terminals in several ports to stop vessel operations; an attack on a navigation or vessel traffic service platform that halts berthing at five or more ports.",
+      "resolves": "yes",
+      "share_of_outcomes": "0.3%"
+    }
+  ],
+  "pathways": [
+    {
+      "name": "Compromise of one multi-port terminal operator's network",
+      "steps": [
+        "An attacker enters the shared corporate network of one operator group with terminals at five or more top-100 ports.",
+        "That same intrusion halts vessel operations at the group's terminals in at least five top-100 ports.",
+        "Those suspensions at five or more ports last 48 hours or more without manual fallback.",
+        "Officials attribute those suspensions to the attack, and International Monetary Fund PortWatch port calls confirm their length."
+      ]
+    },
+    {
+      "name": "Compromise of a shared terminal software vendor or platform",
+      "steps": [
+        "An attacker compromises a terminal operating system vendor, update channel or hosted platform serving unrelated operators.",
+        "Within seven days, that compromise halts vessel operations at terminals of unrelated operators in at least five top-100 ports.",
+        "Those suspensions at five or more ports last 48 hours or more without manual fallback.",
+        "Officials attribute them to the vendor compromise; International Monetary Fund PortWatch port calls confirm their length."
+      ]
+    },
+    {
+      "name": "Mass exploitation of one vulnerability across independent operators",
+      "steps": [
+        "An exploitable vulnerability exists in software run by unrelated terminal operators at five or more top-100 ports.",
+        "One actor or self-spreading malware exploits that same vulnerability in separately managed operator networks within seven days.",
+        "That exploitation suspends vessel operations at five or more top-100 ports for 48 hours or more.",
+        "Officials attribute the suspensions to that vulnerability; International Monetary Fund PortWatch port calls confirm their length."
+      ]
+    }
+  ],
+  "subquestions": [
+    {
+      "question": "Will a container terminal at a Lloyd's List top-100 port suspend vessel operations for 48 hours or more because of a cyber-attack by Jun 30, 2027?",
+      "resolves_by": "2027-06-30",
+      "chance": "11%",
+      "headline_forecast_if_yes": "16.1%",
+      "headline_forecast_if_no": "2.5%",
+      "why_it_matters": "A shutdown of at least one port is a necessary step toward five ports and uses the same rules.",
+      "related_driver": "Length of terminal outages after cyber incidents",
+      "evidence": [
+        "On 19 November 2026, 13 days after the Santos incident began, the port authority was still using manual access records while restoring its systems.",
+        "A cybersecurity incident at Malaysia's Port of Tanjung Pelepas temporarily halted container terminal operations, and a phased restart began on Sep 10, 2026.",
+        "A cyberattack hit Tanjung Pelepas container terminal operating systems at 23:34 local time on Sep 9, 2026, causing a shutdown that lasted several hours."
+      ]
+    },
+    {
+      "question": "Will one cyber-attack disrupt container terminal operations in at least two countries by Jun 30, 2027?",
+      "resolves_by": "2027-06-30",
+      "chance": "9%",
+      "headline_forecast_if_yes": "14%",
+      "headline_forecast_if_no": "3%",
+      "why_it_matters": "The 2017 NotPetya attack on APM Terminals disrupted terminals in several countries at once.",
+      "related_driver": "Shared networks across terminals of one operator group",
+      "evidence": [
+        "Santos has 53 leased or privately owned terminals that each run their own operating systems, which kept terminal cargo handling outside the blast radius of the port authority's cyberattack.",
+        "The Santos Port Authority restored its Customer and Supplier Portal and intranet on 24 November 2026, 18 days after the cyberattack, while vessel berthings and cargo handling were never disrupted.",
+        "The Santos Port Authority confirmed a cyberattack on Nov 10, 2026 after its systems were partially unavailable since Nov 6, 2026, but terminal operators said the incident was confined to the port authority and did not affect operations or risk shutdown.",
+        "A cyberattack on Nov 10, 2023 forced DP World to take its four Australian container terminals in Melbourne, Sydney, Brisbane and Perth offline, with operations resuming on Nov 13, 2023.",
+        "Dutch broadcaster RTV reported that 17 shipping container terminals run by APM Terminals were hacked, including two in Rotterdam and 15 elsewhere.",
+        "NotPetya malware disabled Maersk's information systems on Jun 27, 2017 and stopped gate, crane and booking operations at APM Terminals, with 17 of the operator's 76 terminals affected and closures reported at Los Angeles-Long Beach, New York-New Jersey, Rotterdam and Mumbai-Jawaharlal Nehru.",
+        "India's Jawaharlal Nehru Port Trust reported that the June 2017 global cyberattack shut down only the APM Maersk-operated GTI terminal while the other three container terminals at the port worked at full efficiency."
+      ]
+    },
+    {
+      "question": "Will a terminal operating system vendor disclose a cyber incident affecting customer terminals by Jun 30, 2027?",
+      "resolves_by": "2027-06-30",
+      "chance": "10%",
+      "headline_forecast_if_yes": "10.8%",
+      "headline_forecast_if_no": "3.2%",
+      "why_it_matters": "A vendor breach is the main path by which unrelated operators could be hit at once.",
+      "related_driver": "Exposure of terminal operating system software",
+      "evidence": [
+        "N0n listed South Korea's Pusan Newport Company on Oct 12, 2026, claiming exfiltration of terminal operating system deployment data and demanding $12 million, without a reported shutdown.",
+        "On Oct 12, 2026 N0n claimed to have compromised Santos Brasil and exfiltrated terminal operating system database scripts, then published files on Oct 19, 2026 after non-payment; Santos Brasil had not confirmed the breach."
+      ]
+    },
+    {
+      "question": "Will China invade Taiwan by December 31, 2027?",
+      "resolves_by": "2027-12-31",
+      "chance": "8.5%",
+      "headline_forecast_if_yes": "8.7%",
+      "headline_forecast_if_no": "3.6%",
+      "why_it_matters": "A major conflict would likely bring destructive cyber operations against logistics infrastructure.",
+      "related_driver": "State-linked destructive malware activity",
+      "evidence": [
+        "Maersk said on Jun 28, 2017 that its computer systems were hit by the global Petya cyberattack, causing problems processing orders and delaying cargoes."
+      ]
+    },
+    {
+      "question": "Will a national cyber agency issue an advisory on a vulnerability or threat actor targeting port terminal operating systems by Jun 30, 2027?",
+      "resolves_by": "2027-06-30",
+      "chance": "30%",
+      "headline_forecast_if_yes": "4.8%",
+      "headline_forecast_if_no": "3.6%",
+      "why_it_matters": "Advisories signal that a shared flaw or active campaign exists in this software.",
+      "related_driver": "Exposure of terminal operating system software",
+      "evidence": [
+        "N0n listed South Korea's Pusan Newport Company on Oct 12, 2026, claiming exfiltration of terminal operating system deployment data and demanding $12 million, without a reported shutdown.",
+        "On Oct 12, 2026 N0n claimed to have compromised Santos Brasil and exfiltrated terminal operating system database scripts, then published files on Oct 19, 2026 after non-payment; Santos Brasil had not confirmed the breach."
+      ]
+    },
+    {
+      "question": "Will the October 2026 information technology failure at the TIL MSC terminals in Le Havre be attributed to a cyber-attack by Mar 31, 2027?",
+      "resolves_by": "2027-03-31",
+      "chance": "13%",
+      "headline_forecast_if_yes": "3.1%",
+      "headline_forecast_if_no": "4.1%",
+      "why_it_matters": "Shows whether long terminal outages tend to be publicly attributed, which the rules require.",
+      "related_driver": "Public attribution of outages to cyber-attacks",
+      "evidence": [
+        "Since Oct 14, 2026 a major IT malfunction paralyzed both TIL MSC container terminals at Le Havre, preventing any container from entering or leaving, though a cyberattack was not confirmed."
+      ]
+    },
+    {
+      "question": "EU country blames Russia for new sabotage attack by January 31, 2027?",
+      "resolves_by": "2027-01-31",
+      "chance": "83.5%",
+      "headline_forecast_if_yes": null,
+      "headline_forecast_if_no": null,
+      "why_it_matters": "State sabotage activity in Europe tends to come with destructive cyber operations against infrastructure.",
+      "related_driver": "State-linked destructive malware activity",
+      "evidence": [
+        "Maersk said on Jun 28, 2017 that its computer systems were hit by the global Petya cyberattack, causing problems processing orders and delaying cargoes."
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "name": "APM Terminals",
+      "role": "terminal operator",
+      "why": "NotPetya stopped gate, crane and booking operations at 17 of its 76 terminals in June 2017, including Rotterdam and Los Angeles-Long Beach."
+    },
+    {
+      "name": "Maersk",
+      "role": "container carrier",
+      "why": "Its information systems were disabled by the Petya malware on Jun 27, 2017, delaying cargoes and spreading the outage to its terminal network."
+    },
+    {
+      "name": "N0n",
+      "role": "threat actor",
+      "why": "The extortion group posted 38 port, terminal, shipping and logistics organizations on Oct 12, 2026, claiming theft of terminal operating system data."
+    },
+    {
+      "name": "DP World",
+      "role": "terminal operator",
+      "why": "A cyberattack on Nov 10, 2023 forced it to take four Australian container terminals offline until Nov 13, 2023."
+    },
+    {
+      "name": "Santos Port Authority",
+      "role": "port authority",
+      "why": "Its systems were hit on Nov 6, 2026 and only 40% were restored after 20 days, while vessel berthings and cargo handling continued."
+    },
+    {
+      "name": "Santos Brasil",
+      "role": "terminal operator",
+      "why": "N0n claimed to have stolen its terminal operating system database scripts and published files after non-payment. The company had not confirmed a breach."
+    },
+    {
+      "name": "Pusan Newport Company",
+      "role": "terminal operator",
+      "why": "N0n listed it on Oct 12, 2026, claiming theft of terminal operating system deployment data and demanding $12 million. No shutdown was reported."
+    },
+    {
+      "name": "TIL MSC",
+      "role": "terminal operator",
+      "why": "A major information technology malfunction paralyzed both of its Le Havre container terminals from Oct 14, 2026, but no cyberattack was confirmed."
+    },
+    {
+      "name": "Port System Authority of the Northern Tyrrhenian Sea",
+      "role": "port authority",
+      "why": "A cyberattack on Nov 29, 2026 crashed its computer systems and forced emergency gate procedures."
+    },
+    {
+      "name": "Port of Tanjung Pelepas",
+      "role": "attacked port operator",
+      "why": "A cyberattack hit its container terminal operating systems and halted terminal operations for several hours, followed by a phased restart."
+    }
+  ],
+  "evidence": [
+    {
+      "date": "2026-11-29",
+      "claim": "More than 20 days after the 6 November 2026 cyberattack, the Santos Port Authority had restored only 40% of its systems.",
+      "why_it_matters": "Slow recovery at Santos shows attacks on port authorities can cause long outages, raising the probability under the extortion driver.",
+      "direction": "raises the forecast",
+      "source": "https://timesbrasil.com.br/brasil/porto-santos-recupera-sistemas-ataque-hacker/"
+    },
+    {
+      "date": "2026-11-29",
+      "claim": "A cyberattack hit the Port System Authority of the Northern Tyrrhenian Sea's computer systems on 29 November 2026, locking and crashing them and forcing temporary disconnection of the GTS3 access-control system with emergency gate procedures.",
+      "why_it_matters": "A new attack on an Italian port authority shows continued targeting of ports, raising the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://www.worldports.org/attacco-hacker-alla-port-authority-di-livorno/"
+    },
+    {
+      "date": "2026-11-28",
+      "claim": "Santos has 53 leased or privately owned terminals that each run their own operating systems, which kept terminal cargo handling outside the blast radius of the port authority's cyberattack.",
+      "why_it_matters": "Separately run terminal systems at Santos limit how far one attack spreads, lowering the probability of a multi-port shutdown.",
+      "direction": "lowers the forecast",
+      "source": "https://vessels.news/articles/santos-ran-gates-by-hand-for-18-days-after-cyber-attack"
+    },
+    {
+      "date": "2026-11-24",
+      "claim": "The Santos Port Authority restored its Customer and Supplier Portal and intranet on 24 November 2026, 18 days after the cyberattack, while vessel berthings and cargo handling were never disrupted.",
+      "why_it_matters": "Cargo handling at Santos continued throughout the attack, showing port authority breaches need not halt terminals, lowering the probability.",
+      "direction": "lowers the forecast",
+      "source": "https://vessels.news/articles/santos-ran-gates-by-hand-for-18-days-after-cyber-attack"
+    },
+    {
+      "date": "2026-11-23",
+      "claim": "Santos restored core functions of its Supervia vessel-planning platform on 23 November 2026, but as of 30 November 2026 it still could not publish vessel movement data on its website.",
+      "why_it_matters": "It establishes that Santos's vessel-planning recovery was partial, without showing any suspension of vessel operations.",
+      "direction": "context",
+      "source": "https://www.worldports.org/port-of-santos-unable-to-recover-its-systems-after-cyberattack/"
+    },
+    {
+      "date": "2026-11-19",
+      "claim": "On 19 November 2026, 13 days after the Santos incident began, the port authority was still using manual access records while restoring its systems.",
+      "why_it_matters": "Santos relied on manual records, and manual fallback does not count as a shutdown, lowering the probability of YES.",
+      "direction": "lowers the forecast",
+      "source": "https://www.infomarine.net/en/technology/35-cyber-security/94301-cyberattack-disrupts-port-of-santos-it-systems-for-nearly-two-weeks.html"
+    },
+    {
+      "date": "2026-11-06",
+      "claim": "The Santos Port Authority confirmed a cyberattack on Nov 10, 2026 after its systems were partially unavailable since Nov 6, 2026, but terminal operators said the incident was confined to the port authority and did not affect operations or risk shutdown.",
+      "why_it_matters": "Terminal operators said the Santos attack stayed within the port authority, showing confinement that lowers the probability of YES.",
+      "direction": "lowers the forecast",
+      "source": "https://www1.folha.uol.com.br/internacional/en/business/2026/11/port-of-santos-confirms-cyberattack-says-it-does-not-know-whether-data-was-accessed-without-authorization.shtml"
+    },
+    {
+      "date": "2026-10-30",
+      "claim": "Lloyd's List's 2026 ranking lists Shanghai as the busiest container port with 55.1 million TEU, Singapore second with 44.7 million TEU, and Rotterdam twelfth with 14.2 million TEU.",
+      "why_it_matters": "It establishes ports in the Lloyd's List ranking that decides which ports count as major container ports.",
+      "direction": "context",
+      "source": "https://seasiastats.com/statistic/15-busiest-container-ports-in-the-world-in-2026-qRij6"
+    },
+    {
+      "date": "2026-10-14",
+      "claim": "Since Oct 14, 2026 a major IT malfunction paralyzed both TIL MSC container terminals at Le Havre, preventing any container from entering or leaving, though a cyberattack was not confirmed.",
+      "why_it_matters": "The Le Havre outage lacked cyber attribution, so it would not count under the rules, lowering the probability.",
+      "direction": "lowers the forecast",
+      "source": "https://lemarin.ouest-france.fr/shipping/bug-informatique-ou-cyberattaque-les-terminaux-de-til-msc-au-havre-fortement-perturbes-9e094700-c9fe-11f1-ad87-e24a1a2986e9"
+    },
+    {
+      "date": "2026-10-12",
+      "claim": "On Oct 12, 2026 the N0n extortion group posted 38 port, terminal, shipping and logistics organizations in 18 countries, but no victim publicly confirmed a breach and no N0n malware was found.",
+      "why_it_matters": "Mass extortion listings of port and shipping organizations show broad targeting of the sector, raising the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://threatroundup.com/news/n0n-extortion-group-38-shipping-firms-cyfirma/"
+    },
+    {
+      "date": "2026-10-12",
+      "claim": "N0n listed South Korea's Pusan Newport Company on Oct 12, 2026, claiming exfiltration of terminal operating system deployment data and demanding $12 million, without a reported shutdown.",
+      "why_it_matters": "Claimed theft of terminal operating system deployment data could let one actor reach many terminals, raising the probability.",
+      "direction": "raises the forecast",
+      "source": "https://siberpol.com/pusan-newport-company-listed-by-n0n-ransomware-group"
+    },
+    {
+      "date": "2026-10-12",
+      "claim": "On Oct 12, 2026 N0n claimed to have compromised Santos Brasil and exfiltrated terminal operating system database scripts, then published files on Oct 19, 2026 after non-payment; Santos Brasil had not confirmed the breach.",
+      "why_it_matters": "Published terminal operating system database scripts expose shared software to attackers, raising the probability under the software driver.",
+      "direction": "raises the forecast",
+      "source": "https://qpulse.quasarcybertech.com/news/6661/ransomware-group-n0n-claims-exfiltration-of-santos-brasil-port-terminal-operational-data"
+    },
+    {
+      "date": "2026-09-09",
+      "claim": "A cybersecurity incident at Malaysia's Port of Tanjung Pelepas temporarily halted container terminal operations, and a phased restart began on Sep 10, 2026.",
+      "why_it_matters": "The Tanjung Pelepas halt was followed quickly by a phased restart, showing outages may stay short of the required duration.",
+      "direction": "lowers the forecast",
+      "source": "https://www.lloydslist.com/LL1158420/Cyber-attack-disrupts-operations-at-Malaysia%E2%80%99s-Port-of-Tanjung-Pelepas"
+    },
+    {
+      "date": "2026-09-09",
+      "claim": "A cyberattack hit Tanjung Pelepas container terminal operating systems at 23:34 local time on Sep 9, 2026, causing a shutdown that lasted several hours.",
+      "why_it_matters": "A shutdown lasting several hours falls short of the required duration, lowering the probability that attacked ports count.",
+      "direction": "lowers the forecast",
+      "source": "https://www.trasportoeuropa.it/english/cyber-attack-disrupts-operations-at-tanjung-pelepas-port/"
+    },
+    {
+      "date": "2023-11-10",
+      "claim": "A cyberattack on Nov 10, 2023 forced DP World to take its four Australian container terminals in Melbourne, Sydney, Brisbane and Perth offline, with operations resuming on Nov 13, 2023.",
+      "why_it_matters": "One attack took four DP World terminals offline at once, showing shared operator networks raise the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://container-news.com/dp-worlds-australian-terminals-restore-activities-after-cyber-attack/"
+    },
+    {
+      "date": "2017-06-28",
+      "claim": "Maersk said on Jun 28, 2017 that its computer systems were hit by the global Petya cyberattack, causing problems processing orders and delaying cargoes.",
+      "why_it_matters": "Destructive malware hit a global carrier's systems, showing such malware raises the probability of wide port outages.",
+      "direction": "raises the forecast",
+      "source": "https://www.reuters.com/article/world/cyber-attack-hits-shipper-maersk-causes-cargo-delays-idUSKBN19J0Q8/"
+    },
+    {
+      "date": "2017-06-27",
+      "claim": "Dutch broadcaster RTV reported that 17 shipping container terminals run by APM Terminals were hacked, including two in Rotterdam and 15 elsewhere.",
+      "why_it_matters": "One malware outbreak reached many terminals of a single operator, showing shared networks raise the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://www.reuters.com/article/technology/cyberattack-hits-17-apm-shipping-container-terminals-dutch-broadcaster-rtv-idUSKBN19I1WY/"
+    },
+    {
+      "date": "2017-06-27",
+      "claim": "NotPetya malware disabled Maersk's information systems on Jun 27, 2017 and stopped gate, crane and booking operations at APM Terminals, with 17 of the operator's 76 terminals affected and closures reported at Los Angeles-Long Beach, New York-New Jersey, Rotterdam and Mumbai-Jawaharlal Nehru.",
+      "why_it_matters": "NotPetya halted terminals at several major ports through one operator network, raising the probability under the shared-network driver.",
+      "direction": "raises the forecast",
+      "source": "https://worldfreightmonitor.com/events/2017/notpetya-cyberattack-maersk-2017/"
+    },
+    {
+      "date": "2017-06-27",
+      "claim": "India's Jawaharlal Nehru Port Trust reported that the June 2017 global cyberattack shut down only the APM Maersk-operated GTI terminal while the other three container terminals at the port worked at full efficiency.",
+      "why_it_matters": "Only the Maersk-run terminal at the Indian port stopped, showing separate systems confine damage and lower the probability.",
+      "direction": "lowers the forecast",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1494047"
+    }
+  ],
+  "related_markets": [
+    {
+      "market_question": "EU country blames Russia for new sabotage attack by January 31, 2027?",
+      "market_price": "83.5%",
+      "ends": "2027-02-01T04:59:00Z"
+    },
+    {
+      "market_question": "Russia military action against an EU country by December 31, 2027?",
+      "market_price": "42%",
+      "ends": "2028-01-01T04:59:00Z"
+    },
+    {
+      "market_question": "Will China invade Taiwan by December 31, 2027?",
+      "market_price": "8.5%",
+      "ends": "2028-01-01T04:59:00Z"
+    },
+    {
+      "market_question": "Will CISA add at least 20 vulnerabilities to the KEV catalog in Nov 2026?",
+      "market_price": "98%",
+      "ends": "2026-12-01T06:44:50Z"
+    }
+  ],
+  "supporting_forecasts": [
+    {
+      "question": "Will CISA add at least 20 vulnerabilities to the KEV catalog in Nov 2026?",
+      "as_of": "2026-11-27T07:39:40+00:00",
+      "resolves_by": "2026-12-01T15:00:00Z",
+      "forecast": "99%",
+      "previous_forecast": {
+        "forecast": "62.6%",
+        "as_of": "2026-11-06T15:18:42.929Z"
+      },
+      "reasoning": "YES requires at least 20 entries with a November Date Added in the Known Exploited Vulnerabilities (KEV) catalog at the Dec 1, 2026 check. Forecasters cite 16 additions through Nov 17, 2026 and 10 on Nov 25, 2026, already above 20; only rare removals or re-dating could reverse this.",
+      "resolution_rules": "If CISA adds at least 20 vulnerabilities to the Known Exploited Vulnerabilities Catalog with a Date Added from Nov 1, 2026 through Nov 30, 2026 (as checked at cisa.gov at 10:00 AM ET on Dec 1, 2026), then the market resolves to Yes. Additional rules: How this is resolved The market solely resolves to the dates visibly displayed as \"Date Added\" in the CISA Known Exploited Vulnerabilities Catalog at 10:00 AM ET on Dec 1, 2026. The month runs from Nov 1, 2026 through Nov 30, 2026. Payout criteria Each CVE entry with a Date Added within that period counts once. Entries are counted by their displayed Date Added, not by the date CISA announces them.\nCaveat: The venue catalog does not expose description history; this text may include a later edit and must be treated as contract wording, not dated evidence.",
+      "qualifying_event": "At 10:00 AM ET on Dec 1, 2026, the CISA KEV catalog at cisa.gov shows at least 20 CVE entries with a displayed Date Added from Nov 1 through Nov 30, 2026. The public feed already showed 39 November entries by Nov 25, so YES is effectively locked in. Only removal or re-dating of entries could undo it.",
+      "resolution_source": "https://external-api.kalshi.com/trade-api/v2/markets/KXKEVCOUNT-26NOV01-T20",
+      "drivers": [
+        {
+          "name": "Pace of KEV additions",
+          "direction": "pushes the forecast up",
+          "mechanism": "Each new CVE CISA adds with a November Date Added raises the count toward and past the threshold.",
+          "what_to_watch": "Daily count of KEV JSON feed entries with dateAdded in 2026-11",
+          "current_reading": "As of Nov 25, 2026, the public feed showed 39 catalog additions dated November 2026, above the required 20; the count already clears the threshold, which pushes YES up.",
+          "evidence": [
+            "CISA added 10 new vulnerabilities to the KEV Catalog on 2026-11-25.",
+            "CISA added three new vulnerabilities to the KEV Catalog on 2026-11-24.",
+            "CISA added two new vulnerabilities to the KEV Catalog on 2026-11-23.",
+            "CISA added four new vulnerabilities to the KEV Catalog on 2026-11-20.",
+            "In the window from 2026-11-18 to 2026-11-20, CISA added 8 vulnerabilities to the KEV Catalog.",
+            "A weekly KEV review published on 2026-11-24 counted nine vulnerabilities added between 2026-11-16 and 2026-11-20.",
+            "CISA added four new vulnerabilities to the KEV Catalog on 2026-11-18.",
+            "Between 2026-11-03 and 2026-11-17, CISA added 16 vulnerabilities to the KEV Catalog.",
+            "A KEV monthly tracker snapshot fetched on 2026-11-13 counted 13 catalog additions in November 2026 so far.",
+            "CISA added six new vulnerabilities to the KEV Catalog on 2026-11-10.",
+            "The KEV JSON feed version 2026.11.10 contained 1,779 entries and its last dateAdded was 2026-11-10.",
+            "CISA's KEV catalog held 1,773 entries on 2026-11-09, with 289 additions in 2026 up to that date.",
+            "The KEV catalog contained 1,768 entries as of November 6, 2026.",
+            "CISA had added 284 vulnerabilities to the KEV catalog during 2026 through November 6.",
+            "The in-progress November 2026 KEV count was 2 as of the tracker’s November 6, 2026 update, below the question’s threshold of 20.",
+            "Between October 26 and November 4, 2026, CISA added 12 vulnerabilities from 10 vendors to the KEV catalog.",
+            "CISA said it will continue adding vulnerabilities that satisfy its criteria, without specifying a number or timetable.",
+            "Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+            "CVE-2024-27834 had a displayed KEV Date Added of November 4, 2026.",
+            "CVE-2026-119977 had a displayed KEV Date Added of November 3, 2026.",
+            "CISA added 18 vulnerabilities to the KEV catalog in November 2023.",
+            "CISA added 43 vulnerabilities to the KEV catalog in September 2026.",
+            "CISA added 23 vulnerabilities to the KEV catalog in June 2026.",
+            "CISA added 17 vulnerabilities to the KEV catalog in January 2026.",
+            "CISA added 31 vulnerabilities to the KEV catalog in August 2026.",
+            "CISA added 31 vulnerabilities to the KEV catalog in April 2026.",
+            "CISA added 28 vulnerabilities to the KEV catalog in February 2026.",
+            "CISA added 26 vulnerabilities to the KEV catalog in July 2026.",
+            "CISA added 11 vulnerabilities to the KEV catalog in November 2025.",
+            "CISA added 22 vulnerabilities to the KEV catalog in November 2024.",
+            "CISA added 21 vulnerabilities to the KEV catalog in May 2026.",
+            "CISA added 26 vulnerabilities to the KEV catalog in March 2026.",
+            "CISA added 36 vulnerabilities to the KEV catalog in October 2026.",
+            "CISA added 10 vulnerabilities to the KEV catalog in November 2022."
+          ]
+        },
+        {
+          "name": "Catalog removals or Date Added revisions",
+          "direction": "pushes the forecast down",
+          "mechanism": "If CISA deletes or re-dates entries, November-dated entries visible at resolution could fall below 20.",
+          "what_to_watch": "Whether any KEV entry with a November 2026 Date Added is removed or re-dated before Dec 1 (feed diff)",
+          "current_reading": null,
+          "evidence": []
+        },
+        {
+          "name": "Display fidelity of the resolution source",
+          "direction": "pushes the forecast up",
+          "mechanism": "The market resolves only on Date Added values visibly displayed at cisa.gov, so an accurate and accessible display confirms the count.",
+          "what_to_watch": "Whether the cisa.gov KEV catalog page loads and displays Date Added values at 10:00 AM ET Dec 1, 2026",
+          "current_reading": null,
+          "evidence": [
+            "CISA maintains the KEV catalog as an authoritative source of vulnerabilities exploited in the wild."
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "High final count (>=40)",
+          "description": "More additions after Nov 25 bring the November total to 40 or more, and the catalog shows them at the Dec 1 check.",
+          "resolves": "yes",
+          "share_of_outcomes": "58%"
+        },
+        {
+          "name": "Count stays in 20-39",
+          "description": "Few or no additions come over the Thanksgiving period. The displayed November count ends between 20 and 39.",
+          "resolves": "yes",
+          "share_of_outcomes": "41%"
+        },
+        {
+          "name": "Catalog revision drops count below 20",
+          "description": "CISA removes or re-dates enough November entries that fewer than 20 show a November Date Added at the Dec 1 check.",
+          "resolves": "no",
+          "share_of_outcomes": "1%"
+        }
+      ],
+      "pathways": [
+        {
+          "name": "Quiet Thanksgiving, stable catalog",
+          "steps": [
+            "Steady November additions, including a 10-entry batch on Nov 25, push the count past 20",
+            "CISA adds no KEV entries dated Nov 26-30 over the holiday",
+            "No November-dated entries are removed or re-dated before Dec 1",
+            "The cisa.gov catalog page is accessible and shows Date Added values at the Dec 1 check"
+          ]
+        },
+        {
+          "name": "Small late additions stay below 40",
+          "steps": [
+            "The November count is already in the low thirties after the Nov 25 batch",
+            "CISA adds a few entries dated Nov 26-30",
+            "Late additions are too few to reach 40 November entries",
+            "The catalog page displays Date Added values normally at the Dec 1 check"
+          ]
+        },
+        {
+          "name": "Emergency surge past 40",
+          "steps": [
+            "A widespread zero-day exploitation campaign emerges in late November",
+            "CISA issues a new emergency directive between Nov 27 and Nov 30",
+            "CISA adds a large batch of related CVEs dated Nov 26-30",
+            "The November count reaches at least 40 as of Nov 30"
+          ]
+        },
+        {
+          "name": "Mass removal or re-dating",
+          "steps": [
+            "CISA finds errors in many November entries or runs a data-cleanup effort",
+            "CISA removes or re-dates November 2026 KEV entries before Dec 1",
+            "Fewer than 20 entries show a November Date Added as of Nov 30"
+          ]
+        }
+      ],
+      "subquestions": [
+        {
+          "question": "As of 23:59 ET on Nov 30, 2026, does the CISA KEV catalog show at least 20 entries with a Date Added between Nov 1 and Nov 30, 2026?",
+          "resolves_by": "2026-11-30",
+          "chance": "98%",
+          "headline_forecast_if_yes": "99.9%",
+          "headline_forecast_if_no": "52.8%",
+          "why_it_matters": "This is nearly identical to the resolution condition, and the feed already shows 39.",
+          "related_driver": "Catalog removals or Date Added revisions",
+          "evidence": []
+        },
+        {
+          "question": "Will the cisa.gov Known Exploited Vulnerabilities Catalog page be accessible and display Date Added values at 10:00 AM ET on Dec 1, 2026?",
+          "resolves_by": "2026-12-01",
+          "chance": "95%",
+          "headline_forecast_if_yes": "99.2%",
+          "headline_forecast_if_no": "94.6%",
+          "why_it_matters": "The site is normally up, and an outage would mainly delay resolution rather than change it.",
+          "related_driver": "Display fidelity of the resolution source",
+          "evidence": [
+            "CISA maintains the KEV catalog as an authoritative source of vulnerabilities exploited in the wild."
+          ]
+        },
+        {
+          "question": "Will the KEV catalog show at least 40 entries with a Date Added in November 2026 as of Nov 30, 2026?",
+          "resolves_by": "2026-11-30",
+          "chance": "76%",
+          "headline_forecast_if_yes": "99.2%",
+          "headline_forecast_if_no": "98.4%",
+          "why_it_matters": "This needs one more addition on top of the 39 already in the feed. It separates S1 from S2.",
+          "related_driver": "Pace of KEV additions",
+          "evidence": [
+            "CISA added 10 new vulnerabilities to the KEV Catalog on 2026-11-25.",
+            "CISA added three new vulnerabilities to the KEV Catalog on 2026-11-24.",
+            "CISA added two new vulnerabilities to the KEV Catalog on 2026-11-23.",
+            "CISA added four new vulnerabilities to the KEV Catalog on 2026-11-20.",
+            "In the window from 2026-11-18 to 2026-11-20, CISA added 8 vulnerabilities to the KEV Catalog.",
+            "A weekly KEV review published on 2026-11-24 counted nine vulnerabilities added between 2026-11-16 and 2026-11-20.",
+            "CISA added four new vulnerabilities to the KEV Catalog on 2026-11-18.",
+            "Between 2026-11-03 and 2026-11-17, CISA added 16 vulnerabilities to the KEV Catalog.",
+            "A KEV monthly tracker snapshot fetched on 2026-11-13 counted 13 catalog additions in November 2026 so far.",
+            "CISA added six new vulnerabilities to the KEV Catalog on 2026-11-10.",
+            "The KEV JSON feed version 2026.11.10 contained 1,779 entries and its last dateAdded was 2026-11-10.",
+            "CISA's KEV catalog held 1,773 entries on 2026-11-09, with 289 additions in 2026 up to that date.",
+            "The KEV catalog contained 1,768 entries as of November 6, 2026.",
+            "CISA had added 284 vulnerabilities to the KEV catalog during 2026 through November 6.",
+            "The in-progress November 2026 KEV count was 2 as of the tracker’s November 6, 2026 update, below the question’s threshold of 20.",
+            "CISA added 18 vulnerabilities to the KEV catalog in November 2023.",
+            "CISA added 43 vulnerabilities to the KEV catalog in September 2026.",
+            "CISA added 23 vulnerabilities to the KEV catalog in June 2026.",
+            "CISA added 17 vulnerabilities to the KEV catalog in January 2026.",
+            "CISA added 31 vulnerabilities to the KEV catalog in August 2026.",
+            "CISA added 31 vulnerabilities to the KEV catalog in April 2026.",
+            "CISA added 28 vulnerabilities to the KEV catalog in February 2026.",
+            "CISA added 26 vulnerabilities to the KEV catalog in July 2026.",
+            "CISA added 11 vulnerabilities to the KEV catalog in November 2025.",
+            "CISA added 22 vulnerabilities to the KEV catalog in November 2024.",
+            "CISA added 21 vulnerabilities to the KEV catalog in May 2026.",
+            "CISA added 26 vulnerabilities to the KEV catalog in March 2026.",
+            "CISA added 36 vulnerabilities to the KEV catalog in October 2026.",
+            "Between October 26 and November 4, 2026, CISA added 12 vulnerabilities from 10 vendors to the KEV catalog.",
+            "CISA said it will continue adding vulnerabilities that satisfy its criteria, without specifying a number or timetable.",
+            "Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+            "CVE-2024-27834 had a displayed KEV Date Added of November 4, 2026.",
+            "CISA added 10 vulnerabilities to the KEV catalog in November 2022.",
+            "CVE-2026-119977 had a displayed KEV Date Added of November 3, 2026."
+          ]
+        },
+        {
+          "question": "Will CISA remove from the KEV catalog, or change the Date Added of, any entry originally dated Nov 1-30, 2026 before Dec 1, 2026?",
+          "resolves_by": "2026-12-01",
+          "chance": "9%",
+          "headline_forecast_if_yes": "97.5%",
+          "headline_forecast_if_no": "99.2%",
+          "why_it_matters": "Removals are rare, and it would take about 20 of them to flip the outcome.",
+          "related_driver": "Catalog removals or Date Added revisions",
+          "evidence": []
+        },
+        {
+          "question": "Will CISA add at least one vulnerability to the KEV catalog with a Date Added between Nov 26 and Nov 30, 2026?",
+          "resolves_by": "2026-11-30",
+          "chance": "91%",
+          "headline_forecast_if_yes": "99%",
+          "headline_forecast_if_no": "99%",
+          "why_it_matters": "Thanksgiving week usually brings few additions, but a weekday addition is common.",
+          "related_driver": "Pace of KEV additions",
+          "evidence": [
+            "CISA added 10 new vulnerabilities to the KEV Catalog on 2026-11-25.",
+            "CISA added three new vulnerabilities to the KEV Catalog on 2026-11-24.",
+            "CISA added two new vulnerabilities to the KEV Catalog on 2026-11-23.",
+            "CISA added four new vulnerabilities to the KEV Catalog on 2026-11-20.",
+            "In the window from 2026-11-18 to 2026-11-20, CISA added 8 vulnerabilities to the KEV Catalog.",
+            "A weekly KEV review published on 2026-11-24 counted nine vulnerabilities added between 2026-11-16 and 2026-11-20.",
+            "CISA added four new vulnerabilities to the KEV Catalog on 2026-11-18.",
+            "Between 2026-11-03 and 2026-11-17, CISA added 16 vulnerabilities to the KEV Catalog.",
+            "A KEV monthly tracker snapshot fetched on 2026-11-13 counted 13 catalog additions in November 2026 so far.",
+            "CISA added six new vulnerabilities to the KEV Catalog on 2026-11-10.",
+            "The KEV JSON feed version 2026.11.10 contained 1,779 entries and its last dateAdded was 2026-11-10.",
+            "CISA's KEV catalog held 1,773 entries on 2026-11-09, with 289 additions in 2026 up to that date.",
+            "The KEV catalog contained 1,768 entries as of November 6, 2026.",
+            "CISA had added 284 vulnerabilities to the KEV catalog during 2026 through November 6.",
+            "The in-progress November 2026 KEV count was 2 as of the tracker’s November 6, 2026 update, below the question’s threshold of 20.",
+            "CISA added 18 vulnerabilities to the KEV catalog in November 2023.",
+            "CISA added 43 vulnerabilities to the KEV catalog in September 2026.",
+            "CISA added 23 vulnerabilities to the KEV catalog in June 2026.",
+            "CISA added 17 vulnerabilities to the KEV catalog in January 2026.",
+            "CISA added 31 vulnerabilities to the KEV catalog in August 2026.",
+            "CISA added 31 vulnerabilities to the KEV catalog in April 2026.",
+            "CISA added 28 vulnerabilities to the KEV catalog in February 2026.",
+            "CISA added 26 vulnerabilities to the KEV catalog in July 2026.",
+            "CISA added 11 vulnerabilities to the KEV catalog in November 2025.",
+            "CISA added 22 vulnerabilities to the KEV catalog in November 2024.",
+            "CISA added 21 vulnerabilities to the KEV catalog in May 2026.",
+            "CISA added 26 vulnerabilities to the KEV catalog in March 2026.",
+            "CISA added 36 vulnerabilities to the KEV catalog in October 2026.",
+            "Between October 26 and November 4, 2026, CISA added 12 vulnerabilities from 10 vendors to the KEV catalog.",
+            "CISA said it will continue adding vulnerabilities that satisfy its criteria, without specifying a number or timetable.",
+            "Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+            "CVE-2024-27834 had a displayed KEV Date Added of November 4, 2026.",
+            "CISA added 10 vulnerabilities to the KEV catalog in November 2022.",
+            "CVE-2026-119977 had a displayed KEV Date Added of November 3, 2026."
+          ]
+        },
+        {
+          "question": "Will CISA issue a new emergency directive between Nov 27 and Nov 30, 2026?",
+          "resolves_by": "2026-11-30",
+          "chance": "4%",
+          "headline_forecast_if_yes": "99%",
+          "headline_forecast_if_no": "99%",
+          "why_it_matters": "Emergency directives usually come with KEV additions for the CVEs involved.",
+          "related_driver": "Pace of KEV additions",
+          "evidence": [
+            "CISA added 10 new vulnerabilities to the KEV Catalog on 2026-11-25.",
+            "CISA added three new vulnerabilities to the KEV Catalog on 2026-11-24.",
+            "CISA added two new vulnerabilities to the KEV Catalog on 2026-11-23.",
+            "CISA added four new vulnerabilities to the KEV Catalog on 2026-11-20.",
+            "In the window from 2026-11-18 to 2026-11-20, CISA added 8 vulnerabilities to the KEV Catalog.",
+            "A weekly KEV review published on 2026-11-24 counted nine vulnerabilities added between 2026-11-16 and 2026-11-20.",
+            "CISA added four new vulnerabilities to the KEV Catalog on 2026-11-18.",
+            "Between 2026-11-03 and 2026-11-17, CISA added 16 vulnerabilities to the KEV Catalog.",
+            "A KEV monthly tracker snapshot fetched on 2026-11-13 counted 13 catalog additions in November 2026 so far.",
+            "CISA added six new vulnerabilities to the KEV Catalog on 2026-11-10.",
+            "The KEV JSON feed version 2026.11.10 contained 1,779 entries and its last dateAdded was 2026-11-10.",
+            "CISA's KEV catalog held 1,773 entries on 2026-11-09, with 289 additions in 2026 up to that date.",
+            "The KEV catalog contained 1,768 entries as of November 6, 2026.",
+            "CISA had added 284 vulnerabilities to the KEV catalog during 2026 through November 6.",
+            "The in-progress November 2026 KEV count was 2 as of the tracker’s November 6, 2026 update, below the question’s threshold of 20.",
+            "CISA added 18 vulnerabilities to the KEV catalog in November 2023.",
+            "CISA added 43 vulnerabilities to the KEV catalog in September 2026.",
+            "CISA added 23 vulnerabilities to the KEV catalog in June 2026.",
+            "CISA added 17 vulnerabilities to the KEV catalog in January 2026.",
+            "CISA added 31 vulnerabilities to the KEV catalog in August 2026.",
+            "CISA added 31 vulnerabilities to the KEV catalog in April 2026.",
+            "CISA added 28 vulnerabilities to the KEV catalog in February 2026.",
+            "CISA added 26 vulnerabilities to the KEV catalog in July 2026.",
+            "CISA added 11 vulnerabilities to the KEV catalog in November 2025.",
+            "CISA added 22 vulnerabilities to the KEV catalog in November 2024.",
+            "CISA added 21 vulnerabilities to the KEV catalog in May 2026.",
+            "CISA added 26 vulnerabilities to the KEV catalog in March 2026.",
+            "CISA added 36 vulnerabilities to the KEV catalog in October 2026.",
+            "Between October 26 and November 4, 2026, CISA added 12 vulnerabilities from 10 vendors to the KEV catalog.",
+            "CISA said it will continue adding vulnerabilities that satisfy its criteria, without specifying a number or timetable.",
+            "Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+            "CVE-2024-27834 had a displayed KEV Date Added of November 4, 2026.",
+            "CISA added 10 vulnerabilities to the KEV catalog in November 2022.",
+            "CVE-2026-119977 had a displayed KEV Date Added of November 3, 2026."
+          ]
+        }
+      ],
+      "companies": [
+        {
+          "name": "CISA",
+          "role": "catalog maintainer",
+          "why": "The Cybersecurity and Infrastructure Security Agency (CISA) adds entries to the Known Exploited Vulnerabilities catalog, including 10 on Nov 25, 2026."
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-25",
+          "claim": "CISA added 10 new vulnerabilities to the KEV Catalog on 2026-11-25.",
+          "why_it_matters": "Ten additions on Nov 25, 2026 raise the November count well toward the threshold, pushing the probability up.",
+          "direction": "raises the forecast",
+          "source": "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "date": "2026-11-24",
+          "claim": "CISA added three new vulnerabilities to the KEV Catalog on 2026-11-24.",
+          "why_it_matters": "Three additions on Nov 24, 2026 add to the November count, raising the probability of reaching the threshold.",
+          "direction": "raises the forecast",
+          "source": "https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "date": "2026-11-23",
+          "claim": "CISA added two new vulnerabilities to the KEV Catalog on 2026-11-23.",
+          "why_it_matters": "Two additions on Nov 23, 2026 add to the November count, raising the probability of reaching the threshold.",
+          "direction": "raises the forecast",
+          "source": "https://www.cisa.gov/news-events/alerts/2026/11/23/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "date": "2026-11-20",
+          "claim": "CISA added four new vulnerabilities to the KEV Catalog on 2026-11-20.",
+          "why_it_matters": "Four additions on Nov 20, 2026 add to the November count, raising the probability of reaching the threshold.",
+          "direction": "raises the forecast",
+          "source": "https://www.cisa.gov/news-events/alerts/2026/11/20/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "date": "2026-11-20",
+          "claim": "In the window from 2026-11-18 to 2026-11-20, CISA added 8 vulnerabilities to the KEV Catalog.",
+          "why_it_matters": "Eight additions between Nov 18 and Nov 20, 2026 lift the November count, raising the probability.",
+          "direction": "raises the forecast",
+          "source": "https://gociux.com/insights/kev-digest-2026-11-20"
+        },
+        {
+          "date": "2026-11-20",
+          "claim": "A weekly KEV review published on 2026-11-24 counted nine vulnerabilities added between 2026-11-16 and 2026-11-20.",
+          "why_it_matters": "Nine additions between Nov 16 and Nov 20, 2026 lift the November count, raising the probability.",
+          "direction": "raises the forecast",
+          "source": "https://cyber-threat.net/weekly-kev-changes-2026-11-23/"
+        },
+        {
+          "date": "2026-11-18",
+          "claim": "CISA added four new vulnerabilities to the KEV Catalog on 2026-11-18.",
+          "why_it_matters": "Four additions on Nov 18, 2026 add to the November count, raising the probability of reaching the threshold.",
+          "direction": "raises the forecast",
+          "source": "https://www.cisa.gov/news-events/alerts/2026/11/18/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "date": "2026-11-17",
+          "claim": "Between 2026-11-03 and 2026-11-17, CISA added 16 vulnerabilities to the KEV Catalog.",
+          "why_it_matters": "These early and mid-November additions bring the monthly count close to the threshold, raising the probability of YES.",
+          "direction": "raises the forecast",
+          "source": "https://theterminal.space/security/cisa-kev-november-three-day-triage-vs-14-day"
+        },
+        {
+          "date": "2026-11-13",
+          "claim": "A KEV monthly tracker snapshot fetched on 2026-11-13 counted 13 catalog additions in November 2026 so far.",
+          "why_it_matters": "Thirteen November additions counted by Nov 13, 2026 show steady progress toward the threshold, raising the probability.",
+          "direction": "raises the forecast",
+          "source": "https://defend.network/research/kev-monthly.html"
+        },
+        {
+          "date": "2026-11-10",
+          "claim": "CISA added six new vulnerabilities to the KEV Catalog on 2026-11-10.",
+          "why_it_matters": "Six additions on Nov 10, 2026 add to the November count, raising the probability of reaching the threshold.",
+          "direction": "raises the forecast",
+          "source": "https://www.cisa.gov/news-events/alerts/2026/11/10/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "date": "2026-11-10",
+          "claim": "The KEV JSON feed version 2026.11.10 contained 1,779 entries and its last dateAdded was 2026-11-10.",
+          "why_it_matters": "A feed update dated Nov 10, 2026 confirms new November entries, supporting the addition pace and raising the probability.",
+          "direction": "raises the forecast",
+          "source": "https://keensafe.com/resources/blog/kev-exploitation-timelines-analysis"
+        },
+        {
+          "date": "2026-11-09",
+          "claim": "CISA's KEV catalog held 1,773 entries on 2026-11-09, with 289 additions in 2026 up to that date.",
+          "why_it_matters": "This year-to-date total shows a steady pace of additions, supporting the November count and raising the probability of YES.",
+          "direction": "raises the forecast",
+          "source": "https://www.hackthehammer.com/known-exploited-vulnerabilities-statistics/"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "The KEV catalog contained 1,768 entries as of November 6, 2026.",
+          "why_it_matters": "This establishes the catalog's total size on Nov 6, 2026, a baseline for counting November additions.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA had added 284 vulnerabilities to the KEV catalog during 2026 through November 6.",
+          "why_it_matters": "This establishes the year-to-date addition total through Nov 6, 2026 as context for the monthly pace.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "The in-progress November 2026 KEV count was 2 as of the tracker’s November 6, 2026 update, below the question’s threshold of 20.",
+          "why_it_matters": "This establishes that the November count stood well below the threshold early in the month, on Nov 6, 2026.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 18 vulnerabilities to the KEV catalog in November 2023.",
+          "why_it_matters": "This establishes a November 2023 total just under the threshold, a historical reference for the monthly count.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 43 vulnerabilities to the KEV catalog in September 2026.",
+          "why_it_matters": "This establishes a September 2026 total well above the threshold, showing that recent months can exceed it.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 23 vulnerabilities to the KEV catalog in June 2026.",
+          "why_it_matters": "This establishes a June 2026 total above the threshold, a reference point for the monthly pace.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 17 vulnerabilities to the KEV catalog in January 2026.",
+          "why_it_matters": "This establishes a January 2026 total below the threshold, showing that some months fall short.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 31 vulnerabilities to the KEV catalog in August 2026.",
+          "why_it_matters": "This establishes an August 2026 total above the threshold, a reference point for the monthly pace.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 31 vulnerabilities to the KEV catalog in April 2026.",
+          "why_it_matters": "This establishes an April 2026 total above the threshold, a reference point for the monthly pace.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 28 vulnerabilities to the KEV catalog in February 2026.",
+          "why_it_matters": "This establishes a February 2026 total above the threshold, a reference point for the monthly pace.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 26 vulnerabilities to the KEV catalog in July 2026.",
+          "why_it_matters": "This establishes a July 2026 total above the threshold, a reference point for the monthly pace.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 11 vulnerabilities to the KEV catalog in November 2025.",
+          "why_it_matters": "This establishes a November 2025 total well below the threshold, a historical reference for November counts.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 22 vulnerabilities to the KEV catalog in November 2024.",
+          "why_it_matters": "This establishes a November 2024 total just above the threshold, a historical reference for November counts.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 21 vulnerabilities to the KEV catalog in May 2026.",
+          "why_it_matters": "This establishes a May 2026 total just above the threshold, a reference point for the monthly pace.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 26 vulnerabilities to the KEV catalog in March 2026.",
+          "why_it_matters": "This establishes a March 2026 total above the threshold, a reference point for the monthly pace.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-06",
+          "claim": "CISA added 36 vulnerabilities to the KEV catalog in October 2026.",
+          "why_it_matters": "This establishes an October 2026 total above the threshold, showing the pace in the month before November.",
+          "direction": "context",
+          "source": "www.immunitysec.com"
+        },
+        {
+          "date": "2026-11-05",
+          "claim": "Between October 26 and November 4, 2026, CISA added 12 vulnerabilities from 10 vendors to the KEV catalog.",
+          "why_it_matters": "Additions from late October through Nov 4, 2026 show an active pace that lifts the November count and the probability.",
+          "direction": "raises the forecast",
+          "source": "vulnerabilities.cyfenced.com"
+        },
+        {
+          "date": "2026-11-04",
+          "claim": "CISA said it will continue adding vulnerabilities that satisfy its criteria, without specifying a number or timetable.",
+          "why_it_matters": "This establishes that the agency set no fixed number or schedule for additions to the catalog.",
+          "direction": "context",
+          "source": "www.cisa.gov"
+        },
+        {
+          "date": "2026-11-04",
+          "claim": "Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.",
+          "why_it_matters": "This establishes the criteria an entry must meet before it can be added to the catalog.",
+          "direction": "context",
+          "source": "www.cisa.gov"
+        },
+        {
+          "date": "2026-11-04",
+          "claim": "CVE-2024-27834 had a displayed KEV Date Added of November 4, 2026.",
+          "why_it_matters": "An entry displayed with a Date Added of Nov 4, 2026 counts toward the November total, raising the probability.",
+          "direction": "raises the forecast",
+          "source": "www.cisa.gov"
+        },
+        {
+          "date": "2026-11-04",
+          "claim": "CISA added 10 vulnerabilities to the KEV catalog in November 2022.",
+          "why_it_matters": "This establishes a November 2022 total well below the threshold, a historical low reference for November counts.",
+          "direction": "context",
+          "source": "hard.fyi"
+        },
+        {
+          "date": "2026-11-03",
+          "claim": "CVE-2026-119977 had a displayed KEV Date Added of November 3, 2026.",
+          "why_it_matters": "An entry displayed with a Date Added of Nov 3, 2026 counts toward the November total, raising the probability.",
+          "direction": "raises the forecast",
+          "source": "www.cisa.gov"
+        },
+        {
+          "date": "n/a",
+          "claim": "CISA maintains the KEV catalog as an authoritative source of vulnerabilities exploited in the wild.",
+          "why_it_matters": "This establishes the agency's catalog as the authoritative source whose displayed Date Added values decide resolution.",
+          "direction": "context",
+          "source": "www.cisa.gov"
+        }
+      ],
+      "related_markets": [
+        {
+          "market_question": "CISA emergency directive issued by December 31, 2026?",
+          "market_price": "21%",
+          "ends": "2027-01-01T04:59:00Z"
+        }
+      ],
+      "name": "CISA Known Exploited Vulnerabilities count"
+    },
+    {
+      "question": "Will the 7-day moving average of transit calls through the Strait of Hormuz be above 60 before January 1, 2028?",
+      "as_of": "2026-11-27T07:39:41+00:00",
+      "resolves_by": "2028-01-01T14:59:00Z",
+      "forecast": "33.3%",
+      "previous_forecast": {
+        "forecast": "57.1%",
+        "as_of": "2026-10-22T15:00:45.057Z"
+      },
+      "reasoning": "We put the probability at 33% because the PortWatch average has mostly stayed in single digits since March 2026, and it peaked at 31.86 on June 29, 2026 before that month's framework collapsed. A new US–Iran framework reported Nov 27, 2026 still lacks Trump's approval.",
+      "resolution_rules": "If the 7-day moving average of transit calls through the Strait of Hormuz as reported by the IMF PortWatch is above 60 before January 1, 2028, then the market resolves to Yes.\nCaveat: The venue catalog does not expose description history; this text may include a later edit and must be treated as contract wording, not dated evidence.",
+      "qualifying_event": "At any time before 1 January 2028, IMF PortWatch reports a 7-day moving average of daily transit calls through the Strait of Hormuz strictly above 60. One reported crossing settles YES, however brief, subject to PortWatch revisions (F17). The latest reading is 2.7 through 2026-11-22. The last value at or above 60 was on 2 March 2026, and the post-war peak was 31.86 on 29 June 2026.",
+      "resolution_source": "https://external-api.kalshi.com/trade-api/v2/markets/KXHORMUZNORM-26MAR17-B280101",
+      "drivers": [
+        {
+          "name": "US-Iran political agreement / ceasefire",
+          "direction": "pushes the forecast up",
+          "mechanism": "A signed and implemented reopening deal or effective ceasefire removes Iran's stated precondition for reopening and allows shipowners to resume transits.",
+          "what_to_watch": "Resolution of US-Iran Hormuz Agreement and Effective Ceasefire markets (5087228, 6831497); a Trump sign-off on the 60-day MOU",
+          "current_reading": "As of Nov 27, 2026, a tentative US-Iran framework for a 60-day memorandum of understanding lacked President Trump's sign-off, and Iran demanded its terms be implemented first; no deal lowers the probability of YES.",
+          "evidence": [
+            "On 27 November 2026, reports said the United States and Iran had reached a tentative framework for a 60-day memorandum of understanding aimed at reopening the Strait of Hormuz, but President Donald Trump had not yet signed off.",
+            "On 26 November 2026, Iranian Foreign Minister Abbas Araghchi said Iran's demands must be met and implemented before the Strait of Hormuz is reopened.",
+            "Fitch expected a durable agreement to reopen the Strait of Hormuz in early 2027.",
+            "Iranian parliament speaker Mohammad Bagher Ghalibaf said on October 4, 2026 that the Strait of Hormuz would not open until Iran's seven conditions were met.",
+            "A June 17, 2026 US-Iran framework intended to reopen the Strait of Hormuz toll-free for 60 days failed to produce a lasting reopening after the ceasefire frayed within days.",
+            "President Donald Trump publicly rejected on September 26, 2026 an Iranian proposal to reopen the Strait of Hormuz and end fighting within seven days.",
+            "Iranian army spokesperson Mohammad Akraminia said on October 16, 2026 that Iran would reopen the Strait of Hormuz if the United States left the region.",
+            "The International Monetary Fund expected the Strait of Hormuz to be fully open to shipping by March 2027.",
+            "Kpler shifted its base case on October 1, 2026 toward slower, uneven Strait of Hormuz normalization under continued conflict rather than reopening triggered by a comprehensive political agreement."
+          ]
+        },
+        {
+          "name": "Iranian military enforcement and attacks on shipping",
+          "direction": "pushes the forecast down",
+          "mechanism": "Strikes, mines and IRGC orders to keep the strait closed deter transits and keep the threat level SEVERE.",
+          "what_to_watch": "UKMTO weekly attack count; JMIC threat level",
+          "current_reading": "As of Nov 12, 2026, the Joint Maritime Information Centre still rated the strait SEVERE, after 10 attacks in the week before Oct 16, 2026; this lowers the probability of YES.",
+          "evidence": [
+            "On 26 November 2026, Iran's Revolutionary Guards spokesman Hossein Mohebbi said the force was using heavy firepower to keep the Strait of Hormuz closed.",
+            "On 23 November 2026, Iran's army commander-in-chief Major General Amir Hatami ordered his navy to close the Strait of Hormuz further day by day until Washington met Tehran's conditions.",
+            "As of 12 November 2026, JMIC continued to assess the Strait of Hormuz as SEVERE, meaning deliberate hostile action was considered highly likely.",
+            "Tehran said seven oil tankers caught fire or were damaged in the Strait of Hormuz overnight on October 21-22, 2026 after being hit by Iran or striking naval mines.",
+            "IndustryWeek assessed the Strait of Hormuz as severely constrained on October 19, 2026, with commercial-vessel attacks continuing at an elevated rate.",
+            "UKMTO recorded 10 attacks in the Strait of Hormuz during the seven days preceding its October 16, 2026 weekly report.",
+            "A container ship struck by an unidentified projectile on October 13, 2026 caught fire, drifted and sank the following day, according to UKMTO.",
+            "BBC Verify found that 12 vessels were attacked between October 5 and October 11, 2026, the largest weekly number reported to UKMTO since the war began."
+          ]
+        },
+        {
+          "name": "Commercial traffic momentum and insurer confidence",
+          "direction": "pushes the forecast up",
+          "mechanism": "Rising non-Iranian transits and restored war-risk cover build traffic toward the threshold. Stalled momentum keeps averages in single digits.",
+          "what_to_watch": "IMF PortWatch daily and 7-day Hormuz transit calls; Lloyd's List monthly non-Iranian transits",
+          "current_reading": "International Monetary Fund PortWatch's seven-day mean stood at 2.7 transit calls through Nov 22, 2026; this level, far below the threshold, lowers the probability of YES.",
+          "evidence": [
+            "As of 27 November 2026, a rolling seven-day average of Strait of Hormuz crossings stood at 6.1 a day, about 7% of the pre-crisis normal of 84.8 a day.",
+            "Six vessels transited the Strait of Hormuz on 24 November 2026, about 7% of the pre-crisis norm of roughly 88 per day.",
+            "IMF PortWatch recorded 1 ship transit through the Strait of Hormuz on 22 November 2026, with a seven-day average of 2.7 ships a day and a thirty-day average of 3.2.",
+            "IMF PortWatch's AIS-based series extended to 8 November 2026 showed 27 transit calls for 2 to 8 November, under four a day.",
+            "IMF PortWatch's seven-day average was 4.4 transit calls a day on 1 November 2026 and had last been at or above 60 on 2 March 2026.",
+            "In October 2026, the Strait of Hormuz averaged 3.8 transits a day, of which 0.7 were tankers, according to IMF PortWatch.",
+            "IMF PortWatch data through October 18, 2026 showed a seven-day average of 3.7 Strait of Hormuz crossings, far below the question's above-60 threshold.",
+            "IMF PortWatch's highest daily Strait of Hormuz count in the 90 days through October 18, 2026 was 10 crossings on August 8.",
+            "The International Monetary Fund expected Strait of Hormuz shipping to return to pre-war levels by October 2027, before the resolution deadline.",
+            "Non-Iranian-linked westbound Hormuz transits rose to at least 231 in September 2026 from 198 in August and 160 in July.",
+            "At least 477 non-Iranian-linked Hormuz transits were tracked in September 2026, the highest monthly number since the war began at the end of February.",
+            "Kpler assessed that full reopening of the Strait of Hormuz should not be expected within the six months following October 1, 2026, but projected an extended recovery through 2027.",
+            "Kpler observed that Hormuz transits had risen despite persistent hostilities by October 1, 2026.",
+            "PortWatch weekly averages remained between 1 and 6 transits per day in 24 of the 30 weeks from March 2 through September 27, 2026.",
+            "PortWatch's highest single-day Strait of Hormuz count after March 2, 2026 was 51 on June 24.",
+            "The highest PortWatch weekly average after the March traffic collapse was 30.4 daily transits in the week beginning June 22, 2026, still below the question's above-60 threshold.",
+            "IMF PortWatch's seven-day moving average peaked at 31.86 on June 29, 2026 during the period beginning May 11, 2026."
+          ]
+        },
+        {
+          "name": "AIS visibility of transits",
+          "direction": "pushes the forecast up",
+          "mechanism": "Dark convoy passages and AIS gaps hide real traffic from the PortWatch series. Wider AIS use as risk falls raises the measured count toward true traffic.",
+          "what_to_watch": "Share of dark transits (Windward) and the gap between Vortexa/JMIC counts and PortWatch counts",
+          "current_reading": "Through Nov 19, 2026, Vortexa's crude, fuel and liquefied natural gas seven-day average exceeded 26, versus PortWatch's 2.7 through Nov 22, 2026; hidden traffic lowers the probability of YES.",
+          "evidence": [
+            "According to Vortexa data, the seven-day moving average of crossings by vessels carrying crude oil, fuel and LNG through the Strait of Hormuz stood above 26 vessels in the period up to 19 November 2026.",
+            "PortWatch cautions that its published AIS-derived crossing series may lag and be revised.",
+            "Lloyd's List Intelligence counted 124 non-Iranian-linked Hormuz transits from September 21 through September 27, 2026, while its methodology covers cargo-carrying vessels over 10,000 deadweight tonnes rather than the PortWatch AIS series.",
+            "Windward assessed that 52% of September 2026 Hormuz transits were dark convoy passages, while AIS- and satellite-visible transits averaged 13 per day."
+          ]
+        },
+        {
+          "name": "US-facilitated escort operations",
+          "direction": "pushes the forecast up",
+          "mechanism": "US-escorted convoys add transits independently of any Iranian agreement, though they may sail dark.",
+          "what_to_watch": "JMIC-cited counts of US-facilitated crossings per period",
+          "current_reading": "The Joint Maritime Information Centre cited 114 U.S.-facilitated crossings from Nov 19 to Nov 21, 2026; this escort traffic raises the probability of YES, though it may sail dark.",
+          "evidence": [
+            "JMIC cited 114 U.S.-facilitated crossings through the Strait of Hormuz from 19 to 21 November 2026."
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "Effective closure persists",
+          "description": "Iranian enforcement continues and talks fail. The PortWatch 7-day average stays mostly below about 10 through 2027.",
+          "resolves": "no",
+          "share_of_outcomes": "37.7%"
+        },
+        {
+          "name": "Partial recovery stalls below 60",
+          "description": "Hostilities ease or a partial deal is reached, and traffic recovers into roughly the 10-60 range. Insurance limits, mines, tolls, or dark (non-AIS) transits keep the PortWatch average from ever exceeding 60 before 2028.",
+          "resolves": "no",
+          "share_of_outcomes": "28.9%"
+        },
+        {
+          "name": "Sustained recovery above 60",
+          "description": "A US-Iran agreement or durable de-escalation reopens the strait. Traffic climbs toward the pre-war level of about 85 a day, and the PortWatch 7-day average stays above 60 before 2028.",
+          "resolves": "yes",
+          "share_of_outcomes": "26.2%"
+        },
+        {
+          "name": "Transient crossing only",
+          "description": "No durable normalization, but a short surge such as an escorted convoy wave, a backlog release during a temporary truce, or a data revision pushes the reported 7-day average above 60 at least once. It then falls back.",
+          "resolves": "yes",
+          "share_of_outcomes": "7.1%"
+        }
+      ],
+      "pathways": [
+        {
+          "name": "Deal then sustained reopening",
+          "steps": [
+            "US and Iran reach a Hormuz agreement by end of 2026.",
+            "US announces end of the Iranian blockade by March 2027.",
+            "JMIC lowers Hormuz threat assessment below SEVERE.",
+            "War-risk cover returns and shipowners resume regular transits.",
+            "PortWatch 7-day average exceeds 60 before October 2027."
+          ]
+        },
+        {
+          "name": "Late 2027 de-escalation recovery",
+          "steps": [
+            "No Hormuz agreement is reached by end of 2026.",
+            "PortWatch average stays below 60 through March 2027.",
+            "A durable US-Iran settlement is reached during 2027.",
+            "Ships switch AIS back on as risk falls, raising measured counts."
+          ]
+        },
+        {
+          "name": "Truce backlog spike",
+          "steps": [
+            "A temporary US-Iran ceasefire takes effect by end of 2026.",
+            "Backlogged tankers and escorted convoys surge through with AIS on.",
+            "PortWatch 7-day average exceeds 30 between December 2026 and March 2027.",
+            "Ceasefire frays and traffic falls back to low levels."
+          ]
+        },
+        {
+          "name": "Partial deal, constrained traffic",
+          "steps": [
+            "An effective ceasefire is in place by end of 2026.",
+            "JMIC keeps the threat level at SEVERE through March 2027.",
+            "PortWatch average exceeds 30 but momentum stalls.",
+            "Mines, tolls, and dark transits cap measured PortWatch traffic."
+          ]
+        },
+        {
+          "name": "Closure persists",
+          "steps": [
+            "IRGC continues attacks and orders tightening closure day by day.",
+            "No Hormuz agreement is reached by end of 2026.",
+            "PortWatch average never exceeds 30 through March 2027.",
+            "PortWatch average stays below 60 through September 2027."
+          ]
+        }
+      ],
+      "subquestions": [
+        {
+          "question": "Will the 7-day moving average of transit calls through the Strait of Hormuz be above 60 before October 1, 2027?",
+          "resolves_by": "2027-09-30",
+          "chance": "27%",
+          "headline_forecast_if_yes": "92.5%",
+          "headline_forecast_if_no": "11.4%",
+          "why_it_matters": "An earlier deadline in the same family; YES implies YES here.",
+          "related_driver": "Commercial traffic momentum and insurer confidence",
+          "evidence": [
+            "As of 27 November 2026, a rolling seven-day average of Strait of Hormuz crossings stood at 6.1 a day, about 7% of the pre-crisis normal of 84.8 a day.",
+            "Six vessels transited the Strait of Hormuz on 24 November 2026, about 7% of the pre-crisis norm of roughly 88 per day.",
+            "IMF PortWatch recorded 1 ship transit through the Strait of Hormuz on 22 November 2026, with a seven-day average of 2.7 ships a day and a thirty-day average of 3.2.",
+            "IMF PortWatch's AIS-based series extended to 8 November 2026 showed 27 transit calls for 2 to 8 November, under four a day.",
+            "IMF PortWatch's seven-day average was 4.4 transit calls a day on 1 November 2026 and had last been at or above 60 on 2 March 2026.",
+            "In October 2026, the Strait of Hormuz averaged 3.8 transits a day, of which 0.7 were tankers, according to IMF PortWatch.",
+            "IMF PortWatch data through October 18, 2026 showed a seven-day average of 3.7 Strait of Hormuz crossings, far below the question's above-60 threshold.",
+            "IMF PortWatch's highest daily Strait of Hormuz count in the 90 days through October 18, 2026 was 10 crossings on August 8.",
+            "The International Monetary Fund expected Strait of Hormuz shipping to return to pre-war levels by October 2027, before the resolution deadline.",
+            "Non-Iranian-linked westbound Hormuz transits rose to at least 231 in September 2026 from 198 in August and 160 in July.",
+            "At least 477 non-Iranian-linked Hormuz transits were tracked in September 2026, the highest monthly number since the war began at the end of February.",
+            "Kpler assessed that full reopening of the Strait of Hormuz should not be expected within the six months following October 1, 2026, but projected an extended recovery through 2027.",
+            "Kpler observed that Hormuz transits had risen despite persistent hostilities by October 1, 2026.",
+            "PortWatch weekly averages remained between 1 and 6 transits per day in 24 of the 30 weeks from March 2 through September 27, 2026.",
+            "PortWatch's highest single-day Strait of Hormuz count after March 2, 2026 was 51 on June 24.",
+            "The highest PortWatch weekly average after the March traffic collapse was 30.4 daily transits in the week beginning June 22, 2026, still below the question's above-60 threshold.",
+            "IMF PortWatch's seven-day moving average peaked at 31.86 on June 29, 2026 during the period beginning May 11, 2026."
+          ]
+        },
+        {
+          "question": "Will the 7-day moving average of transit calls through the Strait of Hormuz be above 60 before July 1, 2027?",
+          "resolves_by": "2027-06-30",
+          "chance": "19.5%",
+          "headline_forecast_if_yes": "92%",
+          "headline_forecast_if_no": "19.1%",
+          "why_it_matters": "An earlier deadline in the same family; YES implies YES here.",
+          "related_driver": "Commercial traffic momentum and insurer confidence",
+          "evidence": [
+            "As of 27 November 2026, a rolling seven-day average of Strait of Hormuz crossings stood at 6.1 a day, about 7% of the pre-crisis normal of 84.8 a day.",
+            "Six vessels transited the Strait of Hormuz on 24 November 2026, about 7% of the pre-crisis norm of roughly 88 per day.",
+            "IMF PortWatch recorded 1 ship transit through the Strait of Hormuz on 22 November 2026, with a seven-day average of 2.7 ships a day and a thirty-day average of 3.2.",
+            "IMF PortWatch's AIS-based series extended to 8 November 2026 showed 27 transit calls for 2 to 8 November, under four a day.",
+            "IMF PortWatch's seven-day average was 4.4 transit calls a day on 1 November 2026 and had last been at or above 60 on 2 March 2026.",
+            "In October 2026, the Strait of Hormuz averaged 3.8 transits a day, of which 0.7 were tankers, according to IMF PortWatch.",
+            "IMF PortWatch data through October 18, 2026 showed a seven-day average of 3.7 Strait of Hormuz crossings, far below the question's above-60 threshold.",
+            "IMF PortWatch's highest daily Strait of Hormuz count in the 90 days through October 18, 2026 was 10 crossings on August 8.",
+            "The International Monetary Fund expected Strait of Hormuz shipping to return to pre-war levels by October 2027, before the resolution deadline.",
+            "Non-Iranian-linked westbound Hormuz transits rose to at least 231 in September 2026 from 198 in August and 160 in July.",
+            "At least 477 non-Iranian-linked Hormuz transits were tracked in September 2026, the highest monthly number since the war began at the end of February.",
+            "Kpler assessed that full reopening of the Strait of Hormuz should not be expected within the six months following October 1, 2026, but projected an extended recovery through 2027.",
+            "Kpler observed that Hormuz transits had risen despite persistent hostilities by October 1, 2026.",
+            "PortWatch weekly averages remained between 1 and 6 transits per day in 24 of the 30 weeks from March 2 through September 27, 2026.",
+            "PortWatch's highest single-day Strait of Hormuz count after March 2, 2026 was 51 on June 24.",
+            "The highest PortWatch weekly average after the March traffic collapse was 30.4 daily transits in the week beginning June 22, 2026, still below the question's above-60 threshold.",
+            "IMF PortWatch's seven-day moving average peaked at 31.86 on June 29, 2026 during the period beginning May 11, 2026."
+          ]
+        },
+        {
+          "question": "US announces end of Iranian blockade by March 31, 2027?",
+          "resolves_by": "2027-03-31",
+          "chance": "50.5%",
+          "headline_forecast_if_yes": "46.8%",
+          "headline_forecast_if_no": "19.6%",
+          "why_it_matters": "An official end of the blockade would likely precede insurer return and a traffic rebound.",
+          "related_driver": "US-Iran political agreement / ceasefire",
+          "evidence": [
+            "On 27 November 2026, reports said the United States and Iran had reached a tentative framework for a 60-day memorandum of understanding aimed at reopening the Strait of Hormuz, but President Donald Trump had not yet signed off.",
+            "On 26 November 2026, Iranian Foreign Minister Abbas Araghchi said Iran's demands must be met and implemented before the Strait of Hormuz is reopened.",
+            "Fitch expected a durable agreement to reopen the Strait of Hormuz in early 2027.",
+            "Iranian parliament speaker Mohammad Bagher Ghalibaf said on October 4, 2026 that the Strait of Hormuz would not open until Iran's seven conditions were met.",
+            "A June 17, 2026 US-Iran framework intended to reopen the Strait of Hormuz toll-free for 60 days failed to produce a lasting reopening after the ceasefire frayed within days.",
+            "President Donald Trump publicly rejected on September 26, 2026 an Iranian proposal to reopen the Strait of Hormuz and end fighting within seven days.",
+            "Iranian army spokesperson Mohammad Akraminia said on October 16, 2026 that Iran would reopen the Strait of Hormuz if the United States left the region.",
+            "The International Monetary Fund expected the Strait of Hormuz to be fully open to shipping by March 2027.",
+            "Kpler shifted its base case on October 1, 2026 toward slower, uneven Strait of Hormuz normalization under continued conflict rather than reopening triggered by a comprehensive political agreement."
+          ]
+        },
+        {
+          "question": "Will the 7-day moving average of transit calls through the Strait of Hormuz be above 60 before April 1, 2027?",
+          "resolves_by": "2027-03-31",
+          "chance": "12%",
+          "headline_forecast_if_yes": "89.3%",
+          "headline_forecast_if_no": "25.7%",
+          "why_it_matters": "YES on this earlier deadline implies YES on the key question.",
+          "related_driver": "Commercial traffic momentum and insurer confidence",
+          "evidence": [
+            "As of 27 November 2026, a rolling seven-day average of Strait of Hormuz crossings stood at 6.1 a day, about 7% of the pre-crisis normal of 84.8 a day.",
+            "Six vessels transited the Strait of Hormuz on 24 November 2026, about 7% of the pre-crisis norm of roughly 88 per day.",
+            "IMF PortWatch recorded 1 ship transit through the Strait of Hormuz on 22 November 2026, with a seven-day average of 2.7 ships a day and a thirty-day average of 3.2.",
+            "IMF PortWatch's AIS-based series extended to 8 November 2026 showed 27 transit calls for 2 to 8 November, under four a day.",
+            "IMF PortWatch's seven-day average was 4.4 transit calls a day on 1 November 2026 and had last been at or above 60 on 2 March 2026.",
+            "In October 2026, the Strait of Hormuz averaged 3.8 transits a day, of which 0.7 were tankers, according to IMF PortWatch.",
+            "IMF PortWatch data through October 18, 2026 showed a seven-day average of 3.7 Strait of Hormuz crossings, far below the question's above-60 threshold.",
+            "IMF PortWatch's highest daily Strait of Hormuz count in the 90 days through October 18, 2026 was 10 crossings on August 8.",
+            "The International Monetary Fund expected Strait of Hormuz shipping to return to pre-war levels by October 2027, before the resolution deadline.",
+            "Non-Iranian-linked westbound Hormuz transits rose to at least 231 in September 2026 from 198 in August and 160 in July.",
+            "At least 477 non-Iranian-linked Hormuz transits were tracked in September 2026, the highest monthly number since the war began at the end of February.",
+            "Kpler assessed that full reopening of the Strait of Hormuz should not be expected within the six months following October 1, 2026, but projected an extended recovery through 2027.",
+            "Kpler observed that Hormuz transits had risen despite persistent hostilities by October 1, 2026.",
+            "PortWatch weekly averages remained between 1 and 6 transits per day in 24 of the 30 weeks from March 2 through September 27, 2026.",
+            "PortWatch's highest single-day Strait of Hormuz count after March 2, 2026 was 51 on June 24.",
+            "The highest PortWatch weekly average after the March traffic collapse was 30.4 daily transits in the week beginning June 22, 2026, still below the question's above-60 threshold.",
+            "IMF PortWatch's seven-day moving average peaked at 31.86 on June 29, 2026 during the period beginning May 11, 2026."
+          ]
+        },
+        {
+          "question": "Will the IMF PortWatch 7-day moving average of Strait of Hormuz transit calls exceed 30 at any point between December 1, 2026 and March 31, 2027?",
+          "resolves_by": "2027-03-31",
+          "chance": "36%",
+          "headline_forecast_if_yes": "49.4%",
+          "headline_forecast_if_no": "24.3%",
+          "why_it_matters": "The June 2026 truce produced a peak of about 31.9 (F39). Exceeding that level again would signal a recovery trajectory.",
+          "related_driver": "Commercial traffic momentum and insurer confidence",
+          "evidence": [
+            "As of 27 November 2026, a rolling seven-day average of Strait of Hormuz crossings stood at 6.1 a day, about 7% of the pre-crisis normal of 84.8 a day.",
+            "Six vessels transited the Strait of Hormuz on 24 November 2026, about 7% of the pre-crisis norm of roughly 88 per day.",
+            "IMF PortWatch recorded 1 ship transit through the Strait of Hormuz on 22 November 2026, with a seven-day average of 2.7 ships a day and a thirty-day average of 3.2.",
+            "IMF PortWatch's AIS-based series extended to 8 November 2026 showed 27 transit calls for 2 to 8 November, under four a day.",
+            "IMF PortWatch's seven-day average was 4.4 transit calls a day on 1 November 2026 and had last been at or above 60 on 2 March 2026.",
+            "In October 2026, the Strait of Hormuz averaged 3.8 transits a day, of which 0.7 were tankers, according to IMF PortWatch.",
+            "IMF PortWatch data through October 18, 2026 showed a seven-day average of 3.7 Strait of Hormuz crossings, far below the question's above-60 threshold.",
+            "IMF PortWatch's highest daily Strait of Hormuz count in the 90 days through October 18, 2026 was 10 crossings on August 8.",
+            "The International Monetary Fund expected Strait of Hormuz shipping to return to pre-war levels by October 2027, before the resolution deadline.",
+            "Non-Iranian-linked westbound Hormuz transits rose to at least 231 in September 2026 from 198 in August and 160 in July.",
+            "At least 477 non-Iranian-linked Hormuz transits were tracked in September 2026, the highest monthly number since the war began at the end of February.",
+            "Kpler assessed that full reopening of the Strait of Hormuz should not be expected within the six months following October 1, 2026, but projected an extended recovery through 2027.",
+            "Kpler observed that Hormuz transits had risen despite persistent hostilities by October 1, 2026.",
+            "PortWatch weekly averages remained between 1 and 6 transits per day in 24 of the 30 weeks from March 2 through September 27, 2026.",
+            "PortWatch's highest single-day Strait of Hormuz count after March 2, 2026 was 51 on June 24.",
+            "The highest PortWatch weekly average after the March traffic collapse was 30.4 daily transits in the week beginning June 22, 2026, still below the question's above-60 threshold.",
+            "IMF PortWatch's seven-day moving average peaked at 31.86 on June 29, 2026 during the period beginning May 11, 2026."
+          ]
+        },
+        {
+          "question": "Will JMIC lower its Strait of Hormuz threat assessment below SEVERE at any point before April 1, 2027?",
+          "resolves_by": "2027-03-31",
+          "chance": "13%",
+          "headline_forecast_if_yes": "65.4%",
+          "headline_forecast_if_no": "28.5%",
+          "why_it_matters": "Threat-level downgrades typically drive war-risk insurance and shipowner return.",
+          "related_driver": "Iranian military enforcement and attacks on shipping",
+          "evidence": [
+            "On 26 November 2026, Iran's Revolutionary Guards spokesman Hossein Mohebbi said the force was using heavy firepower to keep the Strait of Hormuz closed.",
+            "On 23 November 2026, Iran's army commander-in-chief Major General Amir Hatami ordered his navy to close the Strait of Hormuz further day by day until Washington met Tehran's conditions.",
+            "As of 12 November 2026, JMIC continued to assess the Strait of Hormuz as SEVERE, meaning deliberate hostile action was considered highly likely.",
+            "Tehran said seven oil tankers caught fire or were damaged in the Strait of Hormuz overnight on October 21-22, 2026 after being hit by Iran or striking naval mines.",
+            "IndustryWeek assessed the Strait of Hormuz as severely constrained on October 19, 2026, with commercial-vessel attacks continuing at an elevated rate.",
+            "UKMTO recorded 10 attacks in the Strait of Hormuz during the seven days preceding its October 16, 2026 weekly report.",
+            "A container ship struck by an unidentified projectile on October 13, 2026 caught fire, drifted and sank the following day, according to UKMTO.",
+            "BBC Verify found that 12 vessels were attacked between October 5 and October 11, 2026, the largest weekly number reported to UKMTO since the war began."
+          ]
+        },
+        {
+          "question": "US-Iran Hormuz Agreement by December 31, 2026?",
+          "resolves_by": "2026-12-31",
+          "chance": "11.5%",
+          "headline_forecast_if_yes": "56.8%",
+          "headline_forecast_if_no": "30.3%",
+          "why_it_matters": "The June 17, 2026 framework failed to produce a lasting reopening (F20), so an agreement raises P(YES) but is not decisive.",
+          "related_driver": "US-Iran political agreement / ceasefire",
+          "evidence": [
+            "On 27 November 2026, reports said the United States and Iran had reached a tentative framework for a 60-day memorandum of understanding aimed at reopening the Strait of Hormuz, but President Donald Trump had not yet signed off.",
+            "On 26 November 2026, Iranian Foreign Minister Abbas Araghchi said Iran's demands must be met and implemented before the Strait of Hormuz is reopened.",
+            "Fitch expected a durable agreement to reopen the Strait of Hormuz in early 2027.",
+            "Iranian parliament speaker Mohammad Bagher Ghalibaf said on October 4, 2026 that the Strait of Hormuz would not open until Iran's seven conditions were met.",
+            "A June 17, 2026 US-Iran framework intended to reopen the Strait of Hormuz toll-free for 60 days failed to produce a lasting reopening after the ceasefire frayed within days.",
+            "President Donald Trump publicly rejected on September 26, 2026 an Iranian proposal to reopen the Strait of Hormuz and end fighting within seven days.",
+            "Iranian army spokesperson Mohammad Akraminia said on October 16, 2026 that Iran would reopen the Strait of Hormuz if the United States left the region.",
+            "The International Monetary Fund expected the Strait of Hormuz to be fully open to shipping by March 2027.",
+            "Kpler shifted its base case on October 1, 2026 toward slower, uneven Strait of Hormuz normalization under continued conflict rather than reopening triggered by a comprehensive political agreement."
+          ]
+        },
+        {
+          "question": "US x Iran Effective Ceasefire by December 31?",
+          "resolves_by": "2026-12-31",
+          "chance": "85.5%",
+          "headline_forecast_if_yes": "35.9%",
+          "headline_forecast_if_no": "18%",
+          "why_it_matters": "The highest post-war averages (about 31.9 in late June 2026) came during the June ceasefire window (F20, F39).",
+          "related_driver": "US-Iran political agreement / ceasefire",
+          "evidence": [
+            "On 27 November 2026, reports said the United States and Iran had reached a tentative framework for a 60-day memorandum of understanding aimed at reopening the Strait of Hormuz, but President Donald Trump had not yet signed off.",
+            "On 26 November 2026, Iranian Foreign Minister Abbas Araghchi said Iran's demands must be met and implemented before the Strait of Hormuz is reopened.",
+            "Fitch expected a durable agreement to reopen the Strait of Hormuz in early 2027.",
+            "Iranian parliament speaker Mohammad Bagher Ghalibaf said on October 4, 2026 that the Strait of Hormuz would not open until Iran's seven conditions were met.",
+            "A June 17, 2026 US-Iran framework intended to reopen the Strait of Hormuz toll-free for 60 days failed to produce a lasting reopening after the ceasefire frayed within days.",
+            "President Donald Trump publicly rejected on September 26, 2026 an Iranian proposal to reopen the Strait of Hormuz and end fighting within seven days.",
+            "Iranian army spokesperson Mohammad Akraminia said on October 16, 2026 that Iran would reopen the Strait of Hormuz if the United States left the region.",
+            "The International Monetary Fund expected the Strait of Hormuz to be fully open to shipping by March 2027.",
+            "Kpler shifted its base case on October 1, 2026 toward slower, uneven Strait of Hormuz normalization under continued conflict rather than reopening triggered by a comprehensive political agreement."
+          ]
+        }
+      ],
+      "companies": [
+        {
+          "name": "IRGC",
+          "role": "threat actor",
+          "why": "On Nov 26, 2026, its spokesman said the force was using heavy firepower to keep the Strait of Hormuz closed to shipping."
+        },
+        {
+          "name": "Iranian army",
+          "role": "military enforcer",
+          "why": "Its commander ordered the navy to close the strait further day by day, and it tied reopening to the United States leaving the region."
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-27",
+          "claim": "As of 27 November 2026, a rolling seven-day average of Strait of Hormuz crossings stood at 6.1 a day, about 7% of the pre-crisis normal of 84.8 a day.",
+          "why_it_matters": "A seven-day crossing average far below normal shows weak traffic momentum, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "https://theoceanculture.com/how-many-ships-through-hormuz-today/"
+        },
+        {
+          "date": "2026-11-27",
+          "claim": "On 27 November 2026, reports said the United States and Iran had reached a tentative framework for a 60-day memorandum of understanding aimed at reopening the Strait of Hormuz, but President Donald Trump had not yet signed off.",
+          "why_it_matters": "A tentative reopening framework advances a US-Iran agreement, raising the probability of YES.",
+          "direction": "raises the forecast",
+          "source": "https://ilkha.com/english/world/us-and-iran-reach-tentative-deal-to-reopen-strait-of-hormuz-and-resume-nuclear-talks-536146"
+        },
+        {
+          "date": "2026-11-26",
+          "claim": "On 26 November 2026, Iran's Revolutionary Guards spokesman Hossein Mohebbi said the force was using heavy firepower to keep the Strait of Hormuz closed.",
+          "why_it_matters": "Revolutionary Guards using heavy firepower to keep the strait closed strengthens enforcement, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "https://www.forwardernews.com/news/2026-11-26-iran-keeps-hormuz-shut"
+        },
+        {
+          "date": "2026-11-26",
+          "claim": "On 26 November 2026, Iranian Foreign Minister Abbas Araghchi said Iran's demands must be met and implemented before the Strait of Hormuz is reopened.",
+          "why_it_matters": "Iran's insistence on implemented demands before reopening delays an agreement, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "https://www.israelnationalnews.com/news/437249"
+        },
+        {
+          "date": "2026-11-24",
+          "claim": "Six vessels transited the Strait of Hormuz on 24 November 2026, about 7% of the pre-crisis norm of roughly 88 per day.",
+          "why_it_matters": "Single-digit daily transits show traffic far from the threshold, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "https://thehormuzstrait.com/strait-of-hormuz-sitrep-25-nov-2026/"
+        },
+        {
+          "date": "2026-11-23",
+          "claim": "On 23 November 2026, Iran's army commander-in-chief Major General Amir Hatami ordered his navy to close the Strait of Hormuz further day by day until Washington met Tehran's conditions.",
+          "why_it_matters": "An order to tighten the closure strengthens Iranian enforcement, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "https://www.euronews.com/2026/11/24/iran-orders-hormuz-closed-further-day-by-day-as-qatar-seeks-to-revive-peace-talks"
+        },
+        {
+          "date": "2026-11-22",
+          "claim": "IMF PortWatch recorded 1 ship transit through the Strait of Hormuz on 22 November 2026, with a seven-day average of 2.7 ships a day and a thirty-day average of 3.2.",
+          "why_it_matters": "The resolution source's seven-day average sits far below the required level, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "https://globaloilshock.com/en/data/strait-of-hormuz-ship-transits/"
+        },
+        {
+          "date": "2026-11-21",
+          "claim": "JMIC cited 114 U.S.-facilitated crossings through the Strait of Hormuz from 19 to 21 November 2026.",
+          "why_it_matters": "US-facilitated crossings add transits without an Iranian deal, raising the probability of YES.",
+          "direction": "raises the forecast",
+          "source": "https://ishormuzopen.info/"
+        },
+        {
+          "date": "2026-11-19",
+          "claim": "According to Vortexa data, the seven-day moving average of crossings by vessels carrying crude oil, fuel and LNG through the Strait of Hormuz stood above 26 vessels in the period up to 19 November 2026.",
+          "why_it_matters": "This establishes that another tracker counts more tanker crossings than the resolution series, bearing on transit visibility.",
+          "direction": "context",
+          "source": "https://www.worldports.org/tanker-traffic-increases-in-the-strait-of-hormuz/"
+        },
+        {
+          "date": "2026-11-12",
+          "claim": "As of 12 November 2026, JMIC continued to assess the Strait of Hormuz as SEVERE, meaning deliberate hostile action was considered highly likely.",
+          "why_it_matters": "A continued severe threat rating keeps shipowners away, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "https://www.swedishclub.com/news/member-alert/persian-gulf-and-strait-of-hormuz-operational-update-2/"
+        },
+        {
+          "date": "2026-11-08",
+          "claim": "IMF PortWatch's AIS-based series extended to 8 November 2026 showed 27 transit calls for 2 to 8 November, under four a day.",
+          "why_it_matters": "Under four daily transit calls in early November shows weak traffic, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "https://valuechainasia.com/articles/logistics/hormuz-transits-ais-ukmto-portwatch"
+        },
+        {
+          "date": "2026-11-01",
+          "claim": "IMF PortWatch's seven-day average was 4.4 transit calls a day on 1 November 2026 and had last been at or above 60 on 2 March 2026.",
+          "why_it_matters": "The average has not reached the threshold since early March, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "https://aureum-eo.ai/prediction-markets/strait-of-hormuz"
+        },
+        {
+          "date": "2026-10-31",
+          "claim": "In October 2026, the Strait of Hormuz averaged 3.8 transits a day, of which 0.7 were tankers, according to IMF PortWatch.",
+          "why_it_matters": "Low October transit and tanker averages show stalled traffic momentum, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "https://globaloilshock.com/en/data/strait-of-hormuz-ship-transits/"
+        },
+        {
+          "date": "2026-10-22",
+          "claim": "Tehran said seven oil tankers caught fire or were damaged in the Strait of Hormuz overnight on October 21-22, 2026 after being hit by Iran or striking naval mines.",
+          "why_it_matters": "Damage to oil tankers from attacks or mines deters transits, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "www.washingtonpost.com"
+        },
+        {
+          "date": "2026-10-22",
+          "claim": "IMF PortWatch data through October 18, 2026 showed a seven-day average of 3.7 Strait of Hormuz crossings, far below the question's above-60 threshold.",
+          "why_it_matters": "A mid-October seven-day average far below the threshold shows stalled traffic, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "ishormuzopen.info"
+        },
+        {
+          "date": "2026-10-22",
+          "claim": "IMF PortWatch's highest daily Strait of Hormuz count in the 90 days through October 18, 2026 was 10 crossings on August 8.",
+          "why_it_matters": "A peak daily count of only 10 crossings shows weak recent traffic, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "ishormuzopen.info"
+        },
+        {
+          "date": "2026-10-22",
+          "claim": "PortWatch cautions that its published AIS-derived crossing series may lag and be revised.",
+          "why_it_matters": "This establishes that the resolution series may lag and be revised, affecting how its readings are judged.",
+          "direction": "context",
+          "source": "ishormuzopen.info"
+        },
+        {
+          "date": "2026-10-22",
+          "claim": "Fitch expected a durable agreement to reopen the Strait of Hormuz in early 2027.",
+          "why_it_matters": "An expected durable reopening agreement in early 2027 supports the agreement driver, raising the probability of YES.",
+          "direction": "raises the forecast",
+          "source": "straits.live"
+        },
+        {
+          "date": "2026-10-22",
+          "claim": "Iranian parliament speaker Mohammad Bagher Ghalibaf said on October 4, 2026 that the Strait of Hormuz would not open until Iran's seven conditions were met.",
+          "why_it_matters": "Iran's conditions for reopening delay an agreement, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "straits.live"
+        },
+        {
+          "date": "2026-10-22",
+          "claim": "A June 17, 2026 US-Iran framework intended to reopen the Strait of Hormuz toll-free for 60 days failed to produce a lasting reopening after the ceasefire frayed within days.",
+          "why_it_matters": "A failed earlier framework shows deals may not hold, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "straits.live"
+        },
+        {
+          "date": "2026-10-20",
+          "claim": "IndustryWeek assessed the Strait of Hormuz as severely constrained on October 19, 2026, with commercial-vessel attacks continuing at an elevated rate.",
+          "why_it_matters": "Continued attacks on commercial vessels strengthen Iranian enforcement, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "www.industryweek.com"
+        },
+        {
+          "date": "2026-10-20",
+          "claim": "UKMTO recorded 10 attacks in the Strait of Hormuz during the seven days preceding its October 16, 2026 weekly report.",
+          "why_it_matters": "A high weekly attack count from United Kingdom Maritime Trade Operations deters transits, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "www.industryweek.com"
+        },
+        {
+          "date": "2026-10-20",
+          "claim": "A container ship struck by an unidentified projectile on October 13, 2026 caught fire, drifted and sank the following day, according to UKMTO.",
+          "why_it_matters": "The sinking of a struck container ship deters transits, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "www.industryweek.com"
+        },
+        {
+          "date": "2026-10-20",
+          "claim": "President Donald Trump publicly rejected on September 26, 2026 an Iranian proposal to reopen the Strait of Hormuz and end fighting within seven days.",
+          "why_it_matters": "Trump's rejection of an Iranian reopening proposal delays an agreement, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "www.industryweek.com"
+        },
+        {
+          "date": "2026-10-16",
+          "claim": "BBC Verify found that 12 vessels were attacked between October 5 and October 11, 2026, the largest weekly number reported to UKMTO since the war began.",
+          "why_it_matters": "A record weekly attack count deters transits, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "www.bbc.com"
+        },
+        {
+          "date": "2026-10-15",
+          "claim": "Iranian army spokesperson Mohammad Akraminia said on October 16, 2026 that Iran would reopen the Strait of Hormuz if the United States left the region.",
+          "why_it_matters": "This establishes an Iranian condition for reopening, a US regional exit, bearing on the agreement driver.",
+          "direction": "context",
+          "source": "www.bbc.com"
+        },
+        {
+          "date": "2026-10-13",
+          "claim": "The International Monetary Fund expected the Strait of Hormuz to be fully open to shipping by March 2027.",
+          "why_it_matters": "An International Monetary Fund expectation of full reopening by March 2027 supports agreement, raising the probability of YES.",
+          "direction": "raises the forecast",
+          "source": "jarayid.com"
+        },
+        {
+          "date": "2026-10-13",
+          "claim": "The International Monetary Fund expected Strait of Hormuz shipping to return to pre-war levels by October 2027, before the resolution deadline.",
+          "why_it_matters": "An expected return to pre-war shipping levels before the deadline supports traffic recovery, raising the probability of YES.",
+          "direction": "raises the forecast",
+          "source": "jarayid.com"
+        },
+        {
+          "date": "2026-10-12",
+          "claim": "Non-Iranian-linked westbound Hormuz transits rose to at least 231 in September 2026 from 198 in August and 160 in July.",
+          "why_it_matters": "Rising monthly non-Iranian transits show building traffic momentum, raising the probability of YES.",
+          "direction": "raises the forecast",
+          "source": "www.lloydslistintelligence.com"
+        },
+        {
+          "date": "2026-10-12",
+          "claim": "At least 477 non-Iranian-linked Hormuz transits were tracked in September 2026, the highest monthly number since the war began at the end of February.",
+          "why_it_matters": "A wartime high in monthly non-Iranian transits shows building momentum, raising the probability of YES.",
+          "direction": "raises the forecast",
+          "source": "www.lloydslistintelligence.com"
+        },
+        {
+          "date": "2026-10-12",
+          "claim": "Lloyd's List Intelligence counted 124 non-Iranian-linked Hormuz transits from September 21 through September 27, 2026, while its methodology covers cargo-carrying vessels over 10,000 deadweight tonnes rather than the PortWatch AIS series.",
+          "why_it_matters": "This establishes that Lloyd's List counts use a different method than the resolution series, bearing on visibility gaps.",
+          "direction": "context",
+          "source": "www.lloydslistintelligence.com"
+        },
+        {
+          "date": "2026-10-07",
+          "claim": "Kpler assessed that full reopening of the Strait of Hormuz should not be expected within the six months following October 1, 2026, but projected an extended recovery through 2027.",
+          "why_it_matters": "This establishes an expected slow recovery through 2027, bearing on whether traffic reaches the threshold in time.",
+          "direction": "context",
+          "source": "www.kpler.com"
+        },
+        {
+          "date": "2026-10-07",
+          "claim": "Kpler observed that Hormuz transits had risen despite persistent hostilities by October 1, 2026.",
+          "why_it_matters": "Transits rising despite hostilities show traffic momentum, raising the probability of YES.",
+          "direction": "raises the forecast",
+          "source": "www.kpler.com"
+        },
+        {
+          "date": "2026-10-07",
+          "claim": "Kpler shifted its base case on October 1, 2026 toward slower, uneven Strait of Hormuz normalization under continued conflict rather than reopening triggered by a comprehensive political agreement.",
+          "why_it_matters": "A base case of slow normalization without a political agreement weakens the agreement driver, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "www.kpler.com"
+        },
+        {
+          "date": "2026-10-07",
+          "claim": "Windward assessed that 52% of September 2026 Hormuz transits were dark convoy passages, while AIS- and satellite-visible transits averaged 13 per day.",
+          "why_it_matters": "A large share of dark convoy passages hides traffic from the resolution series, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "windward.ai"
+        },
+        {
+          "date": "2026-10-06",
+          "claim": "PortWatch weekly averages remained between 1 and 6 transits per day in 24 of the 30 weeks from March 2 through September 27, 2026.",
+          "why_it_matters": "Weekly averages mostly in low single digits show stalled traffic, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "monacotradeforum.com"
+        },
+        {
+          "date": "2026-10-06",
+          "claim": "PortWatch's highest single-day Strait of Hormuz count after March 2, 2026 was 51 on June 24.",
+          "why_it_matters": "This establishes the post-collapse daily peak in the resolution series, which stayed below the required average.",
+          "direction": "context",
+          "source": "monacotradeforum.com"
+        },
+        {
+          "date": "2026-10-06",
+          "claim": "The highest PortWatch weekly average after the March traffic collapse was 30.4 daily transits in the week beginning June 22, 2026, still below the question's above-60 threshold.",
+          "why_it_matters": "The highest post-collapse weekly average stayed well below the threshold, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "monacotradeforum.com"
+        },
+        {
+          "date": "2026-10-02",
+          "claim": "IMF PortWatch's seven-day moving average peaked at 31.86 on June 29, 2026 during the period beginning May 11, 2026.",
+          "why_it_matters": "The seven-day average peaked far below the threshold in June, lowering the probability of YES.",
+          "direction": "lowers the forecast",
+          "source": "www.xt.com"
+        },
+        {
+          "date": "2026-03-22",
+          "claim": "The PortWatch average from March 2 through March 22, 2026 was 4.5 transit calls per day.",
+          "why_it_matters": "This establishes low early-crisis traffic in the resolution series, giving a baseline for later readings.",
+          "direction": "context",
+          "source": "antistatic.exchange"
+        }
+      ],
+      "related_markets": [
+        {
+          "market_question": "Strait of Hormuz traffic returns to normal by December 31?",
+          "market_price": "2.8%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "US announces end of Iranian blockade by December 31, 2026?",
+          "market_price": "14.3%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "US-Iran Final Nuclear Deal by December 31, 2026?",
+          "market_price": "4.6%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "US obtains Iranian enriched uranium by December 31?",
+          "market_price": "2.5%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "Iran agrees to surrender enriched uranium stockpile by December 31, 2026?",
+          "market_price": "2.6%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "Bab el-Mandeb Strait effectively closed by December 31?",
+          "market_price": "3.9%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": " Iran agrees to end enrichment of uranium by December 31?",
+          "market_price": "2.8%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "Iran Nuke before 2027?",
+          "market_price": "2.1%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "US-Iran Hormuz Agreement by November 30, 2026?",
+          "market_price": "2%",
+          "ends": "2026-12-01T04:59:00Z"
+        },
+        {
+          "market_question": "Next US-Iran senior diplomatic meeting by December 31, 2026?",
+          "market_price": "16%",
+          "ends": "2026-12-31T23:59:00Z"
+        },
+        {
+          "market_question": "US announces end of Iranian blockade by March 31, 2027?",
+          "market_price": "50.5%",
+          "ends": "2027-04-01T03:59:00Z"
+        },
+        {
+          "market_question": "US-Iran Hormuz Agreement by December 31, 2026?",
+          "market_price": "11.5%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "US x Iran Effective Ceasefire by November 22?",
+          "market_price": "64%",
+          "ends": "2026-11-22T20:29:00Z"
+        },
+        {
+          "market_question": "Next US-Iran senior diplomatic meeting by November 30, 2026?",
+          "market_price": "2.1%",
+          "ends": "2026-12-01T04:59:00Z"
+        },
+        {
+          "market_question": "Will Iran withdraw from the NPT before 2027?",
+          "market_price": "5.1%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "Will Strait of Hormuz traffic not return to normal in 2026?",
+          "market_price": "97.2%",
+          "ends": "2027-02-01T04:59:00Z"
+        },
+        {
+          "market_question": "US x Iran Effective Ceasefire by November 30?",
+          "market_price": "71.5%",
+          "ends": "2026-11-30T20:29:00Z"
+        },
+        {
+          "market_question": "Iran-Oman Hormuz Agreement by November 30?",
+          "market_price": "2.2%",
+          "ends": "2026-12-01T04:59:00Z"
+        },
+        {
+          "market_question": "Iran-Oman Hormuz Agreement by December 31?",
+          "market_price": "11%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "US x Iran Effective Ceasefire by December 31?",
+          "market_price": "85.5%",
+          "ends": "2026-12-31T20:29:00Z"
+        },
+        {
+          "market_question": "Will any Uranium Enrichment % Cap (1+ Year) be in a US-Iran deal in 2026?",
+          "market_price": "3.5%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "Will Iran Reconstruction Funding be in a US-Iran deal in 2026?",
+          "market_price": "5.5%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "UNSC Resolution Endorsing Final U.S.-Iran Deal by December 31?",
+          "market_price": "3.9%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "Iran charges Hormuz fees by December 31?",
+          "market_price": "8.5%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "Will Dilution of Iranian Uranium be in a US-Iran deal in 2026?",
+          "market_price": "5.5%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "Will a ≤5% Uranium Enrichment Cap (1+ Year) be in a US-Iran deal in 2026?",
+          "market_price": "4.6%",
+          "ends": "2027-01-01T04:59:00Z"
+        },
+        {
+          "market_question": "Will Steve Witkoff attend a US x Iran diplomatic meeting by December 31, 2026?",
+          "market_price": "13%",
+          "ends": "2026-12-31T23:59:00Z"
+        },
+        {
+          "market_question": "Will no qualifying US-Iran senior diplomatic meeting take place by December 31, 2026?",
+          "market_price": "83%",
+          "ends": "2027-01-01T04:59:00Z"
+        }
+      ],
+      "name": "Strait of Hormuz transits"
+    }
+  ]
+}

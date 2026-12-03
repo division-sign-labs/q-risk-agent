@@ -46,3 +46,9 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
