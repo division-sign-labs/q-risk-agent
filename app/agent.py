@@ -1,5 +1,6 @@
 """The tool loop: one chat turn in, one grounded answer out."""
 
+import json
 import logging
 import os
 import time
@@ -10,7 +11,7 @@ import anthropic
 
 from . import tracing
 from .numbers import ungrounded
-from .tools import TOOLS, run_tool, snapshot, tool_definitions
+from .tools import label, run_tool, snapshot, tool_definitions
 
 log = logging.getLogger("q-risk-agent.agent")
 
@@ -102,7 +103,7 @@ def run_turn(history: list[dict], user_message: str, conversation_id: str) -> di
         results = []
         for b in tool_uses:
             try:
-                out = run_tool(b.name)
+                out = run_tool(b.name, b.input if isinstance(b.input, dict) else None)
                 results.append({"type": "tool_result", "tool_use_id": b.id, "content": out})
                 sources.append(out)
                 summary = f"{len(out)} characters"
@@ -111,13 +112,20 @@ def run_turn(history: list[dict], user_message: str, conversation_id: str) -> di
                     {"type": "tool_result", "tool_use_id": b.id, "is_error": True, "content": "Unknown tool."}
                 )
                 summary = "unknown tool"
+            except Exception as e:
+                log.warning("tool %s failed: %s", b.name, e)
+                results.append(
+                    {"type": "tool_result", "tool_use_id": b.id, "is_error": True,
+                     "content": "The search failed. Answer from the published forecast."}
+                )
+                summary = "failed"
             steps.append(
                 {
                     "step_type": "tool_call",
                     "tool": b.name,
                     "tool_name": b.name,
-                    "label": TOOLS.get(b.name, {}).get("label", b.name),
-                    "input_summary": "",
+                    "label": label(b.name),
+                    "input_summary": json.dumps(b.input)[:200] if b.input else "",
                     "output_summary": summary,
                 }
             )

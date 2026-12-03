@@ -1,8 +1,11 @@
 """Tools over the published snapshot. Every tool returns only public forecast content."""
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
+
+import httpx
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "port-risk.json"
 
@@ -65,8 +68,47 @@ TOOLS = {
 }
 
 
+SEARCH = {
+    "name": "search_web",
+    "label": "Searching recent news",
+    "description": (
+        "Search the web (Exa) for recent news the published forecast does not cover, such as an "
+        "incident after the forecast date or a company's latest disclosure. Results are context "
+        "only: never a source for probabilities, prices or claims figures."
+    ),
+}
+
+
+def search_enabled() -> bool:
+    return bool(os.environ.get("EXA_API_KEY"))
+
+
+def search_web(query: str) -> str:
+    r = httpx.post(
+        "https://api.exa.ai/search",
+        headers={"x-api-key": os.environ["EXA_API_KEY"], "content-type": "application/json"},
+        json={"query": query[:300], "type": "auto", "numResults": 5,
+              "contents": {"text": {"maxCharacters": 1200}}},
+        timeout=12,
+    )
+    r.raise_for_status()
+    results = [
+        {"title": x.get("title"), "url": x.get("url"), "published": x.get("publishedDate"),
+         "text": (x.get("text") or "")[:1200]}
+        for x in r.json().get("results", [])
+    ]
+    return json.dumps({"source": "web search, not the published forecast", "results": results},
+                      ensure_ascii=False)
+
+
+def label(name: str) -> str:
+    if name == SEARCH["name"]:
+        return SEARCH["label"]
+    return TOOLS.get(name, {}).get("label", name)
+
+
 def tool_definitions() -> list[dict]:
-    return [
+    defs = [
         {
             "name": name,
             "description": t["description"],
@@ -74,9 +116,26 @@ def tool_definitions() -> list[dict]:
         }
         for name, t in TOOLS.items()
     ]
+    if search_enabled():
+        defs.append({
+            "name": SEARCH["name"],
+            "description": SEARCH["description"],
+            "input_schema": {
+                "type": "object",
+                "properties": {"query": {"type": "string", "description": "What to search for."}},
+                "required": ["query"],
+                "additionalProperties": False,
+            },
+        })
+    return defs
 
 
-def run_tool(name: str) -> str:
+def run_tool(name: str, args: dict | None = None) -> str:
+    if name == SEARCH["name"] and search_enabled():
+        query = (args or {}).get("query")
+        if not isinstance(query, str) or not query.strip():
+            raise ValueError("search_web needs a query")
+        return search_web(query)
     if name not in TOOLS:
         raise KeyError(name)
     return json.dumps(TOOLS[name]["fn"](snapshot()), ensure_ascii=False)

@@ -13,4 +13,4 @@ decline recommendation; each refusal is one sentence plus what the underwriter c
 ## How it runs
 | Agent | Starts by | Schedule | Can do |
 | --- | --- | --- | --- |
-| q-risk-agent@<commit> | user message (POST /api/chat) | - | get_overview, get_drivers, get_scenarios, get_companies, get_evidence, get_supporting_risks (read-only, published forecast only); check_figures (every percentage must appear in the forecast data) |
+| q-risk-agent@<commit> | user message (POST /api/chat) | - | get_overview, get_drivers, get_scenarios, get_companies, get_evidence, get_supporting_risks (read-only, published forecast only); search_web (Exa, recent news the forecast does not cover, context only); check_figures (every percentage must appear in the forecast data) |
