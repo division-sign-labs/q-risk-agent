@@ -1,0 +1,450 @@
+{
+  "risk_id": "satellite-reentry-suit",
+  "name": "Satellite reentry suit",
+  "question": "By December 31, 2031, will a plaintiff sue a commercial satellite operator in U.S. federal court, seeking damages for harm allegedly caused by pollutants released when its satellites burned up during reentry?",
+  "as_of": "2026-11-27T22:14:18+00:00",
+  "resolves_by": "2032-01-01T04:59:00+00:00",
+  "forecast": "21.7%",
+  "previous_forecast": null,
+  "reasoning": "We put the probability at 22% because every suit so far has targeted agencies or launch noise, and stratospheric harm is hard to prove; the question is whether the Federal Communications Commission's Sep 30, 2026 removal of environmental review drives advocates to damages suits.",
+  "resolution_rules": "Resolves YES if, on or before December 31, 2031 (23:59 US Eastern), a plaintiff files a civil complaint in a U.S. federal court, or a complaint first filed in a state court is removed to a U.S. federal court, that names a commercial satellite operator as a defendant and seeks money damages for harm allegedly caused by pollutants (for example aluminum oxide, soot or metal particles) released when that operator's satellites burned up during atmospheric reentry.\nDoes not count: a suit against a government agency only (for example a challenge to an FCC or FAA licence); a suit that seeks only an injunction or a declaration; a claim about debris that reached the ground rather than pollutants released during burn-up; a suit in a court outside the United States.\nSource: the federal court docket (PACER or CourtListener) or credible reporting of the filed complaint.",
+  "qualifying_event": "On or before Dec 31, 2031 (23:59 ET), a civil complaint is filed in, or removed to, a U.S. federal court. It must name a commercial satellite operator as a defendant and seek money damages for harm allegedly caused by pollutants (aluminum oxide, soot, metal particles) released when that operator's satellites burned up during atmospheric reentry. Suits against an agency only, suits seeking only injunctive or declaratory relief, claims about debris reaching the ground, and suits in non-U.S. courts do not count.",
+  "resolution_source": "Federal court docket (PACER or CourtListener) or reporting of the filed complaint",
+  "drivers": [
+    {
+      "name": "Scientific attribution of harm to reentry pollutants",
+      "direction": "pushes the forecast up",
+      "mechanism": "Peer-reviewed evidence tying reentry aluminum oxide, NOx or metals to ozone loss or other concrete harm gives plaintiffs a plausible causation and injury theory to plead.",
+      "what_to_watch": "Number of peer-reviewed studies quantifying ozone or climate effects attributable to satellite reentry, e.g. whether one reports measurable ozone depletion attributable to reentry aerosols.",
+      "current_reading": null,
+      "evidence": [
+        "A Reuters explainer published November 27, 2026 reported that University College London researchers estimated 1 million satellites could increase launch and reentry emissions by roughly 70 to 150 times current levels.",
+        "A November 18, 2026 Scientific American article reported a new study estimating that SpaceX's million-satellite orbital data-center plan could increase some forms of upper-atmospheric pollution by more than 100-fold.",
+        "An October 30, 2026 preprint estimated that reentry NOx from reusable and single-use objects is at least 6 times more than the natural meteoritic influx.",
+        "A March 15, 2025 review paper stated that in 2023 atmospheric scientists found metals from spacecraft in the stratosphere.",
+        "A 2024 study reported that 17 metric tons of aluminum oxide nanoparticles were released into the atmosphere in 2022 by falling satellites.",
+        "The same 2024 study estimated that 30 kilograms of aluminum oxides are produced by the demise of one small 250-kilogram satellite.",
+        "The 2024 study projected that 360 metric tons of aluminum oxides will be released each year when planned satellite constellations are fully deployed."
+      ]
+    },
+    {
+      "name": "Constellation scale and reentry mass flux",
+      "direction": "pushes the forecast up",
+      "mechanism": "More satellites burning up, concentrated in one operator, raises the alleged harm and makes a single identifiable deep-pocket defendant.",
+      "what_to_watch": "Annual count of whole-satellite reentries and reentered mass (McDowell / ESA statistics); Starlink/Starmind deployment counts.",
+      "current_reading": "As of Nov 25, 2026, the Federal Communications Commission had authorized 1 million Starmind satellites, and 791 reentries were logged in 2026 by Oct 10, 2026; this raises the probability of YES.",
+      "evidence": [
+        "On November 25, 2026, the FCC authorized SpaceX to deploy 1 million satellites for its Starmind constellation.",
+        "As of October 10, 2026, 791 whole satellites and spent rocket stages had reentered Earth's atmosphere in 2026, while 2025 had 1,234 reentries.",
+        "A September 22, 2026 Center for Space Environmentalism filing stated that SpaceX's proposed Starmind constellation would have a total mass of 4,000,000 metric tons.",
+        "The September 22, 2026 filing estimated that maintaining a 1,000,000-satellite Starmind fleet would vaporize 800,000 metric tons of spacecraft mass in the upper atmosphere every year.",
+        "In January 2026, SpaceX asked the FCC for permission to launch one million orbital data-center satellites.",
+        "At a September 23-24, 2024 workshop, Space Forge CTO Andrew Bacon said about 40% of disused satellites burning up in Earth's atmosphere belong to SpaceX's Starlink."
+      ]
+    },
+    {
+      "name": "Foreclosure of regulatory and NEPA routes",
+      "direction": "pushes the forecast up",
+      "mechanism": "With the FCC exempting satellites from NEPA and courts rejecting NEPA challenges, environmental advocates have fewer administrative avenues and may turn to private damages tort suits.",
+      "what_to_watch": "Status of the FCC Sept 30, 2026 NEPA exclusion order (whether it is vacated on judicial review); outcomes of NEPA challenges to space licences.",
+      "current_reading": "As of Sep 30, 2026, the Federal Communications Commission had placed space stations outside the National Environmental Policy Act, after a court denied a challenge on Sep 15, 2025; this raises the probability of YES.",
+      "evidence": [
+        "On September 30, 2026, the FCC adopted an order placing the launch, deployment, and operation of space stations outside the National Environmental Policy Act.",
+        "On September 15, 2025, the U.S. District Court for the District of Columbia granted the FAA's and SpaceX's motions and denied plaintiffs' NEPA challenge to SpaceX's Starship launch license."
+      ]
+    },
+    {
+      "name": "Active plaintiff bar targeting space operators",
+      "direction": "pushes the forecast up",
+      "mechanism": "Firms already suing SpaceX in federal court over operational harms build expertise and client bases that could expand to atmospheric-pollution theories.",
+      "what_to_watch": "Progress of Aguilar et al. v. SpaceX (S.D. Tex.), e.g. whether it survives a motion to dismiss; count of new tort suits against space operators.",
+      "current_reading": "As of Apr 30, 2026, eighty plaintiffs had filed the Aguilar suit against SpaceX in the Southern District of Texas, and no dismissal ruling is in hand; this modestly raises the probability of YES.",
+      "evidence": [
+        "On April 30, 2026, eighty plaintiffs filed a federal complaint in the U.S. District Court for the Southern District of Texas against SpaceX, alleging negligence, gross negligence, and trespass over Starship launch and landing operations.",
+        "The April 30, 2026 Aguilar complaint alleged that eleven Starship/Super Heavy test flights between April 2023 and October 2025 subjected nearby properties to intense acoustic energy."
+      ]
+    },
+    {
+      "name": "Legal barriers to atmospheric-emissions torts",
+      "direction": "pushes the forecast down",
+      "mechanism": "Rulings that federal law displaces or preempts state tort claims over diffuse global atmospheric emissions make such suits look unwinnable and deter filing.",
+      "what_to_watch": "Whether the U.S. Supreme Court or circuit courts hold that state-law tort claims over global emissions are preempted or displaced (climate tort line of cases).",
+      "current_reading": null,
+      "evidence": []
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "No reentry-pollution claim at all",
+      "description": "Litigation against operators covers only launch noise, ground debris or other harms. No complaint alleges damages from burn-up pollutants by Dec 31, 2031.",
+      "resolves": "no",
+      "share_of_outcomes": "59.2%"
+    },
+    {
+      "name": "Reentry-pollution litigation exists but does not qualify",
+      "description": "Reentry-pollution claims are brought, but each one fails a rule. Examples: only against the FCC or FAA, only seeking injunctive or declaratory relief, only in a state court and never removed, or only outside the U.S.",
+      "resolves": "no",
+      "share_of_outcomes": "19.1%"
+    },
+    {
+      "name": "Direct federal damages complaint",
+      "description": "A plaintiff files a complaint directly in a U.S. district court seeking money damages from a satellite operator such as SpaceX for harm from reentry burn-up pollutants. Diversity jurisdiction, a federal question, or an add-on count in a broader suit would all qualify.",
+      "resolves": "yes",
+      "share_of_outcomes": "16.9%"
+    },
+    {
+      "name": "State complaint removed to federal court",
+      "description": "A damages complaint over reentry pollutants is filed in a state court and the operator removes it to federal court by the deadline.",
+      "resolves": "yes",
+      "share_of_outcomes": "4.8%"
+    }
+  ],
+  "pathways": [
+    {
+      "name": "Science-driven direct suit",
+      "steps": [
+        "Starmind deployment accelerates and reentry mass flux climbs sharply, dominated by SpaceX",
+        "Peer-reviewed study reports observed ozone depletion attributable to reentry aerosols",
+        "Supreme Court does not hold global-emissions torts preempted or displaced",
+        "Plaintiff firm drafts damages complaint pleading ozone-related injury against SpaceX"
+      ]
+    },
+    {
+      "name": "Aguilar bar expands claims",
+      "steps": [
+        "S.D. Texas denies part of SpaceX's motion to dismiss Aguilar suit",
+        "Plaintiff firms gain leverage and seek new SpaceX harm theories",
+        "Amended or new federal complaint adds count for reentry burn-up pollutant harm"
+      ]
+    },
+    {
+      "name": "State filing removed",
+      "steps": [
+        "FCC NEPA exclusion survives, closing administrative challenge routes",
+        "No appeals court vacates or remands the FCC NEPA exclusion order",
+        "Advocates file state-court damages suit over reentry pollutants against SpaceX",
+        "SpaceX removes case to federal court citing federal question or diversity"
+      ]
+    },
+    {
+      "name": "Non-qualifying litigation only",
+      "steps": [
+        "Modeling studies on reentry pollution multiply and draw public attention",
+        "Environmental groups challenge FCC Starmind licensing in court of appeals",
+        "Any operator suits seek only injunctive or declaratory relief"
+      ]
+    },
+    {
+      "name": "Preemption chills and no suit",
+      "steps": [
+        "Supreme Court holds federal law displaces state torts over global atmospheric emissions",
+        "No peer-reviewed article reports observed reentry-attributable ozone depletion",
+        "No reentry-pollutant damages suit filed in federal court by end of 2029",
+        "Operator litigation stays limited to launch noise and ground debris"
+      ]
+    },
+    {
+      "name": "Weak evidence, inertia",
+      "steps": [
+        "Aguilar suit dismissed or stalled, cooling plaintiff bar interest",
+        "2028 reentries stay at or below 3,000 objects",
+        "Causation and standing seen as unpleadable for diffuse stratospheric harm"
+      ]
+    }
+  ],
+  "subquestions": [
+    {
+      "question": "By December 31, 2029, will a plaintiff sue a commercial satellite operator in U.S. federal court, seeking damages for harm allegedly caused by pollutants released when its satellites burned up during reentry?",
+      "resolves_by": "2029-12-31",
+      "chance": "14%",
+      "headline_forecast_if_yes": "98.4%",
+      "headline_forecast_if_no": "9.2%",
+      "why_it_matters": "Same qualifying event with an earlier deadline; YES there implies YES here.",
+      "related_driver": "Active plaintiff bar targeting space operators",
+      "evidence": [
+        "On April 30, 2026, eighty plaintiffs filed a federal complaint in the U.S. District Court for the Southern District of Texas against SpaceX, alleging negligence, gross negligence, and trespass over Starship launch and landing operations.",
+        "The April 30, 2026 Aguilar complaint alleged that eleven Starship/Super Heavy test flights between April 2023 and October 2025 subjected nearby properties to intense acoustic energy."
+      ]
+    },
+    {
+      "question": "By June 30, 2028, will the U.S. Supreme Court hold that federal law preempts or displaces state-law tort claims seeking damages for harms from interstate or global atmospheric emissions?",
+      "resolves_by": "2028-06-30",
+      "chance": "68%",
+      "headline_forecast_if_yes": "14.8%",
+      "headline_forecast_if_no": "36.3%",
+      "why_it_matters": "City of New York v. Chevron (2d Cir. 2021) held federal law displaced state claims over global emissions, showing the mechanism that deters such suits.",
+      "related_driver": "Legal barriers to atmospheric-emissions torts",
+      "evidence": []
+    },
+    {
+      "question": "By December 31, 2027, will a plaintiff sue a commercial satellite operator in U.S. federal court, seeking damages for harm allegedly caused by pollutants released when its satellites burned up during reentry?",
+      "resolves_by": "2027-12-31",
+      "chance": "5.7%",
+      "headline_forecast_if_yes": "97.2%",
+      "headline_forecast_if_no": "17.1%",
+      "why_it_matters": "Same qualifying event with an earlier deadline; YES there implies YES here.",
+      "related_driver": "Active plaintiff bar targeting space operators",
+      "evidence": [
+        "On April 30, 2026, eighty plaintiffs filed a federal complaint in the U.S. District Court for the Southern District of Texas against SpaceX, alleging negligence, gross negligence, and trespass over Starship launch and landing operations.",
+        "The April 30, 2026 Aguilar complaint alleged that eleven Starship/Super Heavy test flights between April 2023 and October 2025 subjected nearby properties to intense acoustic energy."
+      ]
+    },
+    {
+      "question": "Will more than 3,000 whole satellites and spent rocket stages reenter Earth's atmosphere during calendar year 2028?",
+      "resolves_by": "2029-03-31",
+      "chance": "13%",
+      "headline_forecast_if_yes": "30.7%",
+      "headline_forecast_if_no": "20.3%",
+      "why_it_matters": "Reentries were 1,234 in 2025 (F5); faster growth means a larger pollutant flux and more salient harm claims.",
+      "related_driver": "Constellation scale and reentry mass flux",
+      "evidence": [
+        "On November 25, 2026, the FCC authorized SpaceX to deploy 1 million satellites for its Starmind constellation.",
+        "As of October 10, 2026, 791 whole satellites and spent rocket stages had reentered Earth's atmosphere in 2026, while 2025 had 1,234 reentries.",
+        "A September 22, 2026 Center for Space Environmentalism filing stated that SpaceX's proposed Starmind constellation would have a total mass of 4,000,000 metric tons.",
+        "The September 22, 2026 filing estimated that maintaining a 1,000,000-satellite Starmind fleet would vaporize 800,000 metric tons of spacecraft mass in the upper atmosphere every year.",
+        "In January 2026, SpaceX asked the FCC for permission to launch one million orbital data-center satellites.",
+        "At a September 23-24, 2024 workshop, Space Forge CTO Andrew Bacon said about 40% of disused satellites burning up in Earth's atmosphere belong to SpaceX's Starlink."
+      ]
+    },
+    {
+      "question": "By December 31, 2029, will a peer-reviewed journal article report observed (not only modeled) stratospheric ozone depletion attributable to aerosols from satellite reentry?",
+      "resolves_by": "2029-12-31",
+      "chance": "7%",
+      "headline_forecast_if_yes": "37.6%",
+      "headline_forecast_if_no": "20.5%",
+      "why_it_matters": "Current work (F15-F17, F4) is modeling or composition data; an observed-harm finding would supply a pleadable injury theory.",
+      "related_driver": "Scientific attribution of harm to reentry pollutants",
+      "evidence": [
+        "A Reuters explainer published November 27, 2026 reported that University College London researchers estimated 1 million satellites could increase launch and reentry emissions by roughly 70 to 150 times current levels.",
+        "A November 18, 2026 Scientific American article reported a new study estimating that SpaceX's million-satellite orbital data-center plan could increase some forms of upper-atmospheric pollution by more than 100-fold.",
+        "An October 30, 2026 preprint estimated that reentry NOx from reusable and single-use objects is at least 6 times more than the natural meteoritic influx.",
+        "A March 15, 2025 review paper stated that in 2023 atmospheric scientists found metals from spacecraft in the stratosphere.",
+        "A 2024 study reported that 17 metric tons of aluminum oxide nanoparticles were released into the atmosphere in 2022 by falling satellites.",
+        "The same 2024 study estimated that 30 kilograms of aluminum oxides are produced by the demise of one small 250-kilogram satellite.",
+        "The 2024 study projected that 360 metric tons of aluminum oxides will be released each year when planned satellite constellations are fully deployed."
+      ]
+    },
+    {
+      "question": "By December 31, 2027, will the U.S. District Court for the Southern District of Texas deny, in whole or in part, a motion to dismiss in the Aguilar plaintiffs' April 30, 2026 suit against SpaceX?",
+      "resolves_by": "2027-12-31",
+      "chance": "38%",
+      "headline_forecast_if_yes": "20.6%",
+      "headline_forecast_if_no": "22.3%",
+      "why_it_matters": "A surviving operational-harm tort against SpaceX would signal viability and encourage extended theories.",
+      "related_driver": "Active plaintiff bar targeting space operators",
+      "evidence": [
+        "On April 30, 2026, eighty plaintiffs filed a federal complaint in the U.S. District Court for the Southern District of Texas against SpaceX, alleging negligence, gross negligence, and trespass over Starship launch and landing operations.",
+        "The April 30, 2026 Aguilar complaint alleged that eleven Starship/Super Heavy test flights between April 2023 and October 2025 subjected nearby properties to intense acoustic energy."
+      ]
+    },
+    {
+      "question": "By December 31, 2028, will a U.S. court of appeals vacate or remand the FCC's September 30, 2026 order placing space station launch, deployment and operation outside NEPA?",
+      "resolves_by": "2028-12-31",
+      "chance": "7%",
+      "headline_forecast_if_yes": "17%",
+      "headline_forecast_if_no": "22%",
+      "why_it_matters": "Restoring the administrative route would divert advocates away from private damages suits.",
+      "related_driver": "Foreclosure of regulatory and NEPA routes",
+      "evidence": [
+        "On September 30, 2026, the FCC adopted an order placing the launch, deployment, and operation of space stations outside the National Environmental Policy Act.",
+        "On September 15, 2025, the U.S. District Court for the District of Columbia granted the FAA's and SpaceX's motions and denied plaintiffs' NEPA challenge to SpaceX's Starship launch license."
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "name": "SpaceX",
+      "role": "satellite operator",
+      "why": "Holds authorization for a 1 million satellite Starmind constellation, owns about 40% of burning satellites, and already faces a federal tort suit over Starship."
+    },
+    {
+      "name": "FCC",
+      "role": "regulator",
+      "why": "The Federal Communications Commission (FCC) authorized the Starmind constellation and placed space station operations outside the National Environmental Policy Act."
+    },
+    {
+      "name": "U.S. District Court for the District of Columbia",
+      "role": "federal court",
+      "why": "Denied plaintiffs' National Environmental Policy Act challenge to the Starship launch license on Sep 15, 2025."
+    },
+    {
+      "name": "U.S. District Court for the Southern District of Texas",
+      "role": "federal court",
+      "why": "Hears the April 30, 2026 complaint by eighty plaintiffs alleging negligence and trespass over Starship operations."
+    },
+    {
+      "name": "FAA",
+      "role": "licensing agency",
+      "why": "The Federal Aviation Administration (FAA) won dismissal, together with SpaceX, of a National Environmental Policy Act challenge to the Starship launch license."
+    },
+    {
+      "name": "Center for Space Environmentalism",
+      "role": "environmental advocate",
+      "why": "Filed objections stating the proposed Starmind constellation would total 4,000,000 metric tons of mass."
+    }
+  ],
+  "evidence": [
+    {
+      "date": "2026-11-27",
+      "claim": "A Reuters explainer published November 27, 2026 reported that University College London researchers estimated 1 million satellites could increase launch and reentry emissions by roughly 70 to 150 times current levels.",
+      "why_it_matters": "A projected large rise in reentry emissions strengthens harm attribution, which raises the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://www.streetinsider.com/Reuters/Explainer-A+million+satellites+What+SpaceX%27s+Starmind+could+mean+for+Earth+and+space/27405753.html"
+    },
+    {
+      "date": "2026-11-25",
+      "claim": "On November 25, 2026, the FCC authorized SpaceX to deploy 1 million satellites for its Starmind constellation.",
+      "why_it_matters": "Authorizing a vast Starmind fleet raises future reentry mass from one operator, which pushes the probability of YES up.",
+      "direction": "raises the forecast",
+      "source": "https://www.streetinsider.com/Reuters/Explainer-A+million+satellites+What+SpaceX%27s+Starmind+could+mean+for+Earth+and+space/27405753.html"
+    },
+    {
+      "date": "2026-11-18",
+      "claim": "A November 18, 2026 Scientific American article reported a new study estimating that SpaceX's million-satellite orbital data-center plan could increase some forms of upper-atmospheric pollution by more than 100-fold.",
+      "why_it_matters": "A study projecting sharply higher upper-atmospheric pollution from SpaceX supports harm attribution, which raises the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://www.scientificamerican.com/article/how-bad-would-spacexs-million-ai-satellites-be-for-earths-atmosphere/"
+    },
+    {
+      "date": "2026-10-30",
+      "claim": "An October 30, 2026 preprint estimated that reentry NOx from reusable and single-use objects is at least 6 times more than the natural meteoritic influx.",
+      "why_it_matters": "Preprint evidence that reentry nitrogen oxides exceed natural meteoritic input supports harm attribution, which raises the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://doi.org/10.22541/essoar.15011354/v1"
+    },
+    {
+      "date": "2026-10-10",
+      "claim": "As of October 10, 2026, 791 whole satellites and spent rocket stages had reentered Earth's atmosphere in 2026, while 2025 had 1,234 reentries.",
+      "why_it_matters": "This establishes the reentry count baseline for 2026 against 2025, and it does not move the probability.",
+      "direction": "context",
+      "source": "https://storible.com/791-satellites-rocket-stages-fell-back-to-earth-2026/"
+    },
+    {
+      "date": "2026-09-30",
+      "claim": "On September 30, 2026, the FCC adopted an order placing the launch, deployment, and operation of space stations outside the National Environmental Policy Act.",
+      "why_it_matters": "The Federal Communications Commission exclusion closes an environmental review route, which raises the probability of private damages suits.",
+      "direction": "raises the forecast",
+      "source": "https://spacelawjournal.com/fcc-nepa-order-satellites-major-federal-action/"
+    },
+    {
+      "date": "2026-09-22",
+      "claim": "A September 22, 2026 Center for Space Environmentalism filing stated that SpaceX's proposed Starmind constellation would have a total mass of 4,000,000 metric tons.",
+      "why_it_matters": "The large proposed Starmind mass enlarges potential reentry pollution from one operator, which raises the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://www.spaceenvironmentalism.org/actions/public-statements-and-comments/spacex-1mODC-ex-parte-response"
+    },
+    {
+      "date": "2026-09-22",
+      "claim": "The September 22, 2026 filing estimated that maintaining a 1,000,000-satellite Starmind fleet would vaporize 800,000 metric tons of spacecraft mass in the upper atmosphere every year.",
+      "why_it_matters": "The projected yearly vaporized mass from Starmind increases the alleged reentry pollution, which pushes the probability of YES up.",
+      "direction": "raises the forecast",
+      "source": "https://www.spaceenvironmentalism.org/actions/public-statements-and-comments/spacex-1mODC-ex-parte-response"
+    },
+    {
+      "date": "2026-04-30",
+      "claim": "On April 30, 2026, eighty plaintiffs filed a federal complaint in the U.S. District Court for the Southern District of Texas against SpaceX, alleging negligence, gross negligence, and trespass over Starship launch and landing operations.",
+      "why_it_matters": "Eighty plaintiffs suing SpaceX in federal court show an active plaintiff bar, which raises the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://waselandwasel.com/articles/environmental-liability-in-commercial-space-launches-examining-the-south-texas-mass-tort-case-against-spacex/"
+    },
+    {
+      "date": "2026-04-30",
+      "claim": "The April 30, 2026 Aguilar complaint alleged that eleven Starship/Super Heavy test flights between April 2023 and October 2025 subjected nearby properties to intense acoustic energy.",
+      "why_it_matters": "This establishes that the Aguilar suit concerns launch acoustic harm, not reentry pollutants, so the suit does not qualify.",
+      "direction": "context",
+      "source": "https://waselandwasel.com/articles/environmental-liability-in-commercial-space-launches-examining-the-south-texas-mass-tort-case-against-spacex/"
+    },
+    {
+      "date": "2026-01-08",
+      "claim": "In January 2026, SpaceX asked the FCC for permission to launch one million orbital data-center satellites.",
+      "why_it_matters": "SpaceX seeking a million-satellite constellation points to higher future reentry mass, which raises the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://www.scientificamerican.com/article/how-bad-would-spacexs-million-ai-satellites-be-for-earths-atmosphere/"
+    },
+    {
+      "date": "2025-09-15",
+      "claim": "On September 15, 2025, the U.S. District Court for the District of Columbia granted the FAA's and SpaceX's motions and denied plaintiffs' NEPA challenge to SpaceX's Starship launch license.",
+      "why_it_matters": "A court rejecting a National Environmental Policy Act challenge narrows administrative routes, which raises the probability of tort suits.",
+      "direction": "raises the forecast",
+      "source": "https://www.courtlistener.com/opinion/10671738/center-for-biological-diversity-v-federal-aviation-administration/"
+    },
+    {
+      "date": "2025-03-15",
+      "claim": "A March 15, 2025 review paper stated that in 2023 atmospheric scientists found metals from spacecraft in the stratosphere.",
+      "why_it_matters": "Detection of spacecraft metals in the stratosphere supports a causation theory for plaintiffs, which raises the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://doi.org/10.5194/egusphere-egu25-19447"
+    },
+    {
+      "date": "2024-09-24",
+      "claim": "At a September 23-24, 2024 workshop, Space Forge CTO Andrew Bacon said about 40% of disused satellites burning up in Earth's atmosphere belong to SpaceX's Starlink.",
+      "why_it_matters": "Starlink's large share of burn-ups makes SpaceX an identifiable defendant, which raises the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://www.space.com/spacex-starlink-reentry-pollution-damage-earth-atmosphere"
+    },
+    {
+      "date": "2024-06-12",
+      "claim": "A 2024 study reported that 17 metric tons of aluminum oxide nanoparticles were released into the atmosphere in 2022 by falling satellites.",
+      "why_it_matters": "A reported aluminum oxide release from falling satellites supports a pollution theory plaintiffs can plead, which raises the probability.",
+      "direction": "raises the forecast",
+      "source": "https://news.agu.org/press-release/satellite-megaconstellations-burn-deplete-ozone/"
+    },
+    {
+      "date": "2024-06-12",
+      "claim": "The same 2024 study estimated that 30 kilograms of aluminum oxides are produced by the demise of one small 250-kilogram satellite.",
+      "why_it_matters": "This establishes the aluminum oxide yield of one satellite for scaling reentry pollution, and it does not move the probability.",
+      "direction": "context",
+      "source": "https://news.agu.org/press-release/satellite-megaconstellations-burn-deplete-ozone/"
+    },
+    {
+      "date": "2024-06-12",
+      "claim": "The 2024 study projected that 360 metric tons of aluminum oxides will be released each year when planned satellite constellations are fully deployed.",
+      "why_it_matters": "Projected large annual aluminum oxide releases from full constellations strengthen harm attribution, which raises the probability of YES.",
+      "direction": "raises the forecast",
+      "source": "https://news.agu.org/press-release/satellite-megaconstellations-burn-deplete-ozone/"
+    }
+  ],
+  "related_markets": [
+    {
+      "market_question": "By December 31, 2027, will a plaintiff sue a commercial satellite operator in U.S. federal court, seeking damages for harm allegedly caused by pollutants released when its satellites burned up during reentry?",
+      "market_price": "5.7%",
+      "ends": "2028-01-01T04:59:00+00:00"
+    },
+    {
+      "market_question": "By December 31, 2029, will a plaintiff sue a commercial satellite operator in U.S. federal court, seeking damages for harm allegedly caused by pollutants released when its satellites burned up during reentry?",
+      "market_price": "14%",
+      "ends": "2030-01-01T04:59:00+00:00"
+    },
+    {
+      "market_question": "SpaceX Starship fully reusable before 2027?",
+      "market_price": "26.5%",
+      "ends": "2027-01-01T04:59:00Z"
+    },
+    {
+      "market_question": "Will 5-6 SpaceX Starship launches successfully reach Space in 2026?",
+      "market_price": "24.5%",
+      "ends": "2027-01-01T04:59:00Z"
+    },
+    {
+      "market_question": "Will less than 5 SpaceX Starship launches successfully reach Space in 2026?",
+      "market_price": "73%",
+      "ends": "2027-01-01T04:59:00Z"
+    },
+    {
+      "market_question": "Will SpaceX have between 180-199 launches in 2026?",
+      "market_price": "4.6%",
+      "ends": "2027-01-01T04:59:00Z"
+    },
+    {
+      "market_question": "Will SpaceX have between 140-159 launches in 2026?",
+      "market_price": "68.7%",
+      "ends": "2027-01-01T04:59:00Z"
+    },
+    {
+      "market_question": "Will the SpaceX Starship launch from Florida by December 31, 2026?",
+      "market_price": "4.3%",
+      "ends": "2027-01-01T04:59:00Z"
+    }
+  ],
+  "supporting_forecasts": []
+}

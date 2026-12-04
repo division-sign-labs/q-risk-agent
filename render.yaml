@@ -31,3 +31,5 @@ services:
         sync: false
       - key: QRISK_AGENT_SECRET
         sync: false
+      - key: EXA_API_KEY
+        sync: false

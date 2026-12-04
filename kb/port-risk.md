@@ -80,7 +80,7 @@ Resolves NO otherwise. Attacks with onset before November 28, 2026 do not count.
 - 2017-06-27: India's Jawaharlal Nehru Port Trust reported that the June 2017 global cyberattack shut down only the APM Maersk-operated GTI terminal while the other three container terminals at the port worked at full efficiency. (lowers the forecast; source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=1494047)
 
 ## Supporting forecasts
-### CISA Known Exploited Vulnerabilities count
+### CISA KEV count
 Will CISA add at least 20 vulnerabilities to the KEV catalog in Nov 2026? Published forecast 99% (as of 2026-11-27T07:39:40+00:00). YES requires at least 20 entries with a November Date Added in the Known Exploited Vulnerabilities (KEV) catalog at the Dec 1, 2026 check. Forecasters cite 16 additions through Nov 17, 2026 and 10 on Nov 25, 2026, already above 20; only rare removals or re-dating could reverse this.
 - Driver: **Pace of KEV additions** (pushes the forecast up). Each new CVE CISA adds with a November Date Added raises the count toward and past the threshold.
 - Driver: **Catalog removals or Date Added revisions** (pushes the forecast down). If CISA deletes or re-dates entries, November-dated entries visible at resolution could fall below 20.
@@ -126,7 +126,7 @@ Will CISA add at least 20 vulnerabilities to the KEV catalog in Nov 2026? Publis
 - 2026-11-04: CISA added 10 vulnerabilities to the KEV catalog in November 2022. (source: hard.fyi)
 - 2026-11-03: CVE-2026-119977 had a displayed KEV Date Added of November 3, 2026. (source: www.cisa.gov)
 - n/a: CISA maintains the KEV catalog as an authoritative source of vulnerabilities exploited in the wild. (source: www.cisa.gov)
-### Strait of Hormuz transits
+### Hormuz transits
 Will the 7-day moving average of transit calls through the Strait of Hormuz be above 60 before January 1, 2028? Published forecast 33.3% (as of 2026-11-27T07:39:41+00:00). We put the probability at 33% because the PortWatch average has mostly stayed in single digits since March 2026, and it peaked at 31.86 on June 29, 2026 before that month's framework collapsed. A new US–Iran framework reported Nov 27, 2026 still lacks Trump's approval.
 - Driver: **US-Iran political agreement / ceasefire** (pushes the forecast up). A signed and implemented reopening deal or effective ceasefire removes Iran's stated precondition for reopening and allows shipowners to resume transits.
 - Driver: **Iranian military enforcement and attacks on shipping** (pushes the forecast down). Strikes, mines and IRGC orders to keep the strait closed deter transits and keep the threat level SEVERE.

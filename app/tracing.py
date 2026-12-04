@@ -35,7 +35,7 @@ def client():
 
 
 def record_turn(*, conversation_id, trace_id, model, input_messages, answer, latency_ms,
-                tokens_in, tokens_out, steps, as_of, rounds, status="success"):
+                tokens_in, tokens_out, steps, as_of, rounds, status="success", risk_id=None):
     pt = client()
     if pt is None:
         return
@@ -54,7 +54,7 @@ def record_turn(*, conversation_id, trace_id, model, input_messages, answer, lat
                 agent_id=agent_id(),
                 agent_name=AGENT_NAME,
                 session_id=conversation_id,
-                metadata={"as_of": as_of, "rounds": rounds, "tools": [s["tool"] for s in steps]},
+                metadata={"risk_id": risk_id, "as_of": as_of, "rounds": rounds, "tools": [s["tool"] for s in steps]},
             )
             pt.submit_trajectory(
                 steps

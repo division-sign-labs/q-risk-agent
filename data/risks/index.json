@@ -1,0 +1,27 @@
+[
+  {
+    "risk_id": "cyber-attack-port-shutdowns",
+    "name": "Cyber-attacks disrupt global supply chains",
+    "aliases": [
+      "cyber_ports",
+      "cyber-supply-chain"
+    ],
+    "as_of": "2026-12-02T18:38:34+00:00"
+  },
+  {
+    "risk_id": "satellite-reentry-suit",
+    "name": "Satellite reentry suit",
+    "aliases": [
+      "sat_reentry"
+    ],
+    "as_of": "2026-11-27T22:14:18+00:00"
+  },
+  {
+    "risk_id": "debris-launch-pause",
+    "name": "Debris launch pause",
+    "aliases": [
+      "debris_launch_pause"
+    ],
+    "as_of": "2026-11-28T22:55:56+00:00"
+  }
+]
