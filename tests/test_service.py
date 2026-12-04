@@ -114,3 +114,21 @@ def test_web_results_never_ground_a_figure(monkeypatch):
     out = agent.run_turn([], "What are the odds now?", "c-web", "cyber-attack-port-shutdowns")
     assert out["answer"] == "Rewritten without the web figure."
     assert len(calls) == 3 and calls[-1] is True  # the repair call ran
+
+
+def test_route_risk_without_risk_id():
+    from app.tools import route_risk
+
+    assert route_risk("What is your published orbital-debris forecast?") == "debris-launch-pause"
+    assert route_risk("Could a satellite operator be sued over reentry pollution?") == "satellite-reentry-suit"
+    assert route_risk("Which ports would a cyber attack shut?") == "cyber-attack-port-shutdowns"
+    assert route_risk("What drives it?", previous="debris-launch-pause") == "debris-launch-pause"
+    assert route_risk("What drives it?", ["Tell me about space debris"]) == "debris-launch-pause"
+    assert route_risk("Hello") == "cyber-attack-port-shutdowns"
+
+
+def test_chat_routes_a_named_risk(monkeypatch):
+    monkeypatch.setattr(main, "run_turn", lambda h, m, c, rid: {"answer": rid, "trace_id": "t", "steps": [], "latency_ms": 1})
+    c = TestClient(main.app)
+    assert c.post("/api/chat", json={"message": "Our orbital debris forecast?", "conversation_id": "r1"}).json()["risk_id"] == "debris-launch-pause"
+    assert c.post("/api/chat", json={"message": "Why?", "conversation_id": "r1"}).json()["risk_id"] == "debris-launch-pause"

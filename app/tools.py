@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -25,6 +26,29 @@ def resolve_risk(value) -> str | None:
         if v == r["risk_id"] or v in r["aliases"]:
             return r["risk_id"]
     return None
+
+
+# Words that name each covered risk, for a question that arrives without a risk_id.
+ROUTES = {
+    "debris-launch-pause": re.compile(
+        r"\b(debris|space junk|kessler|launch pause|pause[sd]? (?:orbital )?launch|launch(?:es)? (?:pause|halt|stand-?down)"
+        r"|anti-?satellite|asat|long march|break-?up)", re.I),
+    "satellite-reentry-suit": re.compile(
+        r"\b(re-?entr|satellite (?:pollution|operator|suit|lawsuit|litigation)|ozone|stratospher|alumin|burn-?up"
+        r"|starlink|starmind|constellation)", re.I),
+    "cyber-attack-port-shutdowns": re.compile(
+        r"\b(ports?\b|terminals?\b|cyber|ransomware|container|shipping|maersk|notpetya|vessel|hormuz|supply chain)", re.I),
+}
+
+
+def route_risk(message: str, earlier=(), previous: str | None = None) -> str:
+    """The covered risk a question names: the message first, then the conversation, then its last risk."""
+    for text in (message, " ".join(earlier)):
+        scores = {rid: len(p.findall(text or "")) for rid, p in ROUTES.items()}
+        best = max(scores, key=scores.get)
+        if scores[best] and list(scores.values()).count(scores[best]) == 1:
+            return best
+    return previous or DEFAULT_RISK
 
 
 @lru_cache(maxsize=8)
