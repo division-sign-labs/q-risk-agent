@@ -16,12 +16,11 @@ from fastapi.responses import JSONResponse
 
 from . import tracing
 from .agent import run_turn
-from .tools import snapshot
+from .tools import resolve_risk, risk_index, snapshot
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 log = logging.getLogger("q-risk-agent")
 
-RISK_ALIASES = {"cyber-attack-port-shutdowns", "cyber_ports"}
 MAX_CHARS = 2000
 MAX_TURNS = 12
 TTL_S = 2 * 3600
@@ -100,8 +99,8 @@ def _read_message(body: dict) -> tuple[str, list[dict] | None]:
 @app.get("/")
 @app.get("/health")
 def health():
-    s = snapshot()
-    return {"ok": True, "agent_id": tracing.agent_id(), "risk_id": s["risk_id"], "as_of": s["as_of"]}
+    return {"ok": True, "agent_id": tracing.agent_id(),
+            "risks": [{"risk_id": r["risk_id"], "name": r["name"], "as_of": r["as_of"]} for r in risk_index()]}
 
 
 @app.post("/api/chat")
@@ -111,9 +110,9 @@ def chat(request: Request, body: dict = Body(default_factory=dict)):
         return _error(400, "Send a message in the 'message' field.")
     if len(message) > MAX_CHARS:
         return _error(400, f"Messages are limited to {MAX_CHARS} characters.")
-    risk_id = body.get("risk_id") or "cyber-attack-port-shutdowns"
-    if risk_id not in RISK_ALIASES:
-        return _error(400, "This risk isn't available in chat yet.")
+    risk_id = resolve_risk(body.get("risk_id") or body.get("risk"))
+    if risk_id is None:
+        return _error(400, "Chat covers only the risks on the x-risk home page.")
 
     blocked = _limited(_client_ip(request), _trusted(request))
     if blocked:
@@ -121,12 +120,12 @@ def chat(request: Request, body: dict = Body(default_factory=dict)):
 
     conversation_id = str(body.get("conversation_id") or body.get("session_id") or uuid.uuid4().hex)[:128]
     with _lock:
-        stored = list(_store.get(conversation_id, {}).get("history", []))
+        stored = list(_store.get(f"{risk_id}:{conversation_id}", {}).get("history", []))
     history = given_history if given_history is not None else stored
     history = history[-2 * MAX_TURNS :]
 
     try:
-        result = run_turn(history, message, conversation_id)
+        result = run_turn(history, message, conversation_id, risk_id)
     except anthropic.APIError:
         log.exception("model call failed")
         return _error(502, "The model is unavailable right now. Please try again.")
@@ -135,14 +134,14 @@ def chat(request: Request, body: dict = Body(default_factory=dict)):
         return _error(500, "Something went wrong answering that. Please try again.")
 
     with _lock:
-        _store[conversation_id] = {
+        _store[f"{risk_id}:{conversation_id}"] = {
             "history": (history + [{"role": "user", "content": message}, {"role": "assistant", "content": result["answer"]}])[
                 -2 * MAX_TURNS :
             ],
             "t": time.time(),
         }
 
-    s = snapshot()
+    s = snapshot(risk_id)
     return {
         "answer": result["answer"],
         "conversation_id": conversation_id,

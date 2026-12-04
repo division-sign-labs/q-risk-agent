@@ -12,13 +12,8 @@ import json
 import sys
 from pathlib import Path
 
-RISK_ID = "cyber-attack-port-shutdowns"
-RISK_NAME = "Cyber-attacks disrupt global supply chains"
-MAIN = "cyber_ports"
-SUPPORTING = {
-    "kev": "CISA Known Exploited Vulnerabilities count",
-    "hormuz": "Strait of Hormuz transits",
-}
+# The risks on the x-risk home page: listed and forecast at two or more deadlines.
+CHAT_RISKS = ["cyber-attack-port-shutdowns", "satellite-reentry-suit", "debris-launch-pause"]
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -121,14 +116,20 @@ def risk_view(p: dict) -> dict:
     }
 
 
-def build(xrisk: Path) -> dict:
-    main = risk_view(load(xrisk, MAIN))
+def registry(xrisk: Path) -> list[dict]:
+    r = json.loads((xrisk / "catalog" / "risks" / "registry.json").read_text())
+    return r["risks"] if isinstance(r, dict) else r
+
+
+def build(xrisk: Path, entry: dict, entries: list[dict]) -> dict:
+    by_package = {e["package"]: e for e in entries}
+    main = risk_view(load(xrisk, entry["package"]))
     supporting = []
-    for slug, name in SUPPORTING.items():
+    for slug in entry.get("supporting") or []:
         v = risk_view(load(xrisk, slug))
-        v["name"] = name
+        v["name"] = by_package.get(slug, {}).get("name", slug)
         supporting.append(v)
-    return {"risk_id": RISK_ID, "name": RISK_NAME, **main, "supporting_forecasts": supporting}
+    return {"risk_id": entry["id"], "name": entry["name"], **main, "supporting_forecasts": supporting}
 
 
 def to_markdown(s: dict) -> str:
@@ -182,12 +183,23 @@ def to_markdown(s: dict) -> str:
 
 def main():
     xrisk = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "x-risk").resolve()
-    snap = build(xrisk)
-    (ROOT / "data").mkdir(exist_ok=True)
+    entries = registry(xrisk)
+    by_id = {e["id"]: e for e in entries}
+    (ROOT / "data" / "risks").mkdir(parents=True, exist_ok=True)
     (ROOT / "kb").mkdir(exist_ok=True)
-    (ROOT / "data" / "port-risk.json").write_text(json.dumps(snap, indent=2, ensure_ascii=False) + "\n")
-    (ROOT / "kb" / "port-risk.md").write_text(to_markdown(snap))
-    print(f"wrote data/port-risk.json and kb/port-risk.md (as_of {snap['as_of']})")
+    index = []
+    for rid in CHAT_RISKS:
+        e = by_id[rid]
+        snap = build(xrisk, e, entries)
+        (ROOT / "data" / "risks" / f"{rid}.json").write_text(json.dumps(snap, indent=2, ensure_ascii=False) + "\n")
+        md = to_markdown(snap)
+        (ROOT / "kb" / f"{rid}.md").write_text(md)
+        if rid == "cyber-attack-port-shutdowns":
+            (ROOT / "kb" / "port-risk.md").write_text(md)
+        index.append({"risk_id": rid, "name": e["name"], "aliases": [e["package"], *(e.get("aliases") or [])],
+                      "as_of": snap["as_of"]})
+        print(f"wrote {rid} (as_of {snap['as_of']})")
+    (ROOT / "data" / "risks" / "index.json").write_text(json.dumps(index, indent=2) + "\n")
 
 
 if __name__ == "__main__":

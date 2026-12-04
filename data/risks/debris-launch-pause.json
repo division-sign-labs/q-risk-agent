@@ -1,0 +1,451 @@
+{
+  "risk_id": "debris-launch-pause",
+  "name": "Debris launch pause",
+  "question": "By December 31, 2031, will a major launching country pause orbital launches for more than 30 days because of orbital debris?",
+  "as_of": "2026-11-28T22:55:56+00:00",
+  "resolves_by": "2032-01-01T04:59:00+00:00",
+  "forecast": "4%",
+  "previous_forecast": null,
+  "reasoning": "We put the probability at 4% because no country has ever halted launches over debris, not even after debris damaged China's Shenzhou-20 spacecraft in November 2025, and the Federal Aviation Administration is easing licensing toward 1,000 launches a year by 2030.",
+  "resolution_rules": "Resolves YES if, on or before December 31, 2031 (23:59 US Eastern), orbital launches from a major launching country are paused for more than 30 consecutive days because of orbital debris. The pause must start after November 28, 2026.\nA major launching country is one with at least 10 successful orbital launches in the calendar year before the pause starts, by a public launch log (for example Jonathan McDowell's or Space-Track).\nA pause counts when either (a) the country's launch authority (for example the FAA in the United States) suspends, or stops issuing licences for, all its orbital launches, all its launches to low Earth orbit, or the launches of providers that together made at least half of the country's orbital launches in the previous year; or (b) no orbital launch from that country occurs for more than 30 consecutive days. In either case the launch authority or the country's government must state that the risk of collision with debris or other objects already in orbit is a reason for the pause.\nDoes not count: a pause after a launch vehicle's own failure or a mishap investigation, unless the stated reason is collision risk from objects already in orbit; a pause for weather, range work, budget or labour reasons; the delay of one launch or of one provider while launches making up at least half of the country's previous-year total continue; a launch window closed by a collision-avoidance check for 30 days or less.\nSource: the launch authority's notices, official government statements or credible reporting, and a public launch log for the 30-day count.",
+  "qualifying_event": "Between Nov 28, 2026 and Dec 31, 2031, a country with at least 10 successful orbital launches in the prior calendar year has its orbital launches paused for more than 30 consecutive days. The pause can be an authority suspension or licence halt covering all launches, all LEO launches, or providers making up at least half of prior-year launches. It can also be a de facto gap with no orbital launch from that country. In either case the launch authority or government must state that collision risk from debris or objects already in orbit is a reason.",
+  "resolution_source": "Launch authority notices (e.g. FAA), official government statements or credible reporting; a public launch log",
+  "drivers": [
+    {
+      "name": "Major LEO fragmentation or collision events",
+      "direction": "pushes the forecast up",
+      "mechanism": "A large breakup or collision in popular launch and insertion altitudes raises conjunction risk enough that authorities may halt launches until debris is characterised.",
+      "what_to_watch": "Number of catalogued fragments from new LEO breakup events (Space-Track / ESA fragmentation database); a single event of at least 1,000 fragments",
+      "current_reading": null,
+      "evidence": [
+        "By November 19, 2026, USA 32 had reached 26 catalogued fragments, 67 days after its September 13, 2026 breakup at 776 km.",
+        "Meteor 2-7, a Soviet weather satellite inactive since 1984, broke up in orbit on October 5, 2026, and four pieces were catalogued by November 4, 2026.",
+        "USA 32, a Cold War-era spy satellite, broke apart on September 13, 2026, at about 776 km altitude and created debris in low Earth orbit.",
+        "The Shenzhou-20 crew returned on November 14, 2025 on the Shenzhou-21 vessel after being stuck in China's space station for nine days because of debris damage to their original craft.",
+        "China's CMSA announced on November 5, 2025 that the Shenzhou-20 return was postponed after the spacecraft was suspected of being hit by small space debris.",
+        "ESA's Space Environment Report 2025, published April 1, 2025, said 2024 saw several major fragmentation events adding thousands of new debris objects."
+      ]
+    },
+    {
+      "name": "US regulatory posture toward launch cadence",
+      "direction": "pushes the forecast down",
+      "mechanism": "An FAA focused on streamlining and a 1,000-launch-per-year cadence, having withdrawn its debris disposal rule, is unlikely to suspend launches over debris risk.",
+      "what_to_watch": "FAA Part 450 and debris rulemakings; any FAA notice citing on-orbit debris in licensing decisions",
+      "current_reading": "On Nov 5, 2026, the Federal Aviation Administration announced streamlined licensing for 1,000 launches per year by 2030, with no notice citing debris; this pushes the probability of YES down.",
+      "evidence": [
+        "The FAA announced on November 5, 2026 regulatory actions to streamline commercial launch licensing and support an anticipated cadence of 1,000 launches per year by 2030.",
+        "The FAA withdrew on January 15, 2026 a proposed rule that would have required commercial launch vehicle upper stages to be removed from orbit within 25 years."
+      ]
+    },
+    {
+      "name": "Chinese launch quality and debris-generating upper stages",
+      "direction": "pushes the forecast up",
+      "mechanism": "Repeated Chinese upper-stage fragmentations and quality crises, plus China's demonstrated willingness to cancel batches of launches, raise the chance of a broad Chinese stand-down framed partly around debris.",
+      "what_to_watch": "New Long March upper-stage fragmentation events; CASC/CNSA statements about launch suspensions",
+      "current_reading": "By Oct 21, 2026, CZ-6A debris fragments were in tracked close approaches, after a Long March 6C second-stage fragmentation reported Sep 8, 2026; this pushes the probability of YES up.",
+      "evidence": [
+        "Orbital Radar reported on October 21, 2026 that CZ-6A debris fragments were passing approximately 1.33 km apart among tracked close approaches.",
+        "The U.S. Space Force was tracking 43 fragments from China's Yaogan 50-02 satellite by September 16, 2026, in orbits ranging from 372 to 683 miles.",
+        "CASC said on September 8, 2026 that it faced a severe quality challenge after a Long March 7A explosion and a Long March 6C second-stage fragmentation alongside Yaogan-50-02.",
+        "China cancelled almost all rocket launches scheduled for Wenchang in February 2026 after two failures at other sites, according to a January 24, 2026 report.",
+        "Apogee Magazine reported on November 6, 2025 that a Chinese Long March 6A upper stage shed debris in six of its first 14 launches, including 794 trackable pieces from a November 2022 explosion.",
+        "China's defense regulator issued a notice dated February 23, 2023 requiring civil space launch license applications to include a space debris mitigation plan.",
+        "China published a position on outer space governance on October 24, 2026 calling for launch and collision-risk notifications and strengthened space debris mitigation cooperation."
+      ]
+    },
+    {
+      "name": "Destructive ASAT testing",
+      "direction": "pushes the forecast up",
+      "mechanism": "A destructive anti-satellite test creates thousands of fragments quickly and could prompt a launch stand-down while orbits are assessed.",
+      "what_to_watch": "Any state destructive direct-ascent or co-orbital ASAT test (Secure World Foundation ASAT database)",
+      "current_reading": null,
+      "evidence": []
+    },
+    {
+      "name": "Orbital congestion from megaconstellations",
+      "direction": "pushes the forecast up",
+      "mechanism": "Rising object counts and conjunction rates make launch collision-avoidance windows harder to clear, raising the chance of extended halts.",
+      "what_to_watch": "ESA count of objects regularly tracked by Space Surveillance Networks; active close-approach counts",
+      "current_reading": "Orbital Radar recorded 24 active close approaches as of Oct 21, 2026; this congestion level pushes the probability of YES up.",
+      "evidence": [
+        "Orbital Radar tracking data recorded 24 active close approaches as of October 21, 2026, including OBJECT A and OBJECT B at about 0.69 km minimum separation.",
+        "SpaceX told the FCC in an April 1, 2026 letter that Amazon's February 12, 2026 launch forced 30 Starlink satellites to perform collision-avoidance maneuvers."
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "No material debris-related launch disruption",
+      "description": "Launch cadence continues with no debris-motivated stand-down of any significance through 2031.",
+      "resolves": "no",
+      "share_of_outcomes": "58.4%"
+    },
+    {
+      "name": "Sub-threshold debris disruption",
+      "description": "Debris causes scrubs, delays, single-provider holds, pauses of 30 days or less, or pauses where the official reason is not debris, such as vehicle failure or investigations. No pause fully qualifies by Dec 31, 2031.",
+      "resolves": "no",
+      "share_of_outcomes": "37.6%"
+    },
+    {
+      "name": "China debris-driven pause",
+      "description": "The first qualifying pause is in China. Chinese authorities halt launches covering at least half of the prior-year volume, or no Chinese launch occurs for more than 30 days, with debris collision risk officially cited.",
+      "resolves": "yes",
+      "share_of_outcomes": "1.9%"
+    },
+    {
+      "name": "US debris-driven pause",
+      "description": "The first qualifying pause is in the United States. The FAA or the US government suspends or stops licensing qualifying launches, or US launches stop for more than 30 days, with on-orbit collision risk stated as a reason.",
+      "resolves": "yes",
+      "share_of_outcomes": "1.3%"
+    },
+    {
+      "name": "Other major launcher pause",
+      "description": "The first qualifying pause is in another country with at least 10 launches in the prior year, such as Russia, India or a new entrant. It lasts more than 30 days and debris risk is officially cited.",
+      "resolves": "yes",
+      "share_of_outcomes": "0.8%"
+    }
+  ],
+  "pathways": [
+    {
+      "name": "China stand-down after upper-stage breakups",
+      "steps": [
+        "CASC quality crisis continues with repeated Long March upper-stage fragmentations",
+        "Another Long March upper stage fragments, producing at least 50 catalogued pieces",
+        "Chinese authorities halt most launches for a quality and safety review",
+        "Official statement cites collision risk from objects in orbit as a reason for the halt"
+      ]
+    },
+    {
+      "name": "Mass fragmentation forces US halt",
+      "steps": [
+        "Geopolitical tensions raise the risk of counterspace action",
+        "A state conducts a destructive ASAT test in low Earth orbit",
+        "Event produces at least 1,000 catalogued fragments at common insertion altitudes",
+        "FAA suspends LEO launch licences pending debris characterisation, citing collision risk"
+      ]
+    },
+    {
+      "name": "Breakup prompts Russian or Indian pause",
+      "steps": [
+        "Large LEO fragmentation or collision occurs near popular orbits",
+        "A single event yields at least 1,000 catalogued fragments",
+        "Russia or India, with at least 10 prior-year launches, halts launches officially citing debris"
+      ]
+    },
+    {
+      "name": "Debris disrupts but never qualifies",
+      "steps": [
+        "Megaconstellation growth increases conjunctions and collision-avoidance scrubs",
+        "ESA reports more than 60,000 regularly tracked objects",
+        "Debris-related scrubs and single-provider holds occur, each lasting 30 days or less",
+        "Longer stand-downs are attributed officially to vehicle failures, not debris"
+      ]
+    },
+    {
+      "name": "Business as usual cadence",
+      "steps": [
+        "FAA keeps streamlining licensing toward a 1,000-launch-per-year cadence",
+        "No FAA final rule on upper-stage disposal by end of 2028",
+        "No destructive ASAT test occurs before 2028",
+        "No qualifying debris pause occurs by end of 2027"
+      ]
+    }
+  ],
+  "subquestions": [
+    {
+      "question": "Will a major launching country pause orbital launches for more than 30 days because of orbital debris by December 31, 2027?",
+      "resolves_by": "2027-12-31",
+      "chance": "0.9%",
+      "headline_forecast_if_yes": "93.5%",
+      "headline_forecast_if_no": "3.2%",
+      "why_it_matters": "An earlier deadline in the same family; YES there implies YES here.",
+      "related_driver": "Major LEO fragmentation or collision events",
+      "evidence": [
+        "By November 19, 2026, USA 32 had reached 26 catalogued fragments, 67 days after its September 13, 2026 breakup at 776 km.",
+        "Meteor 2-7, a Soviet weather satellite inactive since 1984, broke up in orbit on October 5, 2026, and four pieces were catalogued by November 4, 2026.",
+        "USA 32, a Cold War-era spy satellite, broke apart on September 13, 2026, at about 776 km altitude and created debris in low Earth orbit.",
+        "The Shenzhou-20 crew returned on November 14, 2025 on the Shenzhou-21 vessel after being stuck in China's space station for nine days because of debris damage to their original craft.",
+        "China's CMSA announced on November 5, 2025 that the Shenzhou-20 return was postponed after the spacecraft was suspected of being hit by small space debris.",
+        "ESA's Space Environment Report 2025, published April 1, 2025, said 2024 saw several major fragmentation events adding thousands of new debris objects."
+      ]
+    },
+    {
+      "question": "Will another Long March upper stage fragment in orbit, producing at least 50 catalogued pieces, before January 1, 2028?",
+      "resolves_by": "2027-12-31",
+      "chance": "37%",
+      "headline_forecast_if_yes": "5%",
+      "headline_forecast_if_no": "3.4%",
+      "why_it_matters": "The Long March 6A shed debris in 6 of its first 14 launches, and CASC declared a quality challenge after the 2026 fragmentation.",
+      "related_driver": "Chinese launch quality and debris-generating upper stages",
+      "evidence": [
+        "China published a position on outer space governance on October 24, 2026 calling for launch and collision-risk notifications and strengthened space debris mitigation cooperation.",
+        "Orbital Radar reported on October 21, 2026 that CZ-6A debris fragments were passing approximately 1.33 km apart among tracked close approaches.",
+        "The U.S. Space Force was tracking 43 fragments from China's Yaogan 50-02 satellite by September 16, 2026, in orbits ranging from 372 to 683 miles.",
+        "CASC said on September 8, 2026 that it faced a severe quality challenge after a Long March 7A explosion and a Long March 6C second-stage fragmentation alongside Yaogan-50-02.",
+        "China cancelled almost all rocket launches scheduled for Wenchang in February 2026 after two failures at other sites, according to a January 24, 2026 report.",
+        "Apogee Magazine reported on November 6, 2025 that a Chinese Long March 6A upper stage shed debris in six of its first 14 launches, including 794 trackable pieces from a November 2022 explosion.",
+        "China's defense regulator issued a notice dated February 23, 2023 requiring civil space launch license applications to include a space debris mitigation plan."
+      ]
+    },
+    {
+      "question": "Will any state conduct a destructive anti-satellite test against an object in orbit before January 1, 2028?",
+      "resolves_by": "2027-12-31",
+      "chance": "6%",
+      "headline_forecast_if_yes": "7.4%",
+      "headline_forecast_if_no": "3.8%",
+      "why_it_matters": "After Russia's 2021 ASAT test, the ISS crew sheltered, but no country paused its launches.",
+      "related_driver": "Destructive ASAT testing",
+      "evidence": []
+    },
+    {
+      "question": "Will a single fragmentation event in low Earth orbit produce at least 1,000 catalogued fragments before January 1, 2028?",
+      "resolves_by": "2027-12-31",
+      "chance": "6%",
+      "headline_forecast_if_yes": "5.8%",
+      "headline_forecast_if_no": "3.9%",
+      "why_it_matters": "The 2007 Fengyun-1C and 2021 Cosmos 1408 events created more than 1,000 fragments; neither led to a launch pause, so the effect on the key question is moderate.",
+      "related_driver": "Major LEO fragmentation or collision events",
+      "evidence": [
+        "By November 19, 2026, USA 32 had reached 26 catalogued fragments, 67 days after its September 13, 2026 breakup at 776 km.",
+        "Meteor 2-7, a Soviet weather satellite inactive since 1984, broke up in orbit on October 5, 2026, and four pieces were catalogued by November 4, 2026.",
+        "USA 32, a Cold War-era spy satellite, broke apart on September 13, 2026, at about 776 km altitude and created debris in low Earth orbit.",
+        "The Shenzhou-20 crew returned on November 14, 2025 on the Shenzhou-21 vessel after being stuck in China's space station for nine days because of debris damage to their original craft.",
+        "China's CMSA announced on November 5, 2025 that the Shenzhou-20 return was postponed after the spacecraft was suspected of being hit by small space debris.",
+        "ESA's Space Environment Report 2025, published April 1, 2025, said 2024 saw several major fragmentation events adding thousands of new debris objects."
+      ]
+    },
+    {
+      "question": "Will ESA's 'Space debris by the numbers' page report more than 60,000 space objects regularly tracked by Space Surveillance Networks before January 1, 2028?",
+      "resolves_by": "2027-12-31",
+      "chance": "5%",
+      "headline_forecast_if_yes": "5.8%",
+      "headline_forecast_if_no": "3.9%",
+      "why_it_matters": "A higher tracked population is associated with more conjunction-driven launch constraints. The count was about 47,450 in Nov 2026.",
+      "related_driver": "Orbital congestion from megaconstellations",
+      "evidence": [
+        "Orbital Radar tracking data recorded 24 active close approaches as of October 21, 2026, including OBJECT A and OBJECT B at about 0.69 km minimum separation.",
+        "SpaceX told the FCC in an April 1, 2026 letter that Amazon's February 12, 2026 launch forced 30 Starlink satellites to perform collision-avoidance maneuvers."
+      ]
+    },
+    {
+      "question": "Will ESA's 2027 Space Environment Report MASTER estimate put debris objects between 1 mm and 10 cm above 300 million?",
+      "resolves_by": "2027-12-31",
+      "chance": "5%",
+      "headline_forecast_if_yes": "5.8%",
+      "headline_forecast_if_no": "3.9%",
+      "why_it_matters": "Small debris drives risk awareness, but the estimate is heavily model-revision driven.",
+      "related_driver": "Major LEO fragmentation or collision events",
+      "evidence": [
+        "By November 19, 2026, USA 32 had reached 26 catalogued fragments, 67 days after its September 13, 2026 breakup at 776 km.",
+        "Meteor 2-7, a Soviet weather satellite inactive since 1984, broke up in orbit on October 5, 2026, and four pieces were catalogued by November 4, 2026.",
+        "USA 32, a Cold War-era spy satellite, broke apart on September 13, 2026, at about 776 km altitude and created debris in low Earth orbit.",
+        "The Shenzhou-20 crew returned on November 14, 2025 on the Shenzhou-21 vessel after being stuck in China's space station for nine days because of debris damage to their original craft.",
+        "China's CMSA announced on November 5, 2025 that the Shenzhou-20 return was postponed after the spacecraft was suspected of being hit by small space debris.",
+        "ESA's Space Environment Report 2025, published April 1, 2025, said 2024 saw several major fragmentation events adding thousands of new debris objects."
+      ]
+    },
+    {
+      "question": "Will the FAA publish a final rule requiring disposal of commercial upper stages from orbit before January 1, 2029?",
+      "resolves_by": "2028-12-31",
+      "chance": "3%",
+      "headline_forecast_if_yes": "4%",
+      "headline_forecast_if_no": "4%",
+      "why_it_matters": "Such a rule would signal US regulators treating debris as a licensing factor; they withdrew the earlier proposal in Jan 2026.",
+      "related_driver": "US regulatory posture toward launch cadence",
+      "evidence": [
+        "The FAA announced on November 5, 2026 regulatory actions to streamline commercial launch licensing and support an anticipated cadence of 1,000 launches per year by 2030.",
+        "The FAA withdrew on January 15, 2026 a proposed rule that would have required commercial launch vehicle upper stages to be removed from orbit within 25 years."
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "name": "FAA",
+      "role": "launch regulator",
+      "why": "The Federal Aviation Administration withdrew its upper-stage disposal rule, is streamlining licensing toward 1,000 launches per year, and grounded Starship over booster anomalies, not debris."
+    },
+    {
+      "name": "CASC",
+      "role": "launch provider",
+      "why": "The China Aerospace Science and Technology Corporation reported a severe quality challenge after a Long March 7A explosion and a Long March 6C second-stage fragmentation."
+    },
+    {
+      "name": "SpaceX",
+      "role": "launch provider",
+      "why": "SpaceX scrubbed a Starlink launch on Oct 21, 2026, had Starship grounded, and told regulators that Amazon's launch forced Starlink collision-avoidance maneuvers."
+    },
+    {
+      "name": "CMSA",
+      "role": "crewed space agency",
+      "why": "The China Manned Space Agency postponed the Shenzhou-20 return on Nov 5, 2025 after the spacecraft was suspected of being hit by small debris."
+    },
+    {
+      "name": "Amazon",
+      "role": "satellite operator",
+      "why": "According to SpaceX, Amazon's Feb 12, 2026 launch forced 30 Starlink satellites to perform collision-avoidance maneuvers."
+    },
+    {
+      "name": "FCC",
+      "role": "regulator",
+      "why": "The Federal Communications Commission received SpaceX's Apr 1, 2026 letter about collision-avoidance maneuvers caused by an Amazon launch."
+    }
+  ],
+  "evidence": [
+    {
+      "date": "2026-11-19",
+      "claim": "By November 19, 2026, USA 32 had reached 26 catalogued fragments, 67 days after its September 13, 2026 breakup at 776 km.",
+      "why_it_matters": "A slowly growing fragment count from this breakup adds to low Earth orbit debris risk, raising the probability slightly.",
+      "direction": "raises the forecast",
+      "source": "https://cleanearthorbit.com/briefings/orbit-2026-11-19"
+    },
+    {
+      "date": "2026-11-05",
+      "claim": "The FAA announced on November 5, 2026 regulatory actions to streamline commercial launch licensing and support an anticipated cadence of 1,000 launches per year by 2030.",
+      "why_it_matters": "The Federal Aviation Administration's focus on launch cadence makes a United States debris suspension less likely, lowering the probability.",
+      "direction": "lowers the forecast",
+      "source": "https://www.faa.gov/newsroom/trumps-transportation-secretary-sean-p-duffy-supercharges-american-dominance-commercial"
+    },
+    {
+      "date": "2026-10-24",
+      "claim": "China published a position on outer space governance on October 24, 2026 calling for launch and collision-risk notifications and strengthened space debris mitigation cooperation.",
+      "why_it_matters": "This establishes that China officially favours debris mitigation and notification rather than stated launch suspensions.",
+      "direction": "context",
+      "source": "https://www.cnsa.gov.cn/n6758823/n6758838/c10795212/content.html"
+    },
+    {
+      "date": "2026-10-21",
+      "claim": "SpaceX scrubbed a Falcon 9 launch carrying 27 Starlink satellites from Vandenberg Space Force Base on October 21, 2026, delaying a Starlink deployment.",
+      "why_it_matters": "This establishes a single-launch scrub, which the rules exclude as a qualifying pause.",
+      "direction": "context",
+      "source": "https://orbitalradar.com/blog/orbital-briefing-2026-10-21"
+    },
+    {
+      "date": "2026-10-21",
+      "claim": "Orbital Radar tracking data recorded 24 active close approaches as of October 21, 2026, including OBJECT A and OBJECT B at about 0.69 km minimum separation.",
+      "why_it_matters": "Frequent close approaches show congestion that can lengthen collision-avoidance holds, raising the probability.",
+      "direction": "raises the forecast",
+      "source": "https://orbitalradar.com/blog/orbital-briefing-2026-10-21"
+    },
+    {
+      "date": "2026-10-21",
+      "claim": "Orbital Radar reported on October 21, 2026 that CZ-6A debris fragments were passing approximately 1.33 km apart among tracked close approaches.",
+      "why_it_matters": "Long March upper-stage debris in close approaches adds to Chinese debris concerns, raising the probability of a stand-down.",
+      "direction": "raises the forecast",
+      "source": "https://orbitalradar.com/blog/orbital-briefing-2026-10-21"
+    },
+    {
+      "date": "2026-10-05",
+      "claim": "Meteor 2-7, a Soviet weather satellite inactive since 1984, broke up in orbit on October 5, 2026, and four pieces were catalogued by November 4, 2026.",
+      "why_it_matters": "A new breakup in low Earth orbit adds debris, though few pieces, raising the probability slightly.",
+      "direction": "raises the forecast",
+      "source": "https://orbinauts.com/news/meteor-2-7-breakup-confirmed-four-pieces-catalogued/"
+    },
+    {
+      "date": "2026-09-16",
+      "claim": "The U.S. Space Force was tracking 43 fragments from China's Yaogan 50-02 satellite by September 16, 2026, in orbits ranging from 372 to 683 miles.",
+      "why_it_matters": "Fragments from a Chinese satellite breakup add debris pressure on China's launches, raising the probability.",
+      "direction": "raises the forecast",
+      "source": "https://www.yahoo.com/news/science/articles/china-satellite-breaks-unusual-orbit-132200637.html"
+    },
+    {
+      "date": "2026-09-13",
+      "claim": "USA 32, a Cold War-era spy satellite, broke apart on September 13, 2026, at about 776 km altitude and created debris in low Earth orbit.",
+      "why_it_matters": "This breakup in low Earth orbit adds collision risk at a used altitude, raising the probability.",
+      "direction": "raises the forecast",
+      "source": "https://www.discovermagazine.com/cold-war-spy-satellite-suddenly-shatters-in-low-earth-orbit-creating-a-cloud-of-debris-that-could-threaten-other-spacecraft-49746"
+    },
+    {
+      "date": "2026-09-08",
+      "claim": "CASC said on September 8, 2026 that it faced a severe quality challenge after a Long March 7A explosion and a Long March 6C second-stage fragmentation alongside Yaogan-50-02.",
+      "why_it_matters": "China's acknowledged launch quality crisis, including an upper-stage fragmentation, raises the probability of a broad Chinese stand-down.",
+      "direction": "raises the forecast",
+      "source": "https://www.china-in-space.com/p/state-owned-firms-vow-to-improve"
+    },
+    {
+      "date": "2026-05-27",
+      "claim": "The FAA grounded SpaceX's Starship on May 27, 2026 after Super Heavy booster anomalies during Flight 12, not because of orbital debris.",
+      "why_it_matters": "This establishes a grounding after a vehicle mishap, which the rules exclude unless debris collision risk is cited.",
+      "direction": "context",
+      "source": "https://www.astronomy.com/space-exploration/faa-grounds-spacex-starship-after-v3-debut/"
+    },
+    {
+      "date": "2026-04-01",
+      "claim": "SpaceX told the FCC in an April 1, 2026 letter that Amazon's February 12, 2026 launch forced 30 Starlink satellites to perform collision-avoidance maneuvers.",
+      "why_it_matters": "A launch forcing collision-avoidance maneuvers shows congestion that could extend launch holds, raising the probability.",
+      "direction": "raises the forecast",
+      "source": "https://broadbandbreakfast.com/spacex-amazon-clash-on-satellite-collision-risks/"
+    },
+    {
+      "date": "2026-01-24",
+      "claim": "China cancelled almost all rocket launches scheduled for Wenchang in February 2026 after two failures at other sites, according to a January 24, 2026 report.",
+      "why_it_matters": "China has shown it will cancel batches of launches, raising the probability of a broad Chinese pause.",
+      "direction": "raises the forecast",
+      "source": "https://www.scmp.com/news/china/science/article/3341113/china-cancels-rocket-launches-after-failures-will-long-march-10a-still-lift"
+    },
+    {
+      "date": "2026-01-15",
+      "claim": "The FAA withdrew on January 15, 2026 a proposed rule that would have required commercial launch vehicle upper stages to be removed from orbit within 25 years.",
+      "why_it_matters": "Withdrawing the disposal rule shows a United States regulator unwilling to restrict launches over debris, lowering the probability.",
+      "direction": "lowers the forecast",
+      "source": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00680.htm"
+    },
+    {
+      "date": "2025-11-14",
+      "claim": "The Shenzhou-20 crew returned on November 14, 2025 on the Shenzhou-21 vessel after being stuck in China's space station for nine days because of debris damage to their original craft.",
+      "why_it_matters": "Debris damage to a crewed Chinese spacecraft shows real collision consequences, raising the probability of a debris-based pause.",
+      "direction": "raises the forecast",
+      "source": "https://www.reuters.com/business/media-telecom/chinas-shenzhou-20-crew-return-friday-after-space-debris-delays-mission-2025-11-14/"
+    },
+    {
+      "date": "2025-11-06",
+      "claim": "Apogee Magazine reported on November 6, 2025 that a Chinese Long March 6A upper stage shed debris in six of its first 14 launches, including 794 trackable pieces from a November 2022 explosion.",
+      "why_it_matters": "Repeated Long March upper-stage debris shedding raises the probability of a Chinese pause framed around debris.",
+      "direction": "raises the forecast",
+      "source": "https://apogee-magazine.com/features/a-hazardous-pattern-in-space/"
+    },
+    {
+      "date": "2025-11-05",
+      "claim": "China's CMSA announced on November 5, 2025 that the Shenzhou-20 return was postponed after the spacecraft was suspected of being hit by small space debris.",
+      "why_it_matters": "A Chinese official statement blaming a suspected debris strike shows debris-based disruptions, raising the probability.",
+      "direction": "raises the forecast",
+      "source": "https://www.cmse.gov.cn/xwzx/202511/t20251105_57040.html"
+    },
+    {
+      "date": "2025-04-01",
+      "claim": "ESA's Space Environment Report 2025, published April 1, 2025, said 2024 saw several major fragmentation events adding thousands of new debris objects.",
+      "why_it_matters": "Recent major fragmentation events adding debris raise the probability of a debris-driven launch halt.",
+      "direction": "raises the forecast",
+      "source": "https://www.esa.int/articles/esa-space-environment-report-2025"
+    },
+    {
+      "date": "2023-02-23",
+      "claim": "China's defense regulator issued a notice dated February 23, 2023 requiring civil space launch license applications to include a space debris mitigation plan.",
+      "why_it_matters": "This establishes that China already handles launch debris mitigation through licensing requirements.",
+      "direction": "context",
+      "source": "https://www.cnsa.gov.cn/n6758823/n6758839/c10006475/content.html"
+    }
+  ],
+  "related_markets": [
+    {
+      "market_question": "By December 31, 2027, will a major launching country pause orbital launches for more than 30 days because of orbital debris?",
+      "market_price": "0.9%",
+      "ends": "2028-01-01T04:59:00+00:00"
+    },
+    {
+      "market_question": "By December 31, 2029, will a major launching country pause orbital launches for more than 30 days because of orbital debris?",
+      "market_price": "2.6%",
+      "ends": "2030-01-01T04:59:00+00:00"
+    },
+    {
+      "market_question": "Will the SpaceX Starship launch from Florida by December 31, 2026?",
+      "market_price": "4.3%",
+      "ends": "2027-01-01T04:59:00Z"
+    },
+    {
+      "market_question": "Will SpaceX Starship Flight Test 16 launch by January 31, 2027?",
+      "market_price": "85.5%",
+      "ends": "2027-02-01T04:59:00Z"
+    }
+  ],
+  "supporting_forecasts": []
+}

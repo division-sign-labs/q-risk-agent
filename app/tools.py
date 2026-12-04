@@ -7,12 +7,31 @@ from pathlib import Path
 
 import httpx
 
-DATA = Path(__file__).resolve().parent.parent / "data" / "port-risk.json"
+DATA = Path(__file__).resolve().parent.parent / "data" / "risks"
+DEFAULT_RISK = "cyber-attack-port-shutdowns"
 
 
 @lru_cache(maxsize=1)
-def snapshot() -> dict:
-    return json.loads(DATA.read_text())
+def risk_index() -> list[dict]:
+    return json.loads((DATA / "index.json").read_text())
+
+
+def resolve_risk(value) -> str | None:
+    """The canonical risk id for an id, package slug or alias; None if the app doesn't list it."""
+    if not value:
+        return DEFAULT_RISK
+    v = str(value).strip().lower()
+    for r in risk_index():
+        if v == r["risk_id"] or v in r["aliases"]:
+            return r["risk_id"]
+    return None
+
+
+@lru_cache(maxsize=8)
+def snapshot(risk_id: str = DEFAULT_RISK) -> dict:
+    if resolve_risk(risk_id) != risk_id:
+        raise KeyError(risk_id)
+    return json.loads((DATA / f"{risk_id}.json").read_text())
 
 
 def _overview(s):
@@ -47,7 +66,7 @@ TOOLS = {
     },
     "get_companies": {
         "label": "Looking up the companies involved",
-        "description": "Companies named in the forecast, their role (terminal operator, vendor, port authority...) and why they matter. Use for 'which companies' and exposure questions.",
+        "description": "Companies and organisations named in the forecast, their role and why they matter. Use for 'which companies' and exposure questions.",
         "fn": lambda s: {"companies": s["companies"]},
     },
     "get_evidence": {
@@ -57,7 +76,7 @@ TOOLS = {
     },
     "get_supporting_risks": {
         "label": "Reading the supporting forecasts",
-        "description": "The supporting published forecasts this risk draws on (CISA exploited-vulnerability counts, Strait of Hormuz transits): question, forecast, reasoning, drivers with their facts, sub-questions with their facts.",
+        "description": "The supporting published forecasts this risk draws on, if any: question, forecast, reasoning, drivers with their facts, sub-questions with their facts.",
         "fn": lambda s: {
             "supporting_forecasts": [
                 {k: v for k, v in f.items() if k not in ("evidence", "related_markets", "pathways")}
@@ -130,7 +149,7 @@ def tool_definitions() -> list[dict]:
     return defs
 
 
-def run_tool(name: str, args: dict | None = None) -> str:
+def run_tool(name: str, args: dict | None = None, risk_id: str = DEFAULT_RISK) -> str:
     if name == SEARCH["name"] and search_enabled():
         query = (args or {}).get("query")
         if not isinstance(query, str) or not query.strip():
@@ -138,4 +157,4 @@ def run_tool(name: str, args: dict | None = None) -> str:
         return search_web(query)
     if name not in TOOLS:
         raise KeyError(name)
-    return json.dumps(TOOLS[name]["fn"](snapshot()), ensure_ascii=False)
+    return json.dumps(TOOLS[name]["fn"](snapshot(risk_id)), ensure_ascii=False)

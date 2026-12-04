@@ -1,13 +1,17 @@
 # q-risk-agent
 
-Chat service that answers underwriters' questions about Quotient's published port-risk forecast
-(x-risk risk `cyber-attack-port-shutdowns`). FastAPI on Render; Claude Opus 5.5 tool loop.
+Chat service that answers underwriters' questions about Quotient's published risk forecasts:
+the three risks on the x-risk home page (`cyber-attack-port-shutdowns`, `satellite-reentry-suit`,
+`debris-launch-pause`). FastAPI on Render; Claude Opus 5.5 tool loop.
 
 - The system prompt is `prompts/system.md`. Fixes from PRISM's Test your AI go there, one PR each,
   through Merget's queue. Add each fixed failure to `tests/cases/`.
-- The agent reads only `data/port-risk.json`, built by `scripts/build_snapshot.py` from x-risk's
-  published packages with an allowlist. Never add fields the public risk page hides.
-- `kb/port-risk.md` is the same snapshot for PRISM's Knowledge Base. Rebuild both together.
+- The agent reads only `data/risks/<risk_id>.json`, built by `scripts/build_snapshot.py` from
+  x-risk's published packages with an allowlist. Never add fields the public risk page hides.
+  `CHAT_RISKS` in that script is the list of risks chat answers about; keep it equal to the
+  home page.
+- `kb/<risk_id>.md` is the same snapshot for PRISM's Knowledge Base (`kb/port-risk.md` is the port
+  risk). Rebuild data and kb together.
 - Run `pytest -q` before opening a PR.
 
 ## PRISM tracing (do not remove)

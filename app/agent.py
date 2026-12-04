@@ -35,8 +35,8 @@ def client() -> anthropic.Anthropic:
     return _client
 
 
-def system_text() -> str:
-    s = snapshot()
+def system_text(risk_id: str) -> str:
+    s = snapshot(risk_id)
     return (
         PROMPT.read_text()
         .replace("{risk_name}", s["name"])
@@ -78,10 +78,10 @@ def _text(resp) -> str:
     return "".join(b.text for b in resp.content if b.type == "text").strip()
 
 
-def run_turn(history: list[dict], user_message: str, conversation_id: str) -> dict:
+def run_turn(history: list[dict], user_message: str, conversation_id: str, risk_id: str) -> dict:
     started = time.perf_counter()
     trace_id = uuid.uuid4().hex
-    system = system_text()
+    system = system_text(risk_id)
     messages = history + [{"role": "user", "content": user_message}]
     sources = [system] + [m["content"] for m in messages if m["role"] == "user"]
     steps: list[dict] = []
@@ -103,7 +103,7 @@ def run_turn(history: list[dict], user_message: str, conversation_id: str) -> di
         results = []
         for b in tool_uses:
             try:
-                out = run_tool(b.name, b.input if isinstance(b.input, dict) else None)
+                out = run_tool(b.name, b.input if isinstance(b.input, dict) else None, risk_id)
                 results.append({"type": "tool_result", "tool_use_id": b.id, "content": out})
                 sources.append(out)
                 summary = f"{len(out)} characters"
@@ -177,7 +177,8 @@ def run_turn(history: list[dict], user_message: str, conversation_id: str) -> di
         tokens_in=tokens_in,
         tokens_out=tokens_out,
         steps=steps,
-        as_of=snapshot()["as_of"],
+        as_of=snapshot(risk_id)["as_of"],
+        risk_id=risk_id,
         rounds=round_no + 1,
         status=status,
     )
