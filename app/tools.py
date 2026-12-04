@@ -69,6 +69,11 @@ TOOLS = {
         "description": "Companies and organisations named in the forecast, their role and why they matter. Use for 'which companies' and exposure questions.",
         "fn": lambda s: {"companies": s["companies"]},
     },
+    "get_products": {
+        "label": "Checking the insurance products exposed",
+        "description": "The insurance products this risk touches and what each covers, and each product's share of the forecast's average loss with what it pays for. Use for 'which insurance products' or 'which lines are exposed' questions.",
+        "fn": lambda s: s.get("insurance") or {"products": [], "loss_share_by_product": []},
+    },
     "get_evidence": {
         "label": "Reading the dated evidence",
         "description": "Dated facts behind the forecast, with what each means for the forecast and its source, plus related prediction markets.",
@@ -94,7 +99,9 @@ SEARCH = {
         "Search the web (Exa) for recent information on this risk that the published forecast does "
         "not include, such as an incident after the forecast date or a company's latest disclosure. "
         "Sources: news, industry publications, reports, think tanks and government sources. Results "
-        "are context only: never a source for probabilities, prices or claims figures."
+        "are context only: never a source for probabilities, prices or claims figures. Search with "
+        "public terms only (the risk, the event, companies named in the forecast); never put the "
+        "underwriter's client names, policy details or loss figures in a query."
     ),
 }
 

@@ -545,6 +545,72 @@
       "ends": "2026-12-01T06:44:50Z"
     }
   ],
+  "insurance": {
+    "products": [
+      {
+        "name": "Ports and terminals",
+        "covers": "Port liability, equipment, lost income and port blockage with no damage at the site."
+      },
+      {
+        "name": "Marine cargo",
+        "covers": "Loss of or damage to goods in transit by sea; delay, war and strikes excluded."
+      },
+      {
+        "name": "Supply chain interruption",
+        "covers": "Income lost when a supplier or another firm the business relies on is disrupted."
+      },
+      {
+        "name": "Cyber",
+        "covers": "Costs of a cyber or privacy breach; lost income from a network attack or failure, also at a provider."
+      },
+      {
+        "name": "Trade disruption",
+        "covers": "Lost income and extra cost from a block on trade, with no damage to own property."
+      }
+    ],
+    "loss_share_by_product": [
+      {
+        "product": "Cyber",
+        "share_of_average_loss": "55%",
+        "pays_for": "Incident response, system restoration, extortion costs and lost income of terminal operators, port authorities and carriers from the network outage."
+      },
+      {
+        "product": "Tech E&O",
+        "share_of_average_loss": "9.7%",
+        "pays_for": "Liability of the terminal software or platform vendor to its port customers for the failure of its product or service."
+      },
+      {
+        "product": "Ports and terminals",
+        "share_of_average_loss": "8.3%",
+        "pays_for": "Lost income and liability of terminal operators and port authorities while vessel operations are suspended, where cyber cover is not excluded."
+      },
+      {
+        "product": "Other lines",
+        "share_of_average_loss": "8%",
+        "pays_for": null
+      },
+      {
+        "product": "Supply chain interruption",
+        "share_of_average_loss": "7.7%",
+        "pays_for": "Income lost by shippers and manufacturers when the ports they depend on stop handling their containers, where policy wording allows non-damage triggers."
+      },
+      {
+        "product": "Trade disruption",
+        "share_of_average_loss": "4.3%",
+        "pays_for": "Lost income and extra shipping and rerouting costs for traders whose goods are blocked at the closed ports."
+      },
+      {
+        "product": "D&O",
+        "share_of_average_loss": "4%",
+        "pays_for": "Defense and settlement of shareholder or regulator actions against directors of the vendor or operators after the attack."
+      },
+      {
+        "product": "Loss of hire",
+        "share_of_average_loss": "3%",
+        "pays_for": "Daily income lost by shipowners whose vessels are held waiting at blocked ports, where the policy covers port blockage."
+      }
+    ]
+  },
   "supporting_forecasts": [
     {
       "question": "Will CISA add at least 20 vulnerabilities to the KEV catalog in Nov 2026?",
@@ -708,7 +774,7 @@
           "chance": "76%",
           "headline_forecast_if_yes": "99.2%",
           "headline_forecast_if_no": "98.4%",
-          "why_it_matters": "This needs one more addition on top of the 39 already in the feed. It separates S1 from S2.",
+          "why_it_matters": "This needs one more addition on top of the 39 already in the feed. It separates the \"High final count (>=40)\" scenario from the \"Count stays in 20-39\" scenario.",
           "related_driver": "Pace of KEV additions",
           "evidence": [
             "CISA added 10 new vulnerabilities to the KEV Catalog on 2026-11-25.",
@@ -1122,7 +1188,7 @@
       },
       "reasoning": "We put the probability at 33% because the PortWatch average has mostly stayed in single digits since March 2026, and it peaked at 31.86 on June 29, 2026 before that month's framework collapsed. A new US–Iran framework reported Nov 27, 2026 still lacks Trump's approval.",
       "resolution_rules": "If the 7-day moving average of transit calls through the Strait of Hormuz as reported by the IMF PortWatch is above 60 before January 1, 2028, then the market resolves to Yes.\nCaveat: The venue catalog does not expose description history; this text may include a later edit and must be treated as contract wording, not dated evidence.",
-      "qualifying_event": "At any time before 1 January 2028, IMF PortWatch reports a 7-day moving average of daily transit calls through the Strait of Hormuz strictly above 60. One reported crossing settles YES, however brief, subject to PortWatch revisions (F17). The latest reading is 2.7 through 2026-11-22. The last value at or above 60 was on 2 March 2026, and the post-war peak was 31.86 on 29 June 2026.",
+      "qualifying_event": "At any time before 1 January 2028, IMF PortWatch reports a 7-day moving average of daily transit calls through the Strait of Hormuz strictly above 60. One reported crossing settles YES, however brief, subject to PortWatch revisions. The latest reading is 2.7 through 2026-11-22. The last value at or above 60 was on 2 March 2026, and the post-war peak was 31.86 on 29 June 2026.",
       "resolution_source": "https://external-api.kalshi.com/trade-api/v2/markets/KXHORMUZNORM-26MAR17-B280101",
       "drivers": [
         {
@@ -1395,7 +1461,7 @@
           "chance": "36%",
           "headline_forecast_if_yes": "49.4%",
           "headline_forecast_if_no": "24.3%",
-          "why_it_matters": "The June 2026 truce produced a peak of about 31.9 (F39). Exceeding that level again would signal a recovery trajectory.",
+          "why_it_matters": "The June 2026 truce produced a peak of about 31.9. Exceeding that level again would signal a recovery trajectory.",
           "related_driver": "Commercial traffic momentum and insurer confidence",
           "evidence": [
             "As of 27 November 2026, a rolling seven-day average of Strait of Hormuz crossings stood at 6.1 a day, about 7% of the pre-crisis normal of 84.8 a day.",
@@ -1442,7 +1508,7 @@
           "chance": "11.5%",
           "headline_forecast_if_yes": "56.8%",
           "headline_forecast_if_no": "30.3%",
-          "why_it_matters": "The June 17, 2026 framework failed to produce a lasting reopening (F20), so an agreement raises P(YES) but is not decisive.",
+          "why_it_matters": "The June 17, 2026 framework failed to produce a lasting reopening, so an agreement raises P(YES) but is not decisive.",
           "related_driver": "US-Iran political agreement / ceasefire",
           "evidence": [
             "On 27 November 2026, reports said the United States and Iran had reached a tentative framework for a 60-day memorandum of understanding aimed at reopening the Strait of Hormuz, but President Donald Trump had not yet signed off.",
@@ -1462,7 +1528,7 @@
           "chance": "85.5%",
           "headline_forecast_if_yes": "35.9%",
           "headline_forecast_if_no": "18%",
-          "why_it_matters": "The highest post-war averages (about 31.9 in late June 2026) came during the June ceasefire window (F20, F39).",
+          "why_it_matters": "The highest post-war averages (about 31.9 in late June 2026) came during the June ceasefire window.",
           "related_driver": "US-Iran political agreement / ceasefire",
           "evidence": [
             "On 27 November 2026, reports said the United States and Iran had reached a tentative framework for a 60-day memorandum of understanding aimed at reopening the Strait of Hormuz, but President Donald Trump had not yet signed off.",

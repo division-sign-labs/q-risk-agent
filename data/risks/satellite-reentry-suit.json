@@ -195,7 +195,7 @@
       "chance": "13%",
       "headline_forecast_if_yes": "30.7%",
       "headline_forecast_if_no": "20.3%",
-      "why_it_matters": "Reentries were 1,234 in 2025 (F5); faster growth means a larger pollutant flux and more salient harm claims.",
+      "why_it_matters": "Reentries were 1,234 in 2025; faster growth means a larger pollutant flux and more salient harm claims.",
       "related_driver": "Constellation scale and reentry mass flux",
       "evidence": [
         "On November 25, 2026, the FCC authorized SpaceX to deploy 1 million satellites for its Starmind constellation.",
@@ -212,7 +212,7 @@
       "chance": "7%",
       "headline_forecast_if_yes": "37.6%",
       "headline_forecast_if_no": "20.5%",
-      "why_it_matters": "Current work (F15-F17, F4) is modeling or composition data; an observed-harm finding would supply a pleadable injury theory.",
+      "why_it_matters": "Current work is modeling or composition data; an observed-harm finding would supply a pleadable injury theory.",
       "related_driver": "Scientific attribution of harm to reentry pollutants",
       "evidence": [
         "A Reuters explainer published November 27, 2026 reported that University College London researchers estimated 1 million satellites could increase launch and reentry emissions by roughly 70 to 150 times current levels.",
@@ -446,5 +446,35 @@
       "ends": "2027-01-01T04:59:00Z"
     }
   ],
+  "insurance": {
+    "products": [
+      {
+        "name": "Space liability",
+        "covers": "Third-party injury or damage on the ground, in launch or in orbit."
+      }
+    ],
+    "loss_share_by_product": [
+      {
+        "product": "Space liability",
+        "share_of_average_loss": "36.3%",
+        "pays_for": "Defense and damages for third-party injury or property damage alleged from reentry burn-up, if the policy does not exclude pollution."
+      },
+      {
+        "product": "Public liability",
+        "share_of_average_loss": "26.7%",
+        "pays_for": "Defense costs under general liability for alleged third-party harm from operations, subject to its pollution exclusion."
+      },
+      {
+        "product": "Environmental liability",
+        "share_of_average_loss": "23.3%",
+        "pays_for": "Defense and third-party liability for gradual pollution claims tied to atmospheric releases from satellite reentries."
+      },
+      {
+        "product": "Other lines",
+        "share_of_average_loss": "13.7%",
+        "pays_for": null
+      }
+    ]
+  },
   "supporting_forecasts": []
 }

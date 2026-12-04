@@ -15,9 +15,9 @@ services:
       - key: PYTHON_VERSION
         value: "3.13.5"
       - key: PRISMTRACE_PROJECT_ID
-        value: f6deeb71-cb7b-44f8-b493-8e505dd3e393
+        value: 05f9226a-38c5-400a-817d-4707a7a0eb62
       - key: PRISMTRACE_HOST
-        value: https://api.prism.blockconvey.com
+        value: https://prism-api-prod.up.railway.app
       - key: MODEL
         value: claude-opus-5-5
       - key: EFFORT

@@ -36,6 +36,11 @@ Source: the launch authority's notices, official government statements or credib
 - Will ESA's 2027 Space Environment Report MASTER estimate put debris objects between 1 mm and 10 cm above 300 million? Chance: 5%. Headline forecast if Yes: 5.8%; if No: 3.9%.
 - Will the FAA publish a final rule requiring disposal of commercial upper stages from orbit before January 1, 2029? Chance: 3%. Headline forecast if Yes: 4%; if No: 4%.
 
+## Insurance products this risk touches
+- **Launch**: From launch through orbit raising and the first year in orbit; agreed value.
+- **Pre-launch**: Damage from the maker site through transit and integration, until the launch cannot be aborted.
+- **Satellite revenue loss**: Lost revenue and extra expense when a space object cannot be used after damage.
+
 ## Companies named in the forecast
 - **FAA** (launch regulator). The Federal Aviation Administration withdrew its upper-stage disposal rule, is streamlining licensing toward 1,000 launches per year, and grounded Starship over booster anomalies, not debris.
 - **CASC** (launch provider). The China Aerospace Science and Technology Corporation reported a severe quality challenge after a Long March 7A explosion and a Long March 6C second-stage fragmentation.

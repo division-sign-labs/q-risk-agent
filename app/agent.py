@@ -11,7 +11,7 @@ import anthropic
 
 from . import tracing
 from .numbers import ungrounded
-from .tools import label, run_tool, snapshot, tool_definitions
+from .tools import SEARCH, label, run_tool, snapshot, tool_definitions
 
 log = logging.getLogger("q-risk-agent.agent")
 
@@ -105,7 +105,8 @@ def run_turn(history: list[dict], user_message: str, conversation_id: str, risk_
             try:
                 out = run_tool(b.name, b.input if isinstance(b.input, dict) else None, risk_id)
                 results.append({"type": "tool_result", "tool_use_id": b.id, "content": out})
-                sources.append(out)
+                if b.name != SEARCH["name"]:
+                    sources.append(out)  # a web result never makes a figure allowed
                 summary = f"{len(out)} characters"
             except KeyError:
                 results.append(

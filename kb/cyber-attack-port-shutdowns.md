@@ -46,6 +46,23 @@ Resolves NO otherwise. Attacks with onset before November 28, 2026 do not count.
 - Will the October 2026 information technology failure at the TIL MSC terminals in Le Havre be attributed to a cyber-attack by Mar 31, 2027? Chance: 13%. Headline forecast if Yes: 3.1%; if No: 4.1%.
 - EU country blames Russia for new sabotage attack by January 31, 2027? Chance: 83.5%. Headline forecast if Yes: None; if No: None.
 
+## Insurance products this risk touches
+- **Ports and terminals**: Port liability, equipment, lost income and port blockage with no damage at the site.
+- **Marine cargo**: Loss of or damage to goods in transit by sea; delay, war and strikes excluded.
+- **Supply chain interruption**: Income lost when a supplier or another firm the business relies on is disrupted.
+- **Cyber**: Costs of a cyber or privacy breach; lost income from a network attack or failure, also at a provider.
+- **Trade disruption**: Lost income and extra cost from a block on trade, with no damage to own property.
+
+## Share of the forecast's average loss, by product
+- Cyber: 55%. Pays for: Incident response, system restoration, extortion costs and lost income of terminal operators, port authorities and carriers from the network outage.
+- Tech E&O: 9.7%. Pays for: Liability of the terminal software or platform vendor to its port customers for the failure of its product or service.
+- Ports and terminals: 8.3%. Pays for: Lost income and liability of terminal operators and port authorities while vessel operations are suspended, where cyber cover is not excluded.
+- Other lines: 8%.
+- Supply chain interruption: 7.7%. Pays for: Income lost by shippers and manufacturers when the ports they depend on stop handling their containers, where policy wording allows non-damage triggers.
+- Trade disruption: 4.3%. Pays for: Lost income and extra shipping and rerouting costs for traders whose goods are blocked at the closed ports.
+- D&O: 4%. Pays for: Defense and settlement of shareholder or regulator actions against directors of the vendor or operators after the attack.
+- Loss of hire: 3%. Pays for: Daily income lost by shipowners whose vessels are held waiting at blocked ports, where the policy covers port blockage.
+
 ## Companies named in the forecast
 - **APM Terminals** (terminal operator). NotPetya stopped gate, crane and booking operations at 17 of its 76 terminals in June 2017, including Rotterdam and Los Angeles-Long Beach.
 - **Maersk** (container carrier). Its information systems were disabled by the Petya malware on Jun 27, 2017, delaying cargoes and spreading the outage to its terminal network.
