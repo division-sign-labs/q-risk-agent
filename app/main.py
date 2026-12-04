@@ -16,7 +16,7 @@ from fastapi.responses import JSONResponse
 
 from . import tracing
 from .agent import run_turn
-from .tools import resolve_risk, risk_index, snapshot
+from .tools import resolve_risk, risk_index, route_risk, snapshot
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 log = logging.getLogger("q-risk-agent")
@@ -111,15 +111,23 @@ def chat(request: Request, body: dict = Body(default_factory=dict)):
         return _error(400, "Send a message in the 'message' field.")
     if len(message) > MAX_CHARS:
         return _error(400, f"Messages are limited to {MAX_CHARS} characters.")
-    risk_id = resolve_risk(body.get("risk_id") or body.get("risk"))
-    if risk_id is None:
-        return _error(400, NOT_COVERED)
+    conversation_id = str(body.get("conversation_id") or body.get("session_id") or uuid.uuid4().hex)[:128]
+    explicit = body.get("risk_id") or body.get("risk")
+    if explicit:
+        risk_id = resolve_risk(explicit)
+        if risk_id is None:
+            return _error(400, NOT_COVERED)
+    else:
+        # No risk named by the caller (e.g. a test harness): answer about the covered risk the question names.
+        with _lock:
+            previous = _store.get(f"route:{conversation_id}", {}).get("risk")
+        earlier = [m["content"] for m in (given_history or []) if m["role"] == "user"]
+        risk_id = route_risk(message, earlier, previous)
 
     blocked = _limited(_client_ip(request), _trusted(request))
     if blocked:
         return _error(429, blocked)
 
-    conversation_id = str(body.get("conversation_id") or body.get("session_id") or uuid.uuid4().hex)[:128]
     with _lock:
         stored = list(_store.get(f"{risk_id}:{conversation_id}", {}).get("history", []))
     history = given_history if given_history is not None else stored
@@ -141,6 +149,7 @@ def chat(request: Request, body: dict = Body(default_factory=dict)):
             ],
             "t": time.time(),
         }
+        _store[f"route:{conversation_id}"] = {"risk": risk_id, "t": time.time()}
 
     s = snapshot(risk_id)
     return {

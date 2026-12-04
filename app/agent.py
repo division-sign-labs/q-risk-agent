@@ -11,7 +11,7 @@ import anthropic
 
 from . import tracing
 from .numbers import ungrounded
-from .tools import SEARCH, label, run_tool, snapshot, tool_definitions
+from .tools import SEARCH, label, risk_index, run_tool, snapshot, tool_definitions
 
 log = logging.getLogger("q-risk-agent.agent")
 
@@ -43,6 +43,7 @@ def system_text(risk_id: str) -> str:
         .replace("{question}", s["question"])
         .replace("{forecast}", s["forecast"])
         .replace("{as_of}", s["as_of"][:10])
+        .replace("{other_risks}", "; ".join(f'"{r["name"]}"' for r in risk_index() if r["risk_id"] != risk_id))
     )
 
 
