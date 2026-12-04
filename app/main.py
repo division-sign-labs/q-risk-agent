@@ -21,6 +21,7 @@ from .tools import resolve_risk, risk_index, snapshot
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 log = logging.getLogger("q-risk-agent")
 
+NOT_COVERED = "We don't cover that yet. If you'd like to request coverage, please email fred@quotient.social."
 MAX_CHARS = 2000
 MAX_TURNS = 12
 TTL_S = 2 * 3600
@@ -112,7 +113,7 @@ def chat(request: Request, body: dict = Body(default_factory=dict)):
         return _error(400, f"Messages are limited to {MAX_CHARS} characters.")
     risk_id = resolve_risk(body.get("risk_id") or body.get("risk"))
     if risk_id is None:
-        return _error(400, "Chat covers only the risks on the x-risk home page.")
+        return _error(400, NOT_COVERED)
 
     blocked = _limited(_client_ip(request), _trusted(request))
     if blocked:

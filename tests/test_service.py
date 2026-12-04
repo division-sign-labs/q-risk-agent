@@ -62,7 +62,8 @@ def test_contract(monkeypatch):
     assert c.post("/api/chat", json={"input": "x"}).status_code == 200
     assert c.post("/api/chat", json={}).status_code == 400
     assert c.post("/api/chat", json={"message": "x" * 2001}).status_code == 400
-    assert c.post("/api/chat", json={"message": "x", "risk_id": "other"}).status_code == 400
+    r = c.post("/api/chat", json={"message": "x", "risk_id": "other"})
+    assert r.status_code == 400 and "fred@quotient.social" in r.json()["error"]
     assert c.post("/api/chat", json={"message": "x", "risk_id": "debris-launch-pause"}).json()["risk_id"] == "debris-launch-pause"
     # History is kept per risk: the same conversation id on another risk starts fresh.
     assert c.post("/api/chat", json={"message": "y", "conversation_id": "c1", "risk_id": "sat_reentry"}).json()["answer"] == "echo: y (0)"

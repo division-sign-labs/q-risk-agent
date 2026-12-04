@@ -91,11 +91,20 @@ SEARCH = {
     "name": "search_web",
     "label": "Searching recent news",
     "description": (
-        "Search the web (Exa) for recent news the published forecast does not cover, such as an "
-        "incident after the forecast date or a company's latest disclosure. Results are context "
-        "only: never a source for probabilities, prices or claims figures."
+        "Search the web (Exa) for recent information on this risk that the published forecast does "
+        "not include, such as an incident after the forecast date or a company's latest disclosure. "
+        "Sources: news, industry publications, reports, think tanks and government sources. Results "
+        "are context only: never a source for probabilities, prices or claims figures."
     ),
 }
+
+
+# News, industry publications, reports, think tanks and government sources are fine.
+# Social media, forums and user-generated video are not.
+EXCLUDED_DOMAINS = [
+    "x.com", "twitter.com", "facebook.com", "instagram.com", "tiktok.com", "reddit.com",
+    "quora.com", "youtube.com", "pinterest.com", "threads.net", "linkedin.com",
+]
 
 
 def search_enabled() -> bool:
@@ -107,6 +116,7 @@ def search_web(query: str) -> str:
         "https://api.exa.ai/search",
         headers={"x-api-key": os.environ["EXA_API_KEY"], "content-type": "application/json"},
         json={"query": query[:300], "type": "auto", "numResults": 5,
+              "excludeDomains": EXCLUDED_DOMAINS,
               "contents": {"text": {"maxCharacters": 1200}}},
         timeout=12,
     )
