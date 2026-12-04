@@ -447,5 +447,22 @@
       "ends": "2027-02-01T04:59:00Z"
     }
   ],
+  "insurance": {
+    "products": [
+      {
+        "name": "Launch",
+        "covers": "From launch through orbit raising and the first year in orbit; agreed value."
+      },
+      {
+        "name": "Pre-launch",
+        "covers": "Damage from the maker site through transit and integration, until the launch cannot be aborted."
+      },
+      {
+        "name": "Satellite revenue loss",
+        "covers": "Lost revenue and extra expense when a space object cannot be used after damage."
+      }
+    ],
+    "loss_share_by_product": []
+  },
   "supporting_forecasts": []
 }

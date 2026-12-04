@@ -6,10 +6,17 @@ state-actor and state-attribution numbers, driver factors, model-member forecast
 ids. Run from the repo root:
 
     python scripts/build_snapshot.py ../x-risk
+
+The insurance products and each product's share of the average loss are what the risk page shows,
+computed by x-risk. Set XRISK_URL and QRISK_AGENT_SECRET to read them from x-risk's key-guarded
+GET /api/agent/risks/{id}; without them the products in the current snapshot are kept.
 """
 
 import json
+import os
+import re
 import sys
+import urllib.request
 from pathlib import Path
 
 # The risks on the x-risk home page: listed and forecast at two or more deadlines.
@@ -29,8 +36,35 @@ def load(xrisk: Path, slug: str) -> dict:
     return json.loads((xrisk / "catalog" / "risks" / "packages" / f"{slug}.json").read_text())
 
 
+# Internal fact, scenario and driver ids in free text: "(F17)", "(F20, F39)", "(F15-F17, F4)".
+_ID = r"[FSD]\d{1,3}"
+ID_GROUP = re.compile(rf"\s*\((?:{_ID}(?:\s*[-\u2013]\s*{_ID})?)(?:\s*,\s*{_ID}(?:\s*[-\u2013]\s*{_ID})?)*\)")
+SCENARIO_ID = re.compile(r"\bS\d{1,2}\b")
+INTERNAL_ID = re.compile(rf"\b{_ID}\b")
+
+
+def scrub(obj, scenario_names: dict):
+    """Remove internal ids from every string: cited ids are dropped, scenario ids become names."""
+    if isinstance(obj, dict):
+        return {k: scrub(v, scenario_names) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [scrub(v, scenario_names) for v in obj]
+    if isinstance(obj, str):
+        text = ID_GROUP.sub("", obj)
+        return SCENARIO_ID.sub(
+            lambda m: f'the "{scenario_names[m.group(0)]}" scenario' if m.group(0) in scenario_names else m.group(0),
+            text,
+        )
+    return obj
+
+
 def risk_view(p: dict) -> dict:
     """The public view of one forecast package: no ids, no hidden numbers."""
+    names = {s.get("id"): s.get("name") for s in p.get("scenarios", []) if s.get("id") and s.get("name")}
+    return scrub(_risk_view(p), names)
+
+
+def _risk_view(p: dict) -> dict:
     facts = p.get("facts", [])
     facts_by_id = {f["id"]: f for f in facts}
 
@@ -116,6 +150,27 @@ def risk_view(p: dict) -> dict:
     }
 
 
+def insurance(rid: str) -> dict:
+    """The products a risk touches and each product's share of the average loss, as the page shows them."""
+    base, secret = os.environ.get("XRISK_URL"), os.environ.get("QRISK_AGENT_SECRET")
+    if not (base and secret):
+        current = ROOT / "data" / "risks" / f"{rid}.json"
+        kept = json.loads(current.read_text()).get("insurance") if current.exists() else None
+        return kept or {"products": [], "loss_share_by_product": []}
+    req = urllib.request.Request(f"{base.rstrip('/')}/api/agent/risks/{rid}", headers={"x-api-key": secret})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        body = json.load(r)
+    risk = body.get("risk", body)
+    by_product = sorted(((risk.get("lossForecast") or {}).get("byProduct") or []), key=lambda b: -(b.get("share") or 0))
+    return {
+        "products": [{"name": p.get("name"), "covers": p.get("covers")} for p in risk.get("products") or []],
+        "loss_share_by_product": [
+            {"product": b.get("name"), "share_of_average_loss": pct(b.get("share")), "pays_for": b.get("paysFor")}
+            for b in by_product
+        ],
+    }
+
+
 def registry(xrisk: Path) -> list[dict]:
     r = json.loads((xrisk / "catalog" / "risks" / "registry.json").read_text())
     return r["risks"] if isinstance(r, dict) else r
@@ -129,7 +184,8 @@ def build(xrisk: Path, entry: dict, entries: list[dict]) -> dict:
         v = risk_view(load(xrisk, slug))
         v["name"] = by_package.get(slug, {}).get("name", slug)
         supporting.append(v)
-    return {"risk_id": entry["id"], "name": entry["name"], **main, "supporting_forecasts": supporting}
+    return {"risk_id": entry["id"], "name": entry["name"], **main, "insurance": insurance(entry["id"]),
+            "supporting_forecasts": supporting}
 
 
 def to_markdown(s: dict) -> str:
@@ -155,6 +211,15 @@ def to_markdown(s: dict) -> str:
             f"- {q['question']} Chance: {q['chance']}. Headline forecast if Yes: "
             f"{q['headline_forecast_if_yes']}; if No: {q['headline_forecast_if_no']}."
         )
+    ins = s.get("insurance") or {}
+    if ins.get("products"):
+        out += ["", "## Insurance products this risk touches"]
+        for p in ins["products"]:
+            out.append(f"- **{p['name']}**: {p['covers']}")
+    if ins.get("loss_share_by_product"):
+        out += ["", "## Share of the forecast's average loss, by product"]
+        for b in ins["loss_share_by_product"]:
+            out.append(f"- {b['product']}: {b['share_of_average_loss']}." + (f" Pays for: {b['pays_for']}" if b.get("pays_for") else ""))
     out += ["", "## Companies named in the forecast"]
     for c in s["companies"]:
         out.append(f"- **{c['name']}** ({c['role']}). {c['why']}")

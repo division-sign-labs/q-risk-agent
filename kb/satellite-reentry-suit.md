@@ -33,6 +33,15 @@ Source: the federal court docket (PACER or CourtListener) or credible reporting 
 - By December 31, 2027, will the U.S. District Court for the Southern District of Texas deny, in whole or in part, a motion to dismiss in the Aguilar plaintiffs' April 30, 2026 suit against SpaceX? Chance: 38%. Headline forecast if Yes: 20.6%; if No: 22.3%.
 - By December 31, 2028, will a U.S. court of appeals vacate or remand the FCC's September 30, 2026 order placing space station launch, deployment and operation outside NEPA? Chance: 7%. Headline forecast if Yes: 17%; if No: 22%.
 
+## Insurance products this risk touches
+- **Space liability**: Third-party injury or damage on the ground, in launch or in orbit.
+
+## Share of the forecast's average loss, by product
+- Space liability: 36.3%. Pays for: Defense and damages for third-party injury or property damage alleged from reentry burn-up, if the policy does not exclude pollution.
+- Public liability: 26.7%. Pays for: Defense costs under general liability for alleged third-party harm from operations, subject to its pollution exclusion.
+- Environmental liability: 23.3%. Pays for: Defense and third-party liability for gradual pollution claims tied to atmospheric releases from satellite reentries.
+- Other lines: 13.7%.
+
 ## Companies named in the forecast
 - **SpaceX** (satellite operator). Holds authorization for a 1 million satellite Starmind constellation, owns about 40% of burning satellites, and already faces a federal tort suit over Starship.
 - **FCC** (regulator). The Federal Communications Commission (FCC) authorized the Starmind constellation and placed space station operations outside the National Environmental Policy Act.

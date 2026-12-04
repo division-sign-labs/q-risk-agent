@@ -25,8 +25,8 @@ def client():
 
             _pt = PRISMtrace(
                 api_key=os.environ["PRISMTRACE_API_KEY"],
-                host=os.environ.get("PRISMTRACE_HOST", "https://api.prism.blockconvey.com"),
-                project_id=os.environ.get("PRISMTRACE_PROJECT_ID", "f6deeb71-cb7b-44f8-b493-8e505dd3e393"),
+                host=os.environ.get("PRISMTRACE_HOST", "https://prism-api-prod.up.railway.app"),
+                project_id=os.environ.get("PRISMTRACE_PROJECT_ID", "05f9226a-38c5-400a-817d-4707a7a0eb62"),
                 fail_mode=FailMode.OPEN,
             )
         except Exception:

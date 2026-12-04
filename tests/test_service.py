@@ -67,3 +67,50 @@ def test_contract(monkeypatch):
     assert c.post("/api/chat", json={"message": "x", "risk_id": "debris-launch-pause"}).json()["risk_id"] == "debris-launch-pause"
     # History is kept per risk: the same conversation id on another risk starts fresh.
     assert c.post("/api/chat", json={"message": "y", "conversation_id": "c1", "risk_id": "sat_reentry"}).json()["answer"] == "echo: y (0)"
+
+
+def test_snapshot_has_no_internal_ids():
+    import re
+
+    ids = re.compile(r"\b[FSD]\d{1,3}\b")
+
+    def strings(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                yield from strings(v)
+        elif isinstance(o, list):
+            for v in o:
+                yield from strings(v)
+        elif isinstance(o, str):
+            yield o
+
+    for path in (ROOT / "data" / "risks").glob("*.json"):
+        for s in strings(json.loads(path.read_text())):
+            assert not ids.search(s), (path.name, s[:120])
+
+
+def test_web_results_never_ground_a_figure(monkeypatch):
+    from types import SimpleNamespace as NS
+
+    from app import agent
+
+    usage = NS(input_tokens=1, output_tokens=1)
+    replies = iter([
+        NS(stop_reason="tool_use", usage=usage,
+           content=[NS(type="tool_use", id="t1", name="search_web", input={"query": "port outage odds"})]),
+        NS(stop_reason="end_turn", usage=usage, content=[NS(type="text", text="The chance is now 35%.")]),
+        NS(stop_reason="end_turn", usage=usage, content=[NS(type="text", text="Rewritten without the web figure.")]),
+    ])
+    calls = []
+
+    def fake_create(messages, system, final):
+        calls.append(final)
+        return next(replies)
+
+    monkeypatch.setattr(agent, "_create", fake_create)
+    monkeypatch.setattr(agent, "run_tool",
+                        lambda name, args, rid: '{"results": [{"text": "Analysts now put the odds at 35%."}]}')
+    monkeypatch.setattr(agent.tracing, "record_turn", lambda **kw: None)
+    out = agent.run_turn([], "What are the odds now?", "c-web", "cyber-attack-port-shutdowns")
+    assert out["answer"] == "Rewritten without the web figure."
+    assert len(calls) == 3 and calls[-1] is True  # the repair call ran
