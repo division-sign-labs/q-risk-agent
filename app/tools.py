@@ -1,4 +1,4 @@
-"""Tools over the published snapshot. Every tool returns only public forecast content."""
+"""Tools over the published forecast for this turn. Every tool returns only public forecast content."""
 
 import json
 import os
@@ -7,6 +7,8 @@ from functools import lru_cache
 from pathlib import Path
 
 import httpx
+
+from .published import read_forecast
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "risks"
 DEFAULT_RISK = "cyber-attack-port-shutdowns"
@@ -51,11 +53,12 @@ def route_risk(message: str, earlier=(), previous: str | None = None) -> str:
     return previous or DEFAULT_RISK
 
 
-@lru_cache(maxsize=8)
-def snapshot(risk_id: str = DEFAULT_RISK) -> dict:
-    if resolve_risk(risk_id) != risk_id:
-        raise KeyError(risk_id)
-    return json.loads((DATA / f"{risk_id}.json").read_text())
+def _supporting(s):
+    forecasts = []
+    for rid in dict.fromkeys(s["support_ids"]):
+        v = read_forecast(rid)
+        forecasts.append({**_overview(v), "name": v["name"], "drivers": v["drivers"], "subquestions": v["subquestions"]})
+    return {"supporting_forecasts": forecasts}
 
 
 def _overview(s):
@@ -106,12 +109,12 @@ TOOLS = {
     "get_supporting_risks": {
         "label": "Reading the supporting forecasts",
         "description": "The supporting published forecasts this risk draws on, if any: question, forecast, reasoning, drivers with their facts, sub-questions with their facts.",
-        "fn": lambda s: {
-            "supporting_forecasts": [
-                {k: v for k, v in f.items() if k not in ("evidence", "related_markets", "pathways")}
-                for f in s["supporting_forecasts"]
-            ]
-        },
+        "fn": _supporting,
+    },
+    "get_loss": {
+        "label": "Reading the published loss estimates",
+        "description": "The loss definition, inclusions and exclusions, conditional mean and median, expected loss by deadline, size bands, loss drivers, product shares and reference events. Use for questions about amounts or why losses are high or low.",
+        "fn": lambda s: s["loss"],
     },
 }
 
@@ -190,7 +193,7 @@ def tool_definitions() -> list[dict]:
     return defs
 
 
-def run_tool(name: str, args: dict | None = None, risk_id: str = DEFAULT_RISK) -> str:
+def run_tool(name: str, args: dict | None, forecast: dict) -> str:
     if name == SEARCH["name"] and search_enabled():
         query = (args or {}).get("query")
         if not isinstance(query, str) or not query.strip():
@@ -198,4 +201,4 @@ def run_tool(name: str, args: dict | None = None, risk_id: str = DEFAULT_RISK) -
         return search_web(query)
     if name not in TOOLS:
         raise KeyError(name)
-    return json.dumps(TOOLS[name]["fn"](snapshot(risk_id)), ensure_ascii=False)
+    return json.dumps(TOOLS[name]["fn"](forecast), ensure_ascii=False)

@@ -40,7 +40,7 @@ curl -s https://q-risk-agent.onrender.com/api/chat \
 | `satellite-reentry-suit` | `sat_reentry` | By December 31, 2031, will a plaintiff sue a commercial satellite operator in U.S. federal court over pollution from satellite reentries? |
 | `debris-launch-pause` | `debris_launch_pause` | By December 31, 2031, will a major launching country pause orbital launches for more than 30 days because of orbital debris? |
 
-`GET /health` lists them with the date of each published forecast. Any other `risk_id` gets a 400
+`GET /health` lists them with the date of the forecast most recently read by this instance (null until its first read). Any other `risk_id` gets a 400
 with the coverage message (see Errors).
 
 ## API
@@ -83,6 +83,7 @@ Tools the agent can call (the `steps[].tool` values):
 | `get_overview` | Reading the forecast | The question, forecast, reasoning and resolution rules |
 | `get_drivers` | Checking key drivers | Why the forecast is where it is |
 | `get_scenarios` | Reviewing scenarios and what-ifs | Scenarios, pathways, sub-question forecasts and their stored if-Yes/if-No numbers |
+| `get_loss` | Reading the published loss estimates | Measure, conditional and expected amounts, distribution, exclusions, drivers and other deadlines |
 | `get_products` | Checking the insurance products exposed | Products the risk touches and their share of the average loss |
 | `get_companies` | Looking up the companies involved | Companies named in the forecast |
 | `get_evidence` | Reading the dated evidence | Dated facts with sources, related markets |
@@ -153,7 +154,9 @@ Environment: `ANTHROPIC_API_KEY` (required), `EXA_API_KEY` (turns on web search)
 
 ## Data
 
-The agent reads only `data/risks/<risk_id>.json`. `scripts/build_snapshot.py` builds these files
+Each turn reads the current public forecast view from x-risk using `XRISK_URL` (default `https://quo-risk.vercel.app`) and `QRISK_AGENT_SECRET`. Its tools, figure check and displayed date use that run. If x-risk is unavailable, chat returns 503.
+
+For the offline PRISM Knowledge Base, `scripts/build_snapshot.py` builds `data/risks/<risk_id>.json`
 from x-risk's published forecast packages with an allowlist of the fields the public risk page
 shows, removes internal ids, and writes the matching Knowledge Base files in `kb/` for PRISM.
 Rebuild both together:

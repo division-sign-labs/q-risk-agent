@@ -6,8 +6,8 @@ the three risks on the x-risk home page (`cyber-attack-port-shutdowns`, `satelli
 
 - The system prompt is `prompts/system.md`. Fixes from PRISM's Test your AI go there, one PR each,
   through Merget's queue. Add each fixed failure to `tests/cases/`.
-- The agent reads only `data/risks/<risk_id>.json`, built by `scripts/build_snapshot.py` from
-  x-risk's published packages with an allowlist. Never add fields the public risk page hides.
+- Chat reads the current public risk view from x-risk once per turn. The snapshot builder keeps
+  offline copies for the PRISM Knowledge Base. Never add fields the public risk page hides.
   `CHAT_RISKS` in that script is the list of risks chat answers about; keep it equal to the
   home page.
 - `kb/<risk_id>.md` is the same snapshot for PRISM's Knowledge Base (`kb/port-risk.md` is the port

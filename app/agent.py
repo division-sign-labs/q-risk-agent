@@ -11,7 +11,8 @@ import anthropic
 
 from . import tracing
 from .numbers import ungrounded
-from .tools import SEARCH, label, risk_index, run_tool, snapshot, tool_definitions
+from .published import ForecastUnavailable, read_forecast
+from .tools import SEARCH, label, risk_index, run_tool, tool_definitions
 
 log = logging.getLogger("q-risk-agent.agent")
 
@@ -35,15 +36,18 @@ def client() -> anthropic.Anthropic:
     return _client
 
 
-def system_text(risk_id: str) -> str:
-    s = snapshot(risk_id)
+def system_text(s: dict) -> str:
+    loss = s["loss"]
+    headline = {k: loss[k] for k in ("available", "reason", "measure", "event_side", "event_probability",
+                                      "average_if_event", "median_if_event", "expected_loss_by_deadline", "deadline") if k in loss}
     return (
         PROMPT.read_text()
         .replace("{risk_name}", s["name"])
         .replace("{question}", s["question"])
-        .replace("{forecast}", s["forecast"])
+        .replace("{forecast}", s["forecast"] or "unavailable")
+        .replace("{loss_headline}", json.dumps(headline, ensure_ascii=False))
         .replace("{as_of}", s["as_of"][:10])
-        .replace("{other_risks}", "; ".join(f'"{r["name"]}"' for r in risk_index() if r["risk_id"] != risk_id))
+        .replace("{other_risks}", "; ".join(f'"{r["name"]}"' for r in risk_index() if r["risk_id"] != s["risk_id"]))
     )
 
 
@@ -82,7 +86,8 @@ def _text(resp) -> str:
 def run_turn(history: list[dict], user_message: str, conversation_id: str, risk_id: str) -> dict:
     started = time.perf_counter()
     trace_id = uuid.uuid4().hex
-    system = system_text(risk_id)
+    forecast = read_forecast(risk_id)
+    system = system_text(forecast)
     messages = history + [{"role": "user", "content": user_message}]
     sources = [system] + [m["content"] for m in messages if m["role"] == "user"]
     steps: list[dict] = []
@@ -104,11 +109,13 @@ def run_turn(history: list[dict], user_message: str, conversation_id: str, risk_
         results = []
         for b in tool_uses:
             try:
-                out = run_tool(b.name, b.input if isinstance(b.input, dict) else None, risk_id)
+                out = run_tool(b.name, b.input if isinstance(b.input, dict) else None, forecast)
                 results.append({"type": "tool_result", "tool_use_id": b.id, "content": out})
                 if b.name != SEARCH["name"]:
                     sources.append(out)  # a web result never makes a figure allowed
                 summary = f"{len(out)} characters"
+            except ForecastUnavailable:
+                raise
             except KeyError:
                 results.append(
                     {"type": "tool_result", "tool_use_id": b.id, "is_error": True, "content": "Unknown tool."}
@@ -179,12 +186,13 @@ def run_turn(history: list[dict], user_message: str, conversation_id: str, risk_
         tokens_in=tokens_in,
         tokens_out=tokens_out,
         steps=steps,
-        as_of=snapshot(risk_id)["as_of"],
+        as_of=forecast["as_of"],
         risk_id=risk_id,
         rounds=round_no + 1,
         status=status,
     )
     return {
+        "as_of": forecast["as_of"],
         "answer": answer,
         "trace_id": trace_id,
         "steps": [{"tool": s["tool"], "label": s["label"]} for s in steps],

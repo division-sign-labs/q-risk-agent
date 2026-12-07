@@ -16,7 +16,8 @@ from fastapi.responses import JSONResponse
 
 from . import tracing
 from .agent import run_turn
-from .tools import resolve_risk, risk_index, route_risk, snapshot
+from .published import ForecastUnavailable
+from .tools import resolve_risk, risk_index, route_risk
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 log = logging.getLogger("q-risk-agent")
@@ -30,6 +31,7 @@ RATE_WINDOW_S = int(os.environ.get("RATE_WINDOW_S", "600"))
 DAILY_LIMIT = int(os.environ.get("DAILY_LIMIT", "3000"))
 
 _lock = threading.Lock()
+_last_read: dict[str, str] = {}
 _store: dict[str, dict] = {}
 _hits: dict[str, deque] = defaultdict(deque)
 _daily = {"day": date.today().isoformat(), "count": 0}
@@ -101,7 +103,7 @@ def _read_message(body: dict) -> tuple[str, list[dict] | None]:
 @app.get("/health")
 def health():
     return {"ok": True, "agent_id": tracing.agent_id(),
-            "risks": [{"risk_id": r["risk_id"], "name": r["name"], "as_of": r["as_of"]} for r in risk_index()]}
+            "risks": [{"risk_id": r["risk_id"], "name": r["name"], "as_of": _last_read.get(r["risk_id"])} for r in risk_index()]}
 
 
 @app.post("/api/chat")
@@ -135,6 +137,9 @@ def chat(request: Request, body: dict = Body(default_factory=dict)):
 
     try:
         result = run_turn(history, message, conversation_id, risk_id)
+    except ForecastUnavailable:
+        log.exception("published forecast read failed for %s", risk_id)
+        return _error(503, "The published forecast is unavailable right now. Please try again.")
     except anthropic.APIError:
         log.exception("model call failed")
         return _error(502, "The model is unavailable right now. Please try again.")
@@ -143,6 +148,7 @@ def chat(request: Request, body: dict = Body(default_factory=dict)):
         return _error(500, "Something went wrong answering that. Please try again.")
 
     with _lock:
+        _last_read[risk_id] = result["as_of"]
         _store[f"{risk_id}:{conversation_id}"] = {
             "history": (history + [{"role": "user", "content": message}, {"role": "assistant", "content": result["answer"]}])[
                 -2 * MAX_TURNS :
@@ -151,14 +157,13 @@ def chat(request: Request, body: dict = Body(default_factory=dict)):
         }
         _store[f"route:{conversation_id}"] = {"risk": risk_id, "t": time.time()}
 
-    s = snapshot(risk_id)
     return {
         "answer": result["answer"],
         "conversation_id": conversation_id,
         "trace_id": result["trace_id"],
         "agent_id": tracing.agent_id(),
-        "as_of": s["as_of"],
-        "risk_id": s["risk_id"],
+        "as_of": result["as_of"],
+        "risk_id": risk_id,
         "steps": result["steps"],
         "latency_ms": result["latency_ms"],
     }
