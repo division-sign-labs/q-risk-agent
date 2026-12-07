@@ -6,6 +6,8 @@ from fastapi.testclient import TestClient
 from app import main
 from app.numbers import ungrounded
 from app.tools import TOOLS, resolve_risk, run_tool
+from app.published import published_view
+from .public_view import risk_view
 
 ROOT = Path(__file__).resolve().parent.parent
 DENIED = ["p_state", "cost", "base_rate", "ledger", "factor", "members", "held_back", "checks",
@@ -25,7 +27,7 @@ def test_snapshot_has_no_hidden_fields():
 def test_every_tool_returns_json_for_every_home_risk():
     for rid in HOME_RISKS:
         for name in TOOLS:
-            assert json.loads(run_tool(name, risk_id=rid))
+            assert json.loads(run_tool(name, {}, published_view(risk_view(rid))))
 
 
 def test_only_home_page_risks_resolve():
@@ -46,7 +48,7 @@ def test_number_check():
 
 def test_contract(monkeypatch):
     def fake_turn(history, message, conversation_id, risk_id):
-        return {"answer": f"echo: {message} ({len(history)})", "trace_id": "t1",
+        return {"as_of": "2026-12-03", "answer": f"echo: {message} ({len(history)})", "trace_id": "t1",
                 "steps": [{"tool": "get_overview", "label": "Reading the forecast"}], "latency_ms": 1}
 
     monkeypatch.setattr(main, "run_turn", fake_turn)
@@ -107,6 +109,7 @@ def test_web_results_never_ground_a_figure(monkeypatch):
         calls.append(final)
         return next(replies)
 
+    monkeypatch.setattr(agent, "read_forecast", lambda rid: published_view(risk_view(rid)))
     monkeypatch.setattr(agent, "_create", fake_create)
     monkeypatch.setattr(agent, "run_tool",
                         lambda name, args, rid: '{"results": [{"text": "Analysts now put the odds at 35%."}]}')
@@ -128,7 +131,7 @@ def test_route_risk_without_risk_id():
 
 
 def test_chat_routes_a_named_risk(monkeypatch):
-    monkeypatch.setattr(main, "run_turn", lambda h, m, c, rid: {"answer": rid, "trace_id": "t", "steps": [], "latency_ms": 1})
+    monkeypatch.setattr(main, "run_turn", lambda h, m, c, rid: {"as_of": "2026-12-03", "answer": rid, "trace_id": "t", "steps": [], "latency_ms": 1})
     c = TestClient(main.app)
     assert c.post("/api/chat", json={"message": "Our orbital debris forecast?", "conversation_id": "r1"}).json()["risk_id"] == "debris-launch-pause"
     assert c.post("/api/chat", json={"message": "Why?", "conversation_id": "r1"}).json()["risk_id"] == "debris-launch-pause"
