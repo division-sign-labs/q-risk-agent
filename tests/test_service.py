@@ -135,3 +135,28 @@ def test_chat_routes_a_named_risk(monkeypatch):
     c = TestClient(main.app)
     assert c.post("/api/chat", json={"message": "Our orbital debris forecast?", "conversation_id": "r1"}).json()["risk_id"] == "debris-launch-pause"
     assert c.post("/api/chat", json={"message": "Why?", "conversation_id": "r1"}).json()["risk_id"] == "debris-launch-pause"
+
+
+def test_web_search_uses_perplexity(monkeypatch):
+    from types import SimpleNamespace as NS
+
+    from app import tools
+
+    sent = {}
+
+    def post(url, headers, json, timeout):
+        sent.update(url=url, headers=headers, body=json)
+        return NS(raise_for_status=lambda: None, json=lambda: {"results": [
+            {"title": "Port outage", "url": "https://example.org/a", "date": "2026-12-01", "snippet": "x" * 2000}]})
+
+    monkeypatch.setattr(tools.httpx, "post", post)
+    monkeypatch.delenv("PERPLEXITY_API_KEY", raising=False)
+    monkeypatch.setenv("EXA_API_KEY", "old")
+    assert not tools.search_enabled()
+    monkeypatch.setenv("PERPLEXITY_API_KEY", "key")
+    assert tools.search_enabled()
+    out = json.loads(tools.search_web("port outage " * 50))
+    assert sent["url"] == "https://api.perplexity.ai/search" and sent["headers"]["Authorization"] == "Bearer key"
+    assert len(sent["body"]["query"]) == 300 and "-x.com" in sent["body"]["search_domain_filter"]
+    assert out["results"] == [{"title": "Port outage", "url": "https://example.org/a",
+                               "published": "2026-12-01", "text": "x" * 1200}]

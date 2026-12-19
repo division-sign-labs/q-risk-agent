@@ -147,7 +147,7 @@ set -a; . ./.env; set +a
 .venv/bin/python -m pytest -q
 ```
 
-Environment: `ANTHROPIC_API_KEY` (required), `EXA_API_KEY` (turns on web search),
+Environment: `ANTHROPIC_API_KEY` (required), `PERPLEXITY_API_KEY` (turns on web search),
 `PRISMTRACE_API_KEY`, `PRISMTRACE_PROJECT_ID` and `PRISMTRACE_HOST` (tracing),
 `QRISK_AGENT_SECRET` (x-risk's shared secret), and optionally `MODEL`, `EFFORT`, `SPEED`,
 `RATE_PER_IP`, `RATE_WINDOW_S`, `DAILY_LIMIT`.
