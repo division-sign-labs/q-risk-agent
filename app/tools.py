@@ -123,7 +123,7 @@ SEARCH = {
     "name": "search_web",
     "label": "Searching recent news",
     "description": (
-        "Search the web (Exa) for recent information on this risk that the published forecast does "
+        "Search the web for recent information on this risk that the published forecast does "
         "not include, such as an incident after the forecast date or a company's latest disclosure. "
         "Sources: news, industry publications, reports, think tanks and government sources. Results "
         "are context only: never a source for probabilities, prices or claims figures. Search with "
@@ -142,22 +142,22 @@ EXCLUDED_DOMAINS = [
 
 
 def search_enabled() -> bool:
-    return bool(os.environ.get("EXA_API_KEY"))
+    return bool(os.environ.get("PERPLEXITY_API_KEY"))
 
 
 def search_web(query: str) -> str:
     r = httpx.post(
-        "https://api.exa.ai/search",
-        headers={"x-api-key": os.environ["EXA_API_KEY"], "content-type": "application/json"},
-        json={"query": query[:300], "type": "auto", "numResults": 5,
-              "excludeDomains": EXCLUDED_DOMAINS,
-              "contents": {"text": {"maxCharacters": 1200}}},
+        "https://api.perplexity.ai/search",
+        headers={"Authorization": f"Bearer {os.environ['PERPLEXITY_API_KEY']}"},
+        json={"query": query[:300], "search_type": "fast", "max_results": 5,
+              "max_tokens_per_page": 600,
+              "search_domain_filter": ["-" + d for d in EXCLUDED_DOMAINS]},
         timeout=12,
     )
     r.raise_for_status()
     results = [
-        {"title": x.get("title"), "url": x.get("url"), "published": x.get("publishedDate"),
-         "text": (x.get("text") or "")[:1200]}
+        {"title": x.get("title"), "url": x.get("url"), "published": x.get("date"),
+         "text": (x.get("snippet") or "")[:1200]}
         for x in r.json().get("results", [])
     ]
     return json.dumps({"source": "web search, not the published forecast", "results": results},
